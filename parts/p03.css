@@ -1,0 +1,1659 @@
+/* p03 · 04-10 … 04-21 */
+
+/* ── 04-10 · Типографика — именованные наборы ─────────────────────────── */
+
+/* Figma округляет строки .row до 51 / 41 px (шаг строк 162, а не 161.2) — без этого низ уезжает на 2 px. */
+.slide[data-id='04-10'] .row__title {
+    line-height: 51px;
+}
+
+.slide[data-id='04-10'] .row__text {
+    line-height: 41px;
+}
+
+.p03-type__variants {
+    position: absolute;
+    left: 46px;
+    top: 46px;
+    display: flex;
+    gap: 12px;
+}
+
+.p03-type__variants .chip {
+    transition:
+        opacity var(--dur-fast) linear,
+        border-color var(--dur-fast) linear,
+        color var(--dur-fast) linear;
+}
+
+.p03-type__variants .chip:hover {
+    opacity: 1;
+}
+
+.p03-type__head {
+    position: absolute;
+    left: 46px;
+    right: 46px;
+    top: 131px;
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-3);
+    font: 400 var(--mono-size) / var(--mono-lh) var(--font-mono);
+}
+
+.p03-type__rows {
+    position: absolute;
+    left: 46px;
+    right: 46px;
+    top: 178px;
+    border-top: var(--stroke) solid var(--line);
+}
+
+.p03-type__row {
+    display: grid;
+    grid-template-columns: 96px 1fr auto;
+    align-items: center;
+    height: var(--row-h, 112px);
+    border-bottom: var(--stroke) solid var(--line);
+    color: var(--text-3);
+    font: 400 var(--mono-size) / var(--mono-lh) var(--font-mono);
+    white-space: nowrap;
+}
+
+.p03-type__row.is-default {
+    color: var(--text);
+}
+
+.p03-type__sample {
+    color: var(--text);
+    font: var(--fw, 400) var(--fs) / var(--lh) var(--font);
+    letter-spacing: var(--ls, normal);
+    overflow: hidden;
+}
+
+.p03-type__row.is-new {
+    animation: p03-row-in var(--dur) var(--ease-out) backwards;
+    animation-delay: calc(var(--n) * 45ms);
+}
+
+@keyframes p03-row-in {
+    from {
+        opacity: 0;
+        translate: 0 16px;
+    }
+}
+
+/* ── общее для части ──────────────────────────────────────────────────── */
+
+/*
+ * .card (position: relative) объявлен в deck.css после .at и перебивает его position: absolute —
+ * у .card.at работает только top/left относительно потока. Возвращаем абсолют для своих карточек.
+ */
+.p03-type.at,
+.p03-sh.at,
+.p03-tp.at {
+    position: absolute;
+}
+
+/* Подзаголовок-пояснение справа/под заголовком: 36 / 1.45, --text-2. */
+.p03-lead {
+    color: var(--text-2);
+    font: 400 36px / 1.45 var(--font);
+}
+
+/*
+ * «→» в моно-тексте: в подмножествах JetBrains Mono/Onest (deck/tokens.css) нет U+2192,
+ * браузер берёт системный шрифт. Рисуем стрелку как в макете (JetBrains Mono), символ остаётся в тексте.
+ */
+.p03-arr {
+    position: relative;
+    display: inline-block;
+    width: 0.6em;
+    -webkit-text-fill-color: transparent;
+}
+
+.p03-arr::before,
+.p03-arr::after {
+    content: '';
+    position: absolute;
+    top: var(--arr-y, 50%);
+    border-color: currentColor;
+}
+
+.p03-arr::before {
+    left: 0.05em;
+    right: 0.07em;
+    margin-top: -0.04em;
+    border-top: 0.08em solid;
+}
+
+.p03-arr::after {
+    right: 0.132em;
+    box-sizing: border-box;
+    width: 0.3em;
+    height: 0.3em;
+    margin-top: -0.15em;
+    border-top: 0.08em solid;
+    border-right: 0.08em solid;
+    rotate: 45deg;
+}
+
+/* Штриховка «/» как в макете: линии 2 px с шагом 14 px по горизонтали. */
+.p03-sp__hatch,
+.p03-sp__scale i {
+    --hatch: rgb(255 92 157 / 0.55);
+    background: repeating-linear-gradient(
+        135deg,
+        transparent 0 1.83px,
+        var(--hatch) 1.83px 3.83px,
+        transparent 3.83px 9.9px
+    );
+}
+
+/* ── 04-11 · Все отступы — от одного модуля ───────────────────────────── */
+
+.p03-sp__module {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: underline dotted transparent;
+    text-underline-offset: 8px;
+    text-decoration-thickness: 2px;
+    transition: text-decoration-color var(--dur-fast) linear, color var(--dur-fast) linear;
+}
+
+.p03-sp__module:hover,
+.p03-sp__module:focus-visible {
+    color: var(--text);
+    text-decoration-color: var(--pink);
+    outline: none;
+}
+
+/* Демо в масштабе 2:1: 1s = --m px макета = 2 × --m px холста. */
+.p03-sp {
+    --m: 4;
+    --s: calc(var(--m) * 2px);
+    font-feature-settings: 'calt' 0;
+}
+
+.p03-sp,
+.p03-sp * {
+    transition-property: height, margin, padding, top, width, opacity;
+    transition-duration: var(--dur);
+    transition-timing-function: var(--ease-out);
+}
+
+.p03-sp__label {
+    width: 560px;
+    color: #d4d6db;
+    font: 400 28px / 40px var(--font);
+}
+
+.p03-sp__field {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 560px;
+    height: 112px;
+    margin-top: var(--s);
+    padding: 12px;
+    border: var(--stroke) solid rgb(142 147 156 / 0.65);
+    border-radius: 400px;
+    background: #36383d;
+}
+
+.p03-sp__tags {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 8px;
+    padding: 0 20px;
+    color: #e9ebed;
+    font: 400 28px / 40px var(--font);
+    white-space: nowrap;
+}
+
+.p03-sp__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px 8px 20px;
+    border-radius: 32px;
+    background: rgb(212 214 219 / 0.16);
+}
+
+.p03-sp__tag img {
+    width: 32px;
+    height: 32px;
+}
+
+.p03-sp__count {
+    margin-left: auto;
+    color: #a8acb3;
+    font-family: var(--font-display);
+}
+
+.p03-sp__chevron {
+    width: 40px;
+    height: 40px;
+    margin-right: 20px;
+}
+
+.p03-sp__drop {
+    position: relative;
+    overflow: hidden;
+    width: 560px;
+    margin-top: 8px;
+    padding-top: calc(var(--s) * 2);
+    border-radius: 64px;
+    background: #36383d;
+    color: #e9ebed;
+    font: 400 28px / 40px var(--font);
+}
+
+.p03-sp__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 88px;
+    padding: 0 32px;
+}
+
+.p03-sp__check {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 12px;
+    background: #82ac40;
+}
+
+.p03-sp__check img {
+    width: 24px;
+    height: 24px;
+}
+
+.p03-sp__foot {
+    padding: calc(var(--s) * 3) calc(var(--s) * 4);
+}
+
+.p03-sp__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 64px;
+    border-radius: 400px;
+    background: #46484e;
+    font-weight: 500;
+}
+
+.p03-sp__hatch {
+    position: absolute;
+    left: 0;
+    width: 560px;
+    pointer-events: none;
+}
+
+.p03-sp__hatch--1 {
+    top: 40px;
+    height: var(--s);
+}
+
+.p03-sp__hatch--2 {
+    top: 0;
+    height: calc(var(--s) * 2);
+}
+
+.p03-sp__hatch--3 {
+    top: calc(var(--s) * 2 + 88px);
+    height: calc(var(--s) * 3);
+}
+
+.p03-sp__hatch--4 {
+    top: calc(var(--s) * 5 + 88px);
+    left: auto;
+    right: 0;
+    width: calc(var(--s) * 4);
+    height: 64px;
+}
+
+/* Выноски: черта 28 px + «1s · 4 px»; центр — по середине своей штриховки. */
+.p03-sp__callout {
+    position: absolute;
+    left: 552px;
+    padding-left: 36px;
+    color: var(--text-3);
+    font: 400 var(--mono-size) / var(--mono-lh) var(--font-mono);
+    white-space: pre;
+    translate: 0 -50%;
+}
+
+.p03-sp__callout::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: calc(50% - 1px);
+    width: 28px;
+    height: 2px;
+    background: var(--pink);
+}
+
+.p03-sp__callout b {
+    color: var(--pink);
+    font-weight: 400;
+}
+
+.p03-sp__callout--1 {
+    top: calc(40px + var(--s) / 2);
+}
+
+.p03-sp__callout--2 {
+    top: calc(160px + var(--s) * 2);
+}
+
+.p03-sp__callout--3 {
+    top: calc(248px + var(--s) * 4.5);
+}
+
+.p03-sp__callout--4 {
+    top: calc(283px + var(--s) * 6);
+}
+
+.p03-sp__code {
+    display: flex;
+    flex-direction: column;
+    margin-top: 24px;
+    color: var(--text-3);
+    font: 400 40px / 1.4 var(--font-mono);
+    white-space: pre;
+}
+
+.p03-sp__code b {
+    color: var(--text);
+    font-weight: 400;
+}
+
+.p03-sp__code i {
+    color: var(--text-2);
+    font-style: normal;
+}
+
+/* Линейка шагов справа. */
+.p03-sp__scale {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.p03-sp__scale li {
+    display: grid;
+    grid-template-columns: 56px 72px auto;
+    column-gap: 0;
+    align-items: center;
+    height: 40px;
+    color: var(--text-dim);
+    font: 400 var(--mono-size) / var(--mono-lh) var(--font-mono);
+    white-space: nowrap;
+    transition: opacity var(--dur-fast) linear;
+}
+
+.p03-sp__scale b {
+    color: var(--text-3);
+    font-weight: 400;
+}
+
+.p03-sp__scale span {
+    text-align: right;
+}
+
+.p03-sp__scale i {
+    --hatch: rgb(111 107 99 / 0.7);
+    width: calc(var(--n) * 72px);
+    height: 40px;
+    margin-left: 24px;
+    transform-origin: left center;
+}
+
+.p03-sp__scale li.is-used {
+    color: var(--text-3);
+    cursor: default;
+}
+
+.p03-sp__scale li.is-used b {
+    color: var(--pink);
+}
+
+.p03-sp__scale li.is-used i {
+    --hatch: rgb(255 92 157 / 0.7);
+}
+
+.slide[data-id='04-11'].is-entered .p03-sp__scale i {
+    animation: p03-grow var(--dur-slow) var(--ease-out) backwards;
+    animation-delay: calc((var(--i, 0) + var(--i0, 0)) * var(--stagger) + 220ms);
+}
+
+@keyframes p03-grow {
+    from {
+        scale: 0 1;
+    }
+}
+
+/* Подсветка шага: наведение на строку линейки или выноску. */
+.slide[data-id='04-11'] .is-dim {
+    opacity: 0.22;
+}
+
+/* ── 04-12 · Скругления — та же линейка ──────────────────────────────── */
+
+.p03-rad__code {
+    color: var(--text-3);
+    font: 400 36px / 1.4 var(--font-mono);
+    white-space: pre;
+}
+
+.p03-rad__code b {
+    color: var(--text);
+    font-weight: 400;
+}
+
+.p03-rad__code i {
+    color: var(--text-2);
+    font-style: normal;
+}
+
+.p03-rad {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+}
+
+.p03-rad__row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 192px 544px;
+    align-items: center;
+    height: 112px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: opacity var(--dur-fast) linear;
+}
+
+.p03-rad__row:focus-visible {
+    outline: none;
+}
+
+.p03-rad.is-hover .p03-rad__row:not(:hover):not(:focus-visible) {
+    opacity: 0.35;
+}
+
+.p03-rad__tok {
+    color: var(--text-3);
+    font: 400 var(--mono-size) / var(--mono-lh) var(--font-mono);
+    white-space: pre;
+}
+
+.p03-rad__tok b {
+    color: var(--pink);
+    font-weight: 400;
+}
+
+.p03-rad__field {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 112px;
+    padding: 12px;
+    border-radius: var(--r);
+    background: #36383d;
+    color: #e9ebed;
+    font: 400 32px / 48px var(--font);
+    font-feature-settings: 'calt' 0;
+}
+
+.p03-rad__field > span:first-child {
+    flex: 1;
+    padding: 0 20px;
+}
+
+.p03-rad__btn {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding: 0 28px;
+    border-radius: var(--r);
+    background: #46484e;
+    font: 500 28px / 40px var(--font);
+}
+
+.p03-rad__arc {
+    position: absolute;
+    left: 186px;
+    top: -6px;
+    width: var(--a);
+    height: var(--a);
+    overflow: visible;
+    fill: none;
+    stroke: var(--pink);
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+.slide[data-id='04-12'].is-entered .p03-rad__arc path {
+    stroke-dasharray: 1;
+    animation: in-draw var(--dur-slow) var(--ease-in-out) backwards;
+    animation-delay: calc((var(--i, 0) + var(--i0, 0)) * var(--stagger) + 420ms);
+}
+
+/* ── 04-13 · Брейкпоинты — договорённость о макетах ─────────────────── */
+
+.p03-bp__axis {
+    background: var(--line-strong);
+}
+
+.p03-bp__span {
+    position: absolute;
+    top: -1px;
+    left: calc(var(--from, 0) * 1px - 144px);
+    width: calc((var(--to, 0) - var(--from, 0)) * 1px);
+    height: 4px;
+    border-radius: 2px;
+    background: var(--text);
+    opacity: 0;
+    transition:
+        opacity var(--dur-fast) linear,
+        left var(--dur) var(--ease-out),
+        width var(--dur) var(--ease-out);
+}
+
+.slide[data-id='04-13'].is-span .p03-bp__span {
+    opacity: 1;
+}
+
+.p03-bp__marks {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.p03-bp__mark {
+    position: absolute;
+    left: var(--cx);
+    top: 408px;
+    width: 0;
+    transition: opacity var(--dur-fast) linear;
+}
+
+.p03-bp__mark .chip {
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--text);
+    transform: translateX(-50%);
+}
+
+.p03-bp__mark i {
+    position: absolute;
+    left: -8px;
+    top: 72px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--text);
+}
+
+.p03-bp__cols {
+    display: grid;
+    grid-template-columns: repeat(4, 416px);
+}
+
+.p03-bp__col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: default;
+    transition: opacity var(--dur-fast) linear;
+}
+
+.p03-bp__col:focus-visible {
+    outline: none;
+}
+
+.slide[data-id='04-13'].is-span .p03-bp__col:not(.is-on),
+.slide[data-id='04-13'].is-span .p03-bp__mark:not(.is-on) {
+    opacity: 0.3;
+}
+
+.p03-bp__name {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    color: var(--text);
+    font: 400 52px / 1.15 var(--font);
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+}
+
+.p03-bp__name .chip {
+    letter-spacing: 0;
+}
+
+.p03-bp__key {
+    margin-top: 40px;
+    color: var(--text-3);
+    font: 400 var(--mono-size) / var(--mono-lh) var(--font-mono);
+}
+
+.p03-bp__size {
+    margin-top: 0.8px;
+    color: var(--text);
+    font: 400 44px / 1.2 var(--font);
+    letter-spacing: -0.01em;
+}
+
+.p03-bp__text {
+    margin-top: 32.2px;
+    color: var(--text-2);
+    font: 400 32px / 1.45 var(--font);
+    white-space: nowrap;
+}
+
+/* ── 04-14 · Тени — набор box-shadow ─────────────────────────────────── */
+
+.p03-sh__canvas {
+    position: absolute;
+    left: 38px;
+    top: 38px;
+    width: 880px;
+    height: 492px;
+    border-radius: var(--radius);
+    background: #ecebe7;
+}
+
+.p03-sh__paper {
+    position: absolute;
+    top: 107px;
+    width: 224px;
+    height: 240px;
+    padding: 20px 24px;
+    border: 0;
+    border-radius: var(--radius);
+    background: #fff;
+    color: #0c0c0d;
+    font: 400 var(--mono-size) / var(--mono-lh) var(--font-mono);
+    text-align: left;
+    cursor: default;
+    transition:
+        opacity var(--dur-fast) linear,
+        translate var(--dur) var(--ease-out);
+}
+
+.p03-sh__paper > span {
+    position: absolute;
+    left: 24px;
+    top: 20px;
+}
+
+.p03-sh__paper code {
+    position: absolute;
+    left: 24px;
+    bottom: 20px;
+    color: #8e939c;
+    font: 400 18px / 1.35 var(--font-mono);
+    opacity: 0;
+    transition: opacity var(--dur-fast) linear;
+}
+
+.p03-sh__paper--sm1 {
+    left: 40px;
+    box-shadow: 0 8px 12px rgb(17 18 20 / 0.05);
+}
+
+.p03-sh__paper--md1 {
+    left: 328px;
+    box-shadow:
+        0 6px 9px rgb(17 18 20 / 0.05),
+        0 16px 20px rgb(17 18 20 / 0.05);
+}
+
+.p03-sh__paper--lg1 {
+    left: 616px;
+    box-shadow:
+        0 10px 16px rgb(17 18 20 / 0.05),
+        0 24px 56px rgb(17 18 20 / 0.05);
+}
+
+.p03-sh__paper:focus-visible {
+    outline: none;
+}
+
+.slide[data-id='04-14'] .p03-sh__paper.is-on code {
+    opacity: 1;
+}
+
+.slide[data-id='04-14'].is-hl .p03-sh__paper:not(.is-on) {
+    opacity: 0.45;
+}
+
+.slide[data-id='04-14'] .row {
+    grid-template-columns: 48px 1fr;
+    padding: 44px 0;
+    transition: opacity var(--dur-fast) linear;
+}
+
+.slide[data-id='04-14'] .row__title {
+    line-height: 51px;
+}
+
+.slide[data-id='04-14'] .row__text {
+    margin-top: 8px;
+    line-height: 41px;
+}
+
+.slide[data-id='04-14'].is-hl .row:not(.is-on) {
+    opacity: 0.35;
+}
+
+/* ── 04-15 · Абстрактная палитра ─────────────────────────────────────── */
+
+.slide[data-id='04-15'] .title {
+    font-size: 120px;
+}
+
+.p03-pal {
+    height: 226px;
+}
+
+.p03-pal__name {
+    color: var(--text);
+    font: 400 var(--h2-size) / 1.15 var(--font);
+    letter-spacing: var(--h-tracking);
+}
+
+.p03-pal__token {
+    position: absolute;
+    left: 0;
+    top: 60px;
+    color: var(--text-3);
+    font: 400 22px / 1.3 var(--font-mono);
+}
+
+.p03-pal__strip,
+.p03-pal__steps {
+    position: absolute;
+    left: 264px;
+    width: 1368px;
+    display: grid;
+    grid-template-columns: repeat(var(--n), 1fr);
+}
+
+.p03-pal__strip {
+    top: 0;
+    height: 180px;
+    overflow: hidden;
+    border: var(--stroke) solid var(--line);
+    border-radius: 28px;
+}
+
+.p03-pal__sw {
+    position: relative;
+    padding: 0;
+    border: 0;
+    background: var(--c);
+    cursor: default;
+}
+
+.p03-pal__sw::after {
+    content: attr(data-hex);
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 16px;
+    color: rgb(17 18 20 / 0.7);
+    font: 400 18px / 1.3 var(--font-mono);
+    text-align: center;
+    opacity: 0;
+    translate: 0 6px;
+    transition:
+        opacity var(--dur-fast) linear,
+        translate var(--dur-fast) var(--ease-out);
+}
+
+.p03-pal__sw--dark::after {
+    color: rgb(255 255 255 / 0.8);
+}
+
+.p03-pal__sw:hover::after,
+.p03-pal__sw:focus-visible::after {
+    opacity: 1;
+    translate: 0 0;
+}
+
+.p03-pal__sw:focus-visible {
+    outline: none;
+}
+
+.p03-pal__steps {
+    top: 196px;
+    color: var(--text-3);
+    font: 400 22px / 1.3 var(--font-mono);
+    text-align: center;
+}
+
+/* ── 04-16 · Имя говорит не о цвете ──────────────────────────────────── */
+
+.slide[data-id='04-16'] .title {
+    font-size: 112px;
+}
+
+.p03-br {
+    border-top: var(--stroke) solid var(--line);
+}
+
+.p03-br li {
+    display: grid;
+    grid-template-columns: 264px 384px 392px 1fr;
+    align-items: center;
+    height: 176px;
+    border-bottom: var(--stroke) solid var(--line);
+}
+
+.p03-br__app {
+    color: var(--text-3);
+    font: 400 22px / 1.3 var(--font-mono);
+}
+
+.p03-br__sw {
+    width: 320px;
+    height: 88px;
+    border-radius: var(--radius);
+    background: var(--c);
+    transform-origin: left center;
+}
+
+.slide[data-id='04-16'].is-entered .p03-br__sw {
+    animation: p03-grow var(--dur-slow) var(--ease-out) backwards;
+    animation-delay: calc((var(--i, 0) + var(--i0, 0)) * var(--stagger) + 260ms);
+}
+
+.p03-br__name {
+    color: var(--text);
+    font: 400 var(--h2-size) / 1.15 var(--font);
+    letter-spacing: var(--h-tracking);
+}
+
+.p03-br__ref {
+    color: var(--text-2);
+    font: 400 22px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+/* ── 04-17 · Оттенок назван по роли ──────────────────────────────────── */
+
+.slide[data-id='04-17'] .title {
+    font-size: 120px;
+}
+
+.p03-sc {
+    overflow: hidden;
+    border: var(--stroke) solid #cfccc5;
+    border-radius: var(--radius-lg);
+    background: #e4e2dc;
+    --sc-label: #55524c;
+    --sc-value: #0c0c0d;
+}
+
+.p03-sc--dark {
+    border-color: var(--line);
+    background: var(--surface);
+    --sc-label: var(--text-3);
+    --sc-value: var(--text);
+}
+
+.p03-sc__label {
+    position: absolute;
+    left: 62px;
+    top: 33.5px;
+    color: var(--sc-label);
+    font: 400 22px / 1.3 var(--font-mono);
+}
+
+.p03-sc__label::before {
+    content: '';
+    position: absolute;
+    left: -24px;
+    top: 8.5px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--text-dim);
+}
+
+.p03-sc--dark .p03-sc__label::before {
+    background: var(--pink);
+}
+
+.p03-sc__strip {
+    position: absolute;
+    left: 38px;
+    top: 102px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    width: 720px;
+    height: 264px;
+    overflow: hidden;
+    border: var(--stroke) solid #cfccc5;
+    border-radius: var(--radius);
+}
+
+.p03-sc--dark .p03-sc__strip {
+    border-color: var(--line);
+}
+
+.p03-sc__strip i {
+    background: var(--c);
+}
+
+.p03-sc__roles {
+    position: absolute;
+    left: 38px;
+    top: 102px;
+    display: grid;
+    grid-template-columns: repeat(5, 144px);
+    height: 380px;
+}
+
+.p03-sc__roles button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 0 4.4px;
+    border: 0;
+    background: none;
+    color: var(--sc-value);
+    font: inherit;
+    cursor: default;
+}
+
+.p03-sc__roles button:focus-visible {
+    outline: none;
+}
+
+.p03-sc__roles span {
+    color: var(--sc-label);
+    font: 400 22px / 1.3 var(--font-mono);
+}
+
+.p03-sc__roles b {
+    margin-top: 8.4px;
+    font: 400 var(--h2-size) / 1.15 var(--font);
+    letter-spacing: var(--h-tracking);
+}
+
+.p03-sc :is(.p03-sc__strip i, .p03-sc__roles button) {
+    transition: opacity var(--dur-fast) linear;
+}
+
+.slide[data-id='04-17'][data-role] .p03-sc [data-role] {
+    opacity: 0.25;
+}
+
+.slide[data-id='04-17'][data-role='min'] .p03-sc [data-role='min'],
+.slide[data-id='04-17'][data-role='mid'] .p03-sc [data-role='mid'],
+.slide[data-id='04-17'][data-role='base'] .p03-sc [data-role='base'],
+.slide[data-id='04-17'][data-role='big'] .p03-sc [data-role='big'],
+.slide[data-id='04-17'][data-role='max'] .p03-sc [data-role='max'] {
+    opacity: 1;
+}
+
+/* ── 04-18 · О тёмной теме думают на этапе токенов ───────────────────── */
+
+.p03-dm {
+    --split: 816px;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    cursor: ew-resize;
+    touch-action: none;
+    user-select: none;
+}
+
+/* Один интерфейс, два набора значений токенов (@s7/styles palette: light / dark). */
+.p03-dm__ui {
+    position: absolute;
+    inset: 0;
+    background: var(--dm-bg);
+    color: var(--dm-text);
+    font-feature-settings: 'calt' 0;
+    --dm-bg: #fff;
+    --dm-text: #232528;
+    --dm-text-2: #8e939c;
+    --dm-tag: #edf5e0;
+    --dm-miles: #90c241;
+    --dm-rule: rgb(168 172 179 / 0.3);
+    --dm-track: rgb(212 214 219 / 0.5);
+    --dm-seg: #fff;
+    --dm-seg-text: #232528;
+}
+
+.p03-dm__ui--light {
+    clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+
+.p03-dm__ui--dark {
+    clip-path: inset(0 0 0 var(--split));
+    --dm-bg: #232528;
+    --dm-text: #e9ebed;
+    --dm-text-2: #a8acb3;
+    --dm-tag: #3a4530;
+    --dm-miles: #82ac40;
+    --dm-rule: rgb(142 147 156 / 0.3);
+    --dm-track: rgb(96 100 107 / 0.5);
+    --dm-seg: #e9ebed;
+    --dm-seg-text: #232528;
+}
+
+.p03-dm.is-anim .p03-dm__ui,
+.p03-dm.is-anim .p03-dm__seam {
+    transition:
+        clip-path var(--dur-slow) var(--ease-in-out),
+        left var(--dur-slow) var(--ease-in-out);
+}
+
+.p03-dm__ui > * {
+    position: absolute;
+}
+
+.p03-dm__avatar {
+    left: 135px;
+    top: 159px;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+.p03-dm__name {
+    left: 423px;
+    top: 144px;
+    font: 500 66px / 78px var(--font);
+    white-space: nowrap;
+}
+
+.p03-dm__id {
+    left: 423px;
+    top: 240px;
+    color: var(--dm-text-2);
+    font: 400 27px / 42px var(--font);
+}
+
+.p03-dm__tag {
+    left: 600px;
+    top: 240px;
+    padding: 6px 15px;
+    border-radius: 24px;
+    background: var(--dm-tag);
+    font: 400 21px / 30px var(--font);
+    white-space: nowrap;
+}
+
+.p03-dm__miles {
+    left: 423px;
+    top: 318px;
+    display: flex;
+    color: var(--dm-miles);
+    font: 500 48px / 54px var(--font);
+    letter-spacing: -0.02em;
+}
+
+/* значок миль из макета — маской, чтобы красился токеном miles */
+.p03-dm__miles i {
+    width: 72px;
+    height: 72px;
+    margin-top: -9px;
+    background: currentColor;
+    mask: url('../assets/04/04-18-miles.svg') center / contain no-repeat;
+}
+
+.p03-dm__cap {
+    left: var(--l);
+    top: 381px;
+    color: var(--dm-text-2);
+    font: 400 24px / 33px var(--font);
+    white-space: nowrap;
+}
+
+.p03-dm__num {
+    left: var(--l);
+    top: 318px;
+    font: 500 48px / 54px var(--font);
+}
+
+.p03-dm__rule {
+    left: var(--l);
+    top: 318px;
+    width: 1.5px;
+    height: 96px;
+    background: var(--dm-rule);
+}
+
+.p03-dm__switch {
+    left: 1263px;
+    top: 48px;
+    display: flex;
+    height: 72px;
+    padding: 3px;
+    border-radius: 300px;
+    background: var(--dm-track);
+}
+
+.p03-dm__switch button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 151.5px;
+    height: 100%;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 300px;
+    background: transparent;
+    color: var(--dm-text);
+    font: 400 21px / 30px var(--font-display);
+    cursor: pointer;
+}
+
+.p03-dm__switch button.is-on {
+    background: var(--dm-seg);
+    color: var(--dm-seg-text);
+    cursor: default;
+}
+
+.p03-dm__switch button:focus-visible {
+    outline: 2px solid var(--pink);
+    outline-offset: 2px;
+}
+
+.p03-dm__switch i {
+    width: 30px;
+    height: 30px;
+    background: currentColor;
+    mask: url('../assets/04/04-18-sun.svg') center / contain no-repeat;
+}
+
+.p03-dm__switch i.p03-dm__moon {
+    mask-image: url('../assets/04/04-18-moon.svg');
+}
+
+/* Шов между схемами: виден только при наведении — исходный кадр как в макете. */
+.p03-dm__seam {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--split);
+    width: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur-fast) linear;
+}
+
+.p03-dm__seam::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -1px;
+    width: 2px;
+    background: var(--pink);
+}
+
+.p03-dm__seam::after {
+    content: '↔';
+    position: absolute;
+    left: -28px;
+    top: calc(50% - 28px);
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--pink);
+    color: #fff;
+    font: 500 28px / 1 var(--font);
+}
+
+.p03-dm:hover .p03-dm__seam,
+.p03-dm.is-drag .p03-dm__seam {
+    opacity: 1;
+}
+
+/* ── 04-19 · Один токен — два цвета ──────────────────────────────────── */
+
+.slide[data-id='04-19'] .title {
+    font-size: 128px;
+}
+
+.p03-fork {
+    overflow: visible;
+    fill: none;
+    stroke: var(--pink);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Импульс по связи: короткий яркий отрезок пробегает путь (цикл, только на активном слайде). */
+.p03-pulse {
+    fill: none;
+    stroke: #ffd3e4;
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 0.06 1;
+    stroke-dashoffset: 0.06;
+    opacity: 0;
+}
+
+.slide[data-id='04-19'].is-entered .p03-pulse {
+    animation: p03-pulse 3.2s var(--ease-in-out) 1.6s infinite;
+}
+
+@keyframes p03-pulse {
+    0% {
+        stroke-dashoffset: 0.06;
+        opacity: 0;
+    }
+    8% {
+        opacity: 1;
+    }
+    55% {
+        stroke-dashoffset: -0.94;
+        opacity: 1;
+    }
+    62%,
+    100% {
+        stroke-dashoffset: -0.94;
+        opacity: 0;
+    }
+}
+
+.p03-tp__token {
+    padding: 14px 32px;
+    border: 3px solid var(--pink);
+    border-radius: var(--radius-round);
+    background: var(--bg);
+    color: var(--pink);
+    font: 400 36px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p03-tp__hex {
+    color: var(--text-3);
+    font: 400 28px / 1.3 var(--font-mono);
+    white-space: pre;
+}
+
+.p03-tp__hex b {
+    color: var(--text);
+    font-weight: 400;
+}
+
+.p03-tp {
+    --tp-label: #80848c;
+    --tp-field: #f6f6f7;
+    --tp-text: #232528;
+    font-feature-settings: 'calt' 0;
+}
+
+.p03-tp--dark {
+    --tp-label: #d4d6db;
+    --tp-field: #36383d;
+    --tp-text: #e9ebed;
+}
+
+.p03-tp__label {
+    position: absolute;
+    left: 82px;
+    top: 50px;
+    color: var(--tp-label);
+    font: 400 30.8px / 44px var(--font);
+}
+
+.p03-tp__field {
+    position: absolute;
+    left: 82px;
+    top: 102.8px;
+    display: flex;
+    align-items: center;
+    width: 616px;
+    height: 123.2px;
+    padding: 0 35.2px;
+    border-radius: 440px;
+    background: var(--tp-field);
+    color: var(--tp-text);
+    font: 400 35.2px / 52.8px var(--font);
+}
+
+.p03-tp__mark {
+    position: absolute;
+    left: 120px;
+    top: 191px;
+    width: 224px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--pink);
+}
+
+.slide[data-id='04-19'].is-entered .p03-tp__mark {
+    animation: p03-mark 3.2s var(--ease-in-out) 1.6s infinite;
+}
+
+/* подчёркивание вспыхивает, когда импульс доходит до поля */
+@keyframes p03-mark {
+    0%,
+    50% {
+        box-shadow: 0 0 0 0 rgb(255 92 157 / 0);
+    }
+    58% {
+        box-shadow: 0 0 18px 4px rgb(255 92 157 / 0.55);
+    }
+    80%,
+    100% {
+        box-shadow: 0 0 0 0 rgb(255 92 157 / 0);
+    }
+}
+
+/* ── 04-20 · Стандарт — CSS-переменные ───────────────────────────────── */
+
+.p03-cv__cap {
+    color: var(--text-2);
+    font: 400 32px / 1.3 var(--font);
+    white-space: nowrap;
+}
+
+.p03-cv__code {
+    color: var(--text);
+    font: 400 40px / 1.4 var(--font-mono);
+    white-space: pre;
+}
+
+.p03-cv__code span {
+    color: var(--text-3);
+}
+
+.p03-cv__code b {
+    color: var(--pink);
+    font-weight: 400;
+}
+
+.p03-cv__arrows {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: visible;
+    pointer-events: none;
+    fill: none;
+    stroke: var(--pink);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.slide[data-id='04-20'].is-entered .p03-pulse--a {
+    animation: p03-pulse 3.6s var(--ease-in-out) 1.6s infinite;
+}
+
+.slide[data-id='04-20'].is-entered .p03-pulse--b {
+    animation: p03-pulse 3.6s var(--ease-in-out) 2.4s infinite;
+}
+
+.p03-cv__schemes {
+    display: flex;
+    flex-direction: column;
+}
+
+.p03-cv__schemes button {
+    position: relative;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font: 400 34px / 1.5 var(--font-mono);
+    text-align: left;
+    white-space: pre;
+    cursor: pointer;
+    transition: opacity var(--dur-fast) linear;
+}
+
+.p03-cv__schemes button:focus-visible {
+    outline: none;
+}
+
+.p03-cv__schemes button > span {
+    color: var(--text-3);
+}
+
+.p03-cv__schemes .p03-cv__sel {
+    color: var(--text-2);
+}
+
+.p03-cv__sel span {
+    color: var(--text);
+}
+
+.p03-cv__schemes b {
+    color: var(--pink);
+    font-weight: 400;
+}
+
+.p03-cv__schemes i {
+    position: absolute;
+    left: 1541px;
+    top: calc(50% - 14px);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--c);
+}
+
+.p03-cv__schemes [data-scheme='light'] i {
+    width: 26px;
+    height: 26px;
+    margin: 1px;
+    box-shadow: 0 0 0 2px var(--line-strong);
+}
+
+.p03-cv__schemes.is-pick button:not(.is-on) {
+    opacity: 0.3;
+}
+
+/* ── 04-21 · Тему можно переопределить для части дерева ──────────────── */
+
+.p03-ov__glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        820px 280px at 879.8px 836.8px,
+        rgb(255 92 157 / 0.24),
+        rgb(255 92 157 / 0.13) 35%,
+        rgb(255 92 157 / 0.05) 65%,
+        rgb(255 92 157 / 0)
+    );
+    transition: opacity var(--dur) linear;
+}
+
+.slide[data-id='04-21'].is-plain .p03-ov__glow {
+    opacity: 0;
+}
+
+.p03-ov__tree {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: visible;
+    pointer-events: none;
+    fill: none;
+    stroke: var(--text-dim);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.p03-ov__tree .p03-ov__branch {
+    stroke: var(--pink);
+    stroke-width: 6;
+    transition: stroke var(--dur) linear, stroke-width var(--dur) linear;
+}
+
+.slide[data-id='04-21'].is-plain .p03-ov__tree .p03-ov__branch {
+    stroke: var(--text-dim);
+    stroke-width: 4;
+}
+
+.p03-ov__node {
+    padding: 14px 28px;
+    border: var(--stroke) solid var(--line-strong);
+    border-radius: var(--radius-round);
+    background: var(--surface);
+    color: var(--text);
+    font: 400 28px / 1.3 var(--font-mono);
+    white-space: pre;
+    cursor: pointer;
+    transition: border-color var(--dur) linear;
+}
+
+.p03-ov__node span {
+    color: var(--text-2);
+    transition: color var(--dur) linear;
+}
+
+.p03-ov__node:hover,
+.p03-ov__node:focus-visible {
+    border-color: var(--text-3);
+    outline: none;
+}
+
+.p03-ov__node--override {
+    border: 3px solid var(--pink);
+}
+
+.p03-ov__node--override:hover,
+.p03-ov__node--override:focus-visible {
+    border-color: #ff8dba;
+}
+
+.p03-ov__node--override span {
+    color: var(--pink);
+}
+
+.slide[data-id='04-21'].is-plain .p03-ov__node--override {
+    border-color: var(--line-strong);
+}
+
+.slide[data-id='04-21'].is-plain .p03-ov__node--override span {
+    color: var(--text-dim);
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+}
+
+/* Листья: значения токенов задаёт тема (схема) + переопределение primary. */
+.p03-ov__leaf {
+    display: flex;
+    gap: 24px;
+    font-feature-settings: 'calt' 0;
+    --ov-field: #36383d;
+    --ov-text: #e9ebed;
+    --ov-primary: #82ac40;
+}
+
+.p03-ov__leaf--override {
+    --ov-primary: #09909c;
+}
+
+.slide[data-id='04-21'].is-light .p03-ov__leaf {
+    --ov-field: #f6f6f7;
+    --ov-text: #232528;
+    --ov-primary: #90c241;
+}
+
+.slide[data-id='04-21'].is-light .p03-ov__leaf--override {
+    --ov-primary: #00a1ae;
+}
+
+.slide[data-id='04-21'].is-plain .p03-ov__leaf--override {
+    --ov-primary: #82ac40;
+}
+
+.slide[data-id='04-21'].is-light.is-plain .p03-ov__leaf--override {
+    --ov-primary: #90c241;
+}
+
+.p03-ov__field,
+.p03-ov__btn {
+    display: flex;
+    align-items: center;
+    height: 123.2px;
+    border-radius: 440px;
+    font: 400 35.2px / 52.8px var(--font);
+    transition:
+        background-color var(--dur) var(--ease-out),
+        color var(--dur) var(--ease-out);
+}
+
+.p03-ov__field {
+    width: 520px;
+    padding: 0 35.2px;
+    background: var(--ov-field);
+    color: var(--ov-text);
+}
+
+.p03-ov__btn {
+    padding: 0 52.8px;
+    background: var(--ov-primary);
+    color: #e9ebed;
+    font-weight: 500;
+}
+
+.slide[data-id='04-21'].is-light .p03-ov__btn {
+    color: #fff;
+}
+
+.p03-ov__note {
+    color: var(--text-2);
+    font: 400 32px / 1.3 var(--font);
+    white-space: nowrap;
+}
+
+/* ── движение: уважаем prefers-reduced-motion для своих циклов и «роста» ─ */
+
+@media (prefers-reduced-motion: reduce) {
+    .slide[data-id='04-11'] .p03-sp__scale i,
+    .slide[data-id='04-12'] .p03-rad__arc path,
+    .slide[data-id='04-16'] .p03-br__sw,
+    .slide[data-id='04-19'] .p03-pulse,
+    .slide[data-id='04-19'] .p03-tp__mark,
+    .slide[data-id='04-20'] .p03-pulse {
+        animation: none !important;
+    }
+
+    .p03-sp,
+    .p03-sp *,
+    .p03-dm.is-anim .p03-dm__ui {
+        transition: none !important;
+    }
+}

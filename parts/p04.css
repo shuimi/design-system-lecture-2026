@@ -1,0 +1,1371 @@
+/* p04 · 04-22 … 04-33 · Промышленная ДС: иконография и спецификация компонента */
+
+/* ── общее для части ───────────────────────────────────────────────────── */
+
+/* абзац-пояснение 36/1.45 (04-23, 04-24, 04-28, 04-29) */
+.p04-lead {
+    color: var(--text-2);
+    font: 400 36px / 1.45 var(--font);
+}
+
+/* моно-подписи в макете части — 22px, а не 20 (.label основы) */
+.slide:is([data-id='04-25'], [data-id='04-30'], [data-id='04-31'], [data-id='04-32']) .label {
+    font-size: 22px;
+}
+
+/* чип-акцент: розовая рамка и текст */
+.p04-chip--accent,
+.p04-doc--hot .p04-doc__chip {
+    border-color: var(--pink);
+    color: var(--pink);
+}
+
+/* строки с разделителями: в макете номер уже/шире и другой ритм, чем в 04-10 */
+.p04-rows .row {
+    grid-template-columns: 56px 1fr;
+    padding: 28px 0;
+}
+
+.p04-rows .row__text {
+    margin-top: 8px;
+}
+
+/* Figma округляет высоту строк текста до целых px: 44 × 1.15 → 51, 28 × 1.45 → 41 */
+.p04-rows .row__title {
+    line-height: 51px;
+}
+
+.p04-rows .row__text {
+    line-height: 41px;
+}
+
+.p04-rows--27 .row {
+    grid-template-columns: 72px 1fr;
+    padding: 29px 0;
+}
+
+.p04-rows--27 .row__text {
+    margin-top: 6px;
+}
+
+/* ── 04-22 · Иконка — токен ────────────────────────────────────────────── */
+
+.p04-iconfield {
+    --stagger: 28ms;
+    display: grid;
+    grid-template-columns: repeat(12, 72px);
+    justify-content: space-between;
+    row-gap: 80px;
+}
+
+.p04-iconfield img {
+    width: 72px;
+    height: 72px;
+}
+
+.p04-title-xl {
+    font-size: 184px;
+}
+
+/* ── 04-23 · Монохромная иконка красится токеном ───────────────────────── */
+
+.p04-snippet {
+    color: var(--text-3);
+    font: 400 34px / 1.5 var(--font-mono);
+    white-space: pre;
+}
+
+.p04-snippet b,
+.p04-pipe__code b {
+    font-weight: 400;
+    color: var(--text);
+}
+
+.p04-theme {
+    /* токены схемы: «Dark» и «Light» — значения из макета */
+    --theme-bg: #020203;
+    --theme-line: #2a2d33;
+    --theme-label: #8f8b82;
+    --theme-icon: var(--ui-40);
+    --theme-chip-bg: var(--surface);
+    --theme-chip-line: var(--line-strong);
+    --theme-chip-text: var(--text-2);
+
+    position: absolute;
+    left: 38px;
+    top: var(--y);
+    width: 656px;
+    height: 400px;
+    padding: 0;
+    border: var(--stroke) solid var(--theme-line);
+    border-radius: var(--radius);
+    background: var(--theme-bg);
+    color: var(--theme-icon);
+    text-align: left;
+    cursor: pointer;
+    transition:
+        background-color var(--dur) var(--ease-in-out),
+        border-color var(--dur) var(--ease-in-out),
+        color var(--dur) var(--ease-in-out);
+}
+
+.p04-theme.is-light {
+    --theme-bg: #e4e2dc;
+    --theme-line: #cfccc5;
+    --theme-label: #55524c;
+    --theme-icon: #222428;
+    --theme-chip-bg: #e4e2dc;
+    --theme-chip-line: #cfccc5;
+    --theme-chip-text: #55524c;
+}
+
+.p04-theme:focus-visible {
+    outline: 4px solid var(--text);
+    outline-offset: 4px;
+}
+
+.p04-theme__name {
+    position: absolute;
+    left: 30px;
+    top: 30px;
+    color: var(--theme-label);
+    font: 400 22px / 1.3 var(--font-mono);
+    transition: color var(--dur) var(--ease-in-out);
+}
+
+.p04-theme__icon {
+    position: absolute;
+    left: 226px;
+    top: 98px;
+    width: 200px;
+    height: 200px;
+    fill: currentColor;
+}
+
+.p04-theme__chip {
+    position: absolute;
+    left: 304px;
+    top: 317px;
+    border-color: var(--theme-chip-line);
+    background: var(--theme-chip-bg);
+    color: var(--theme-chip-text);
+    transition:
+        background-color var(--dur) var(--ease-in-out),
+        border-color var(--dur) var(--ease-in-out),
+        color var(--dur) var(--ease-in-out);
+}
+
+.p04-theme.is-flipping .p04-theme__icon {
+    animation: p04-icon-nudge var(--dur) var(--ease-out);
+}
+
+@keyframes p04-icon-nudge {
+    40% {
+        scale: 0.94;
+    }
+}
+
+/* ── 04-24 · Цветные иконки не перекрашиваем ───────────────────────────── */
+
+.p04-group {
+    position: absolute;
+    left: var(--x);
+    top: 408px;
+    width: 523px;
+    height: 576px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 48px;
+    border-radius: 32px;
+}
+
+.p04-group__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    color: var(--text-3);
+    font: 400 22px / 1.3 var(--font-mono);
+}
+
+.p04-plate {
+    position: relative;
+    flex: none;
+    width: 427px;
+    height: 184px;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: #e4e2dc;
+}
+
+.p04-plate__s7 {
+    position: absolute;
+    left: 34px;
+    top: 34px;
+    width: 360px;
+    height: 115.2px;
+}
+
+.p04-plate--row {
+    display: flex;
+    gap: 24px;
+    padding: 56px 34px;
+}
+
+.p04-plate--row > * {
+    flex: none;
+    width: 72px;
+    height: 72px;
+}
+
+.p04-plate__tbank {
+    position: relative;
+}
+
+.p04-plate__tbank img {
+    position: absolute;
+    left: 4.5px;
+    top: 9px;
+    width: 63px;
+    height: 63px;
+}
+
+/* RU и DE в макете — три прямоугольника, не картинка */
+.p04-flag {
+    background: var(--flag) 0 14.4px / 72px 43.2px no-repeat;
+}
+
+.p04-flag--ru {
+    --flag: linear-gradient(#f1f3f8 0 33.333%, #3367d6 0 66.667%, #d22630 0);
+}
+
+.p04-flag--de {
+    --flag: linear-gradient(#262626 0 33.333%, #f01515 0 66.667%, #ffd521 0);
+}
+
+.p04-group__text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.p04-group__title {
+    font: 400 var(--h2-size) / 1.15 var(--font);
+    letter-spacing: var(--h-tracking);
+}
+
+.p04-group__sub {
+    color: var(--text-2);
+    font: 400 var(--body-size) / var(--body-lh) var(--font);
+}
+
+/* ── 04-25 · Конвейер Figma → SVGO → SVGR ──────────────────────────────── */
+
+.p04-pipe__stage {
+    position: absolute;
+    left: var(--x);
+    top: 0;
+    width: var(--w);
+    height: 576px;
+    border-radius: 32px;
+}
+
+/* «по конвейеру идёт иконка»: мягкая подсветка этапов по очереди (цикл) */
+.p04-pipe__stage::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 30px;
+    box-shadow:
+        inset 0 0 0 2px rgb(255 92 157 / 0.55),
+        inset 0 0 80px rgb(255 92 157 / 0.07);
+    opacity: 0;
+    pointer-events: none;
+    animation: p04-pipe-glow 6.6s var(--ease-in-out) infinite;
+    animation-delay: calc(var(--stage, 0) * 2.2s + 1.6s);
+}
+
+.p04-pipe__stage:nth-child(2) {
+    --stage: 1;
+}
+
+.p04-pipe__stage:nth-child(3) {
+    --stage: 2;
+}
+
+@keyframes p04-pipe-glow {
+    0%,
+    30%,
+    100% {
+        opacity: 0;
+    }
+
+    8%,
+    20% {
+        opacity: 1;
+    }
+}
+
+.p04-pipe__label {
+    position: absolute;
+    left: 38px;
+    top: 34px;
+}
+
+.p04-pipe__node {
+    position: absolute;
+    left: 76px;
+    top: 172px;
+    width: 228px;
+    height: 228px;
+    border: var(--stroke) solid var(--line);
+    border-radius: 42px;
+    background: var(--bg);
+}
+
+.p04-pipe__node img {
+    position: absolute;
+    left: 37px;
+    top: 37px;
+    width: 150px;
+    height: 150px;
+}
+
+.p04-pipe__name {
+    position: absolute;
+    left: 26px;
+    top: 416px;
+}
+
+.p04-pipe__code {
+    position: absolute;
+    left: 41px;
+    top: 186px;
+    color: var(--text-3);
+    font: 400 36px / 1.4 var(--font-mono);
+    white-space: pre;
+}
+
+.p04-pipe__jsx {
+    position: absolute;
+    left: 39px;
+    top: 260px;
+    color: var(--text);
+    font: 400 38px / 1.4 var(--font-mono);
+    white-space: pre;
+}
+
+.p04-pipe__link {
+    position: absolute;
+    left: var(--x);
+    top: 277px;
+    width: 60px;
+    height: 22px;
+    overflow: visible;
+    fill: none;
+    stroke: var(--line-strong);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* импульс по стрелке между этапами */
+.p04-pipe__pulse {
+    stroke: var(--pink);
+    stroke-width: 3;
+    stroke-dasharray: 0.3 1.4;
+    stroke-dashoffset: 0.3;
+    opacity: 0;
+    animation: p04-pipe-run 6.6s linear infinite;
+    animation-delay: calc(var(--stage, 0) * 2.2s + 3s);
+}
+
+.p04-pipe__link:last-child .p04-pipe__pulse {
+    --stage: 1;
+}
+
+@keyframes p04-pipe-run {
+    0% {
+        stroke-dashoffset: 0.3;
+        opacity: 0;
+    }
+
+    2% {
+        opacity: 1;
+    }
+
+    12% {
+        stroke-dashoffset: -1;
+        opacity: 1;
+    }
+
+    13%,
+    100% {
+        stroke-dashoffset: -1;
+        opacity: 0;
+    }
+}
+
+/* ── 04-26 · Витрина: метаданные, группы, виртуализация ───────────────── */
+
+.p04-shelf__groups {
+    position: absolute;
+    left: 38px;
+    top: 38px;
+    display: flex;
+    gap: 12px;
+}
+
+.p04-shelf__groups .chip {
+    transition:
+        border-color var(--dur-fast) linear,
+        color var(--dur-fast) linear;
+}
+
+.p04-shelf__groups .chip.is-on {
+    border-color: var(--text-2);
+    color: var(--text);
+}
+
+.p04-shelf__groups .chip:not(.is-on):hover {
+    color: var(--text);
+}
+
+/* счётчик виртуализации: появляется, когда зритель трогает витрину */
+.p04-shelf__meta {
+    position: absolute;
+    right: 46px;
+    top: 38px;
+    color: var(--text-dim);
+    font: 400 22px / 48.6px var(--font-mono);
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity var(--dur) linear;
+}
+
+.p04-shelf.is-live .p04-shelf__meta {
+    opacity: 1;
+}
+
+.p04-shelf__meta b {
+    font-weight: 400;
+    color: var(--text-2);
+}
+
+.p04-shelf__scroll {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 119px;
+    bottom: 0;
+    overflow: hidden auto;
+    scrollbar-width: none;
+    outline: none;
+}
+
+.p04-shelf__scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.p04-shelf__grid {
+    display: grid;
+    grid-template-columns: repeat(7, 201.143px);
+    gap: 24px;
+    padding: 0 38px 38px;
+}
+
+.p04-shelf__grid.is-virtual {
+    display: block;
+    position: relative;
+    padding: 0;
+}
+
+.p04-shelf__grid.is-virtual .p04-tile {
+    position: absolute;
+    left: calc(38px + var(--col) * 225.143px);
+    top: calc(var(--row) * 248px);
+}
+
+.p04-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    width: 201.143px;
+    height: 224px;
+    padding: 48px 4px 0;
+    border: var(--stroke) solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--ui-40);
+}
+
+.p04-tile img,
+.p04-tile svg {
+    flex: none;
+    width: 72px;
+    height: 72px;
+}
+
+/* длинные имена из пакета переносятся по границам слов (<wbr> перед заглавной), не больше двух строк */
+.p04-tile span {
+    display: -webkit-box;
+    max-width: 100%;
+    overflow: hidden;
+    color: var(--text-3);
+    font: 400 22px / 1.3 var(--font-mono);
+    text-align: center;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.p04-tile.is-new {
+    animation: p04-tile-in var(--dur) var(--ease-out) backwards;
+    animation-delay: calc(var(--n, 0) * 18ms);
+}
+
+@keyframes p04-tile-in {
+    from {
+        opacity: 0;
+        translate: 0 16px;
+    }
+}
+
+/* ── 04-27 · Ошибка — на языке дизайнера ───────────────────────────────── */
+
+.p04-log__text {
+    position: absolute;
+    left: 38px;
+    top: 110px;
+    color: var(--text);
+    /* 32 × 1.42 — Figma округляет шаг строки до 45 */
+    font: 400 32px / 45px var(--font-mono);
+}
+
+.p04-log__text p {
+    min-height: 45px;
+    white-space: pre;
+}
+
+.p04-log__text .p04-log__dim {
+    color: var(--text-3);
+}
+
+.p04-log__text i {
+    font-style: normal;
+    color: var(--text-dim);
+}
+
+.p04-log__text s {
+    text-decoration: none;
+    color: var(--text-2);
+}
+
+.p04-log__text mark {
+    background: none;
+    color: var(--pink);
+}
+
+.p04-log__text u {
+    color: var(--text-2);
+    text-decoration-thickness: from-font;
+    text-underline-position: from-font;
+    text-decoration-skip-ink: none;
+}
+
+.p04-log__wave {
+    position: absolute;
+    left: 324.94px;
+    top: 511.5px;
+    width: 194.121px;
+    height: 11px;
+    overflow: visible;
+    fill: none;
+    stroke: var(--pink);
+    stroke-width: 3;
+}
+
+/* ── 04-28 · Три документа ─────────────────────────────────────────────── */
+
+.p04-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.p04-glow--28 {
+    background: radial-gradient(
+        1190.4px 1080px at 1516.8px 1058.4px,
+        rgb(255 92 157 / 0.2),
+        rgb(255 92 157 / 0.134) 16.667%,
+        rgb(255 92 157 / 0.082) 33.333%,
+        rgb(255 92 157 / 0.0435) 50%,
+        rgb(255 92 157 / 0.0178) 66.667%,
+        rgb(255 92 157 / 0.0039) 83.333%,
+        rgb(255 92 157 / 0)
+    );
+}
+
+.p04-doc {
+    position: absolute;
+    left: var(--x);
+    top: 536px;
+    width: 522.667px;
+    height: 448px;
+    border-radius: 32px;
+}
+
+.p04-doc--hot::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        679.47px 627.2px at calc(100% + 2px) -2px,
+        rgb(255 92 157 / 0.24),
+        rgb(255 92 157 / 0.1607) 16.667%,
+        rgb(255 92 157 / 0.0984) 33.333%,
+        rgb(255 92 157 / 0.0522) 50%,
+        rgb(255 92 157 / 0.0214) 66.667%,
+        rgb(255 92 157 / 0.0047) 83.333%,
+        rgb(255 92 157 / 0)
+    );
+}
+
+.p04-doc__num {
+    position: absolute;
+    left: 46px;
+    top: 46px;
+    color: var(--text-3);
+    font-size: 22px;
+    line-height: 1.3;
+}
+
+.p04-doc__chip {
+    position: absolute;
+    right: 46px;
+    top: 38px;
+}
+
+.p04-doc__text {
+    position: absolute;
+    left: 46px;
+    bottom: 46.4px;
+    width: 426.667px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.p04-doc__title {
+    font: 400 48px / 1.15 var(--font);
+    letter-spacing: var(--h-tracking);
+}
+
+.p04-doc__sub {
+    color: var(--text-2);
+    font: 400 var(--body-size) / var(--body-lh) var(--font);
+}
+
+/* ── 04-29 · Анатомия Avatar ───────────────────────────────────────────── */
+
+.p04-part {
+    position: absolute;
+    left: var(--x);
+    top: 408px;
+    width: 384px;
+    height: 576px;
+    border-radius: 32px;
+}
+
+.p04-part__num {
+    position: absolute;
+    left: 38px;
+    top: 38px;
+    color: var(--text-3);
+    font-size: 22px;
+    line-height: 1.3;
+}
+
+.p04-avatar {
+    position: absolute;
+    left: 38px;
+    top: 102px;
+    width: 176px;
+    height: 176px;
+}
+
+.p04-avatar > img {
+    position: absolute;
+    inset: 0;
+    width: 176px;
+    height: 176px;
+}
+
+.p04-avatar__photo {
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.p04-avatar__status {
+    position: absolute;
+    left: 118.25px;
+    top: 118.25px;
+    width: 55px;
+    height: 55px;
+    padding: 5.5px;
+    border-radius: 50%;
+    background: var(--ui-920);
+}
+
+.p04-avatar__status img {
+    width: 44px;
+    height: 44px;
+}
+
+/* в макете индикатор доктора — у самого края (центр 143, как у дуги-выноски) */
+.p04-avatar__status--doctor {
+    left: 110px;
+    top: 110px;
+    width: 66px;
+    height: 66px;
+    padding: 8.25px;
+}
+
+.p04-avatar__status--doctor img {
+    width: 49.5px;
+    height: 49.5px;
+}
+
+.p04-part__chip {
+    position: absolute;
+    left: 38px;
+    top: 302px;
+}
+
+.p04-part__text {
+    position: absolute;
+    left: 38px;
+    bottom: 38.4px;
+    width: 304px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.p04-part__title {
+    font: 400 40px / 1.15 var(--font);
+    letter-spacing: -0.015em;
+}
+
+.p04-part__sub {
+    color: var(--text-2);
+    font: 400 var(--body-size) / var(--body-lh) var(--font);
+}
+
+/* розовые дуги-выноски: рисуются при входе */
+.p04-arc {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--s);
+    height: var(--s);
+    overflow: visible;
+    fill: none;
+    stroke: var(--pink);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ── Counter (@s7/ui): 04-30, 04-32 ───────────────────────────────────── */
+
+/* размеры по умолчанию — lg1 ×2 (04-30); 04-32 — ×1.5 по линейке */
+.p04-counter {
+    --c-w: 296px;
+    --c-h: 112px;
+    --c-icon: 40px;
+    --c-fs: 40px;
+    --c-lh: 48px;
+    --c-ls: -0.02em;
+    --c-bg: var(--ui-700);
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: var(--c-w);
+    height: var(--c-h);
+    border-radius: var(--radius-round);
+    background: var(--c-bg);
+    color: var(--ui-40);
+    user-select: none;
+}
+
+.p04-counter--white {
+    --c-bg: rgb(212 214 219 / 0.16);
+}
+
+.p04-counter-size--lg1,
+.p04-counter-size--lg1 .p04-counter {
+    --c-w: 222px;
+    --c-h: 84px;
+    --c-icon: 30px;
+    --c-fs: 30px;
+    --c-lh: 36px;
+    --c-ls: -0.02em;
+}
+
+.p04-counter-size--md1,
+.p04-counter-size--md1 .p04-counter {
+    --c-w: 192px;
+    --c-h: 72px;
+    --c-icon: 30px;
+    --c-fs: 27px;
+    --c-lh: 42px;
+    --c-ls: 0;
+}
+
+.p04-counter-size--sm1,
+.p04-counter-size--sm1 .p04-counter {
+    --c-w: 162px;
+    --c-h: 60px;
+    --c-icon: 24px;
+    --c-fs: 24px;
+    --c-lh: 36px;
+    --c-ls: 0;
+}
+
+.p04-counter-size--xs1,
+.p04-counter-size--xs1 .p04-counter {
+    --c-w: 138px;
+    --c-h: 48px;
+    --c-icon: 24px;
+    --c-fs: 21px;
+    --c-lh: 30px;
+    --c-ls: 0;
+}
+
+.p04-counter__btn {
+    position: relative;
+    z-index: 2;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--c-h);
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-round);
+    background: transparent;
+    color: var(--ui-40);
+    transition:
+        background-color var(--dur-fast) linear,
+        color var(--dur-fast) linear;
+}
+
+.p04-counter__btn svg {
+    width: var(--c-icon);
+    height: var(--c-icon);
+    fill: currentColor;
+}
+
+button.p04-counter__btn {
+    cursor: pointer;
+}
+
+/* состояния кнопок — как в Counter.styles.ts: states('transparent', 'light') */
+button.p04-counter__btn:hover:not(:disabled) {
+    background: rgb(241 242 243 / 0.04);
+}
+
+button.p04-counter__btn:active:not(:disabled) {
+    background: rgb(241 242 243 / 0.07);
+}
+
+button.p04-counter__btn:focus-visible {
+    outline: 4px solid var(--ui-40);
+    outline-offset: 0;
+}
+
+.p04-counter__btn:disabled,
+.p04-counter.is-disabled .p04-counter__btn,
+.p04-counter.is-disabled .p04-counter__value {
+    color: var(--ui-300);
+    cursor: not-allowed;
+}
+
+.p04-counter__value {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    font: 500 var(--c-fs) / var(--c-lh) var(--font);
+    letter-spacing: var(--c-ls);
+    font-feature-settings: 'calt' 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.p04-counter__value.is-bump {
+    animation: p04-bump var(--dur-fast) var(--ease-out);
+}
+
+@keyframes p04-bump {
+    from {
+        translate: 0 calc(var(--dir, 1) * 10px);
+        opacity: 0.2;
+    }
+}
+
+/* зафиксированные состояния-образцы */
+.p04-counter.is-hover::before,
+.p04-counter.is-focus::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: var(--c-h);
+    height: var(--c-h);
+    border-radius: 50%;
+    translate: -50% 0;
+    pointer-events: none;
+}
+
+.p04-counter.is-hover::before {
+    background: rgb(241 242 243 / 0.04);
+}
+
+/* кольцо фокуса: обводка в макете снаружи узла (inset −4 + stroke outside) → Ø c-h + 16 */
+.p04-counter.is-focus::after {
+    z-index: 3;
+    top: -8px;
+    width: calc(var(--c-h) + 16px);
+    height: calc(var(--c-h) + 16px);
+    border: 4px solid var(--ui-40);
+}
+
+.p04-counter__caret {
+    width: 2px;
+    height: var(--c-lh);
+    border-radius: 4px;
+    background: var(--ui-40);
+}
+
+/* ── 04-30 · Все состояния ─────────────────────────────────────────────── */
+
+.p04-states__group {
+    position: absolute;
+    left: 46px;
+    top: var(--y);
+    color: var(--text-dim);
+}
+
+.p04-states__divider {
+    position: absolute;
+    left: 46px;
+    top: 569px;
+    width: 640px;
+}
+
+.p04-spec {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: 296px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.p04-spec .p04-counter__value {
+    padding-left: 2px;
+}
+
+.p04-skeleton {
+    position: relative;
+    width: 296px;
+    height: 112px;
+    overflow: hidden;
+    border-radius: 56px;
+    background: var(--ui-700);
+}
+
+/* пульс скелетона — как Skeleton.animations.ts: opacity 0 → 0.4 → 0, 2s ease-out */
+.p04-skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--ui-900);
+    opacity: 0;
+    animation: p04-pulse 2s ease-out 0.1s infinite;
+}
+
+@keyframes p04-pulse {
+    50% {
+        opacity: 0.4;
+    }
+}
+
+.p04-props {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+/* ── 04-31 · Матрица Button ────────────────────────────────────────────── */
+
+.p04-mx {
+    --stagger: 32ms;
+}
+
+.p04-mx__cols .label {
+    position: absolute;
+    top: 46px;
+    color: var(--text-3);
+    transition: color var(--dur-fast) linear;
+}
+
+.p04-mx__cols .label:nth-child(1) {
+    left: 398px;
+}
+
+.p04-mx__cols .label:nth-child(2) {
+    left: 743px;
+}
+
+.p04-mx__cols .label:nth-child(3) {
+    left: 1088px;
+}
+
+.p04-mx__cols .label:nth-child(4) {
+    left: 1433px;
+}
+
+.p04-mx__divider {
+    position: absolute;
+    left: 46px;
+    top: 91px;
+    width: 1536px;
+}
+
+.p04-mx__group {
+    position: absolute;
+    left: 46px;
+    top: var(--y);
+    display: grid;
+    grid-template-columns: 212px 140px 345px 345px 345px auto;
+    grid-template-rows: 56px 48px 40px 32px;
+    row-gap: 16px;
+    align-items: center;
+    justify-items: start;
+}
+
+.p04-mx__variant {
+    font: 400 var(--h3-size) / 1.15 var(--font);
+    letter-spacing: -0.01em;
+    transition: color var(--dur-fast) linear;
+}
+
+.p04-mx__size {
+    grid-column: 2;
+    color: var(--text-dim);
+    transition: color var(--dur-fast) linear;
+}
+
+.p04-mx .is-lit {
+    color: var(--text);
+}
+
+.p04-mx__group.is-dim .p04-mx__variant {
+    color: var(--text-dim);
+}
+
+/* Button @s7/ui: размеры и состояния из макета */
+.p04-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 56px;
+    padding: 0 24px;
+    border-radius: 200px;
+    font: 500 16px / 24px var(--font);
+    font-feature-settings: 'calt' 0;
+    white-space: nowrap;
+    transition: outline-color var(--dur-fast) linear;
+    outline: 2px solid transparent;
+    outline-offset: 4px;
+}
+
+.p04-btn--md1 {
+    height: 48px;
+    padding: 0 20px;
+}
+
+.p04-btn--sm1 {
+    height: 40px;
+    padding: 0 20px;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.p04-btn--xs1 {
+    height: 32px;
+    padding: 0 14px;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.p04-mx__group--primary .p04-btn {
+    --btn-bg: var(--green);
+    --btn-hover: rgb(17 18 20 / 0.12);
+    --btn-active: rgb(17 18 20 / 0.18);
+
+    background: var(--btn-bg);
+    color: var(--ui-40);
+}
+
+.p04-mx__group--secondary .p04-btn {
+    --btn-bg: var(--ui-700);
+    --btn-hover: rgb(241 242 243 / 0.04);
+    --btn-active: rgb(241 242 243 / 0.07);
+
+    background: var(--btn-bg);
+    color: var(--ui-40);
+}
+
+.p04-mx__group .p04-btn.is-hover {
+    background: linear-gradient(var(--btn-hover) 0 0) var(--btn-bg);
+}
+
+.p04-mx__group .p04-btn.is-active {
+    background: linear-gradient(var(--btn-active) 0 0) var(--btn-bg);
+}
+
+.p04-mx__group--primary .p04-btn.is-disabled {
+    background: var(--green-deep);
+    color: var(--ui-920);
+}
+
+.p04-mx__group--secondary .p04-btn.is-disabled {
+    color: var(--ui-300);
+}
+
+.p04-mx__group .p04-btn.is-lit {
+    outline-color: rgb(236 235 231 / 0.5);
+}
+
+/* ── 04-32 · Вариант × размер ──────────────────────────────────────────── */
+
+.p04-axes__variant {
+    position: absolute;
+    left: var(--x);
+    top: 69px;
+}
+
+.p04-axes__row {
+    position: absolute;
+    left: 0;
+    top: var(--y);
+    width: 100%;
+    height: var(--c-h);
+}
+
+.p04-axes__size {
+    position: absolute;
+    left: 46px;
+    top: 50%;
+    translate: 0 -50%;
+    color: var(--text-dim);
+}
+
+.p04-axes__row .p04-counter {
+    position: absolute;
+    left: var(--x);
+    top: 0;
+}
+
+/* ── 04-33 · Одно решение доезжает до всех приложений ──────────────────── */
+
+.p04-stop {
+    position: absolute;
+    left: var(--x);
+    top: 419px;
+    width: 300px;
+    height: 367px;
+    border-radius: 32px;
+}
+
+.p04-stop--end::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        330px 348.65px at 40px 131px,
+        rgb(255 92 157 / 0.24),
+        rgb(255 92 157 / 0.1607) 16.667%,
+        rgb(255 92 157 / 0.0984) 33.333%,
+        rgb(255 92 157 / 0.0522) 50%,
+        rgb(255 92 157 / 0.0214) 66.667%,
+        rgb(255 92 157 / 0.0047) 83.333%,
+        rgb(255 92 157 / 0)
+    );
+}
+
+.p04-stop__num {
+    position: absolute;
+    left: 30px;
+    top: 30px;
+    color: var(--text-3);
+    font-size: 22px;
+    line-height: 1.3;
+}
+
+.p04-stop__title {
+    position: absolute;
+    left: 30px;
+    top: 203px;
+    font: 400 40px / 1.15 var(--font);
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+}
+
+.p04-stop--end .p04-stop__title {
+    font-size: 39px;
+}
+
+.p04-stop__sub {
+    position: absolute;
+    left: 30px;
+    top: 259px;
+    width: 236px;
+    color: var(--text-2);
+    font: 400 var(--body-size) / 1.35 var(--font);
+}
+
+.p04-route {
+    overflow: visible;
+}
+
+.p04-route__line {
+    fill: none;
+    stroke: var(--pink);
+    stroke-width: 6;
+    stroke-linecap: round;
+}
+
+.p04-route__stop {
+    fill: var(--surface);
+    stroke: var(--pink);
+    stroke-width: 4;
+}
+
+.p04-route__end {
+    fill: var(--pink);
+}
+
+.p04-route :is(.p04-route__stop, .p04-route__end) {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+/* цикл: импульс бежит от Figma к приложениям */
+.p04-route__pulse {
+    fill: var(--text);
+    filter: drop-shadow(0 0 6px rgb(255 255 255 / 0.8));
+    opacity: 0;
+    animation: p04-route-run 5.2s var(--ease-in-out) 2.4s infinite;
+}
+
+@keyframes p04-route-run {
+    0% {
+        translate: 0 0;
+        opacity: 0;
+    }
+
+    6% {
+        opacity: 1;
+    }
+
+    66% {
+        translate: 1332px 0;
+        opacity: 1;
+    }
+
+    72%,
+    100% {
+        translate: 1332px 0;
+        opacity: 0;
+    }
+}
+
+.p04-takeaway {
+    padding-left: 24px;
+    color: var(--text-3);
+    font: 400 22px / 1.3 var(--font-mono);
+}
+
+.p04-takeaway::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--text-3);
+}
+
+.p04-conclusion {
+    font: 400 40px / 1.25 var(--font);
+    letter-spacing: -0.01em;
+}
+
+/* импульс дошёл — «приложения» откликаются кольцом */
+.p04-route__ping {
+    fill: none;
+    stroke: var(--pink);
+    stroke-width: 3;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: p04-route-ping 5.2s var(--ease-out) 2.4s infinite;
+}
+
+@keyframes p04-route-ping {
+    0%,
+    64% {
+        opacity: 0;
+        scale: 1;
+    }
+
+    67% {
+        opacity: 0.8;
+        scale: 1;
+    }
+
+    92%,
+    100% {
+        opacity: 0;
+        scale: 2.6;
+    }
+}
+
+/* ── меньше движения: циклы-иллюстрации выключены ──────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+    .p04-pipe__stage::before,
+    .p04-pipe__pulse,
+    .p04-route__pulse,
+    .p04-route__ping,
+    .p04-skeleton::after,
+    .p04-tile.is-new,
+    .p04-counter__value.is-bump,
+    .p04-theme.is-flipping .p04-theme__icon {
+        animation: none;
+    }
+}

@@ -1,0 +1,1355 @@
+/* p02 · 02-01 … 04-09 */
+
+/* ── Общее для части ─────────────────────────────────────────────────── */
+
+/* «Оживление» фона: розовое свечение справа снизу (как у титулов разделов). */
+.p02-glow::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+        1440px 1242px at 1920px 864px,
+        rgb(255 92 157 / 0.24),
+        rgb(255 92 157 / 0.161) 16.667%,
+        rgb(255 92 157 / 0.098) 33.333%,
+        rgb(255 92 157 / 0.052) 50%,
+        rgb(255 92 157 / 0.021) 66.667%,
+        rgb(255 92 157 / 0.005) 83.333%,
+        transparent
+    );
+}
+
+/* ── 02-02 · Эволюция ui-kit ─────────────────────────────────────────── */
+
+.p02-evo {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.p02-stage {
+    position: absolute;
+    inset: 0;
+    transition: opacity var(--dur-fast) linear;
+}
+
+/* Этапы входят по очереди — медленнее общего stagger: это «эволюция». */
+.slide.is-entered .p02-stage[data-in] {
+    animation-duration: 700ms;
+    animation-delay: calc(var(--i, 0) * 240ms + 360ms);
+}
+
+.p02-stage img {
+    pointer-events: none;
+}
+
+.p02-stage__tag {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 0 0 0 20px;
+    border: 0;
+    background: none;
+    text-align: left;
+    white-space: nowrap;
+    pointer-events: auto;
+    cursor: default;
+}
+
+/* Выноска: линия 2px от верха подписи вниз к фигуре + точка на конце. */
+.p02-stage__tag::before,
+.p02-stage__tag::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    background: #3a3d44;
+}
+
+.p02-stage__tag::before {
+    top: 6px;
+    width: 2px;
+    height: var(--line);
+}
+
+.p02-stage__tag::after {
+    left: -4px;
+    top: calc(var(--line) + 1px);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.p02-stage--now .p02-stage__tag::after {
+    background: var(--pink);
+}
+
+.p02-stage__num {
+    color: var(--text-3);
+    font: 400 22px / 1.3 var(--font-mono);
+}
+
+.p02-stage__name {
+    color: var(--text);
+    font: 400 28px / 41px var(--font);
+}
+
+.p02-stage__tag:focus-visible {
+    outline: none;
+}
+
+/* Наведение/фокус на этап: остальные этапы приглушаются. */
+.p02-evo:has(.p02-stage__tag:hover) .p02-stage:not(:has(.p02-stage__tag:hover)) {
+    opacity: 0.25;
+}
+
+.p02-evo:has(.p02-stage__tag:focus-visible) .p02-stage:not(:has(.p02-stage__tag:focus-visible)) {
+    opacity: 0.25;
+}
+
+/* ── 02-03 · J-кривая инвестиции ─────────────────────────────────────── */
+
+.p02-j {
+    overflow: visible;
+}
+
+.p02-j__axis {
+    color: var(--text);
+    font: 400 28px / 1.2 var(--font);
+    white-space: nowrap;
+}
+
+.p02-j__note {
+    color: var(--text-2);
+    font: 400 24px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p02-j__note--axis {
+    transform: translateX(-100%);
+}
+
+.p02-j__label {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    color: var(--text);
+    font: 400 24px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p02-j__label--end {
+    align-items: flex-end;
+    text-align: right;
+}
+
+.p02-j__big {
+    font: 400 36px / 1.2 var(--font);
+    letter-spacing: -0.36px;
+}
+
+/* «вы здесь» — расходящееся кольцо, как метка на карте. */
+.p02-j__pulse {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.slide.is-entered .p02-j__pulse {
+    animation: p02-pulse 2.4s var(--ease-out) 2s infinite;
+}
+
+@keyframes p02-pulse {
+    from {
+        opacity: 0.9;
+        scale: 1;
+    }
+    to {
+        opacity: 0;
+        scale: 3.2;
+    }
+}
+
+/* ── 02-04 · Развилка ────────────────────────────────────────────────── */
+
+.slide.p02-white {
+    background: #fff;
+}
+
+.p02-fork {
+    overflow: hidden;
+}
+
+.p02-fork img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* овальная белая виньетка поверх фото */
+.p02-fork::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        455px 540px at 50% 50%,
+        rgb(255 255 255 / 0) 62%,
+        rgb(255 255 255 / 0.45) 80%,
+        rgb(255 255 255 / 0.85) 92%,
+        #fff
+    );
+}
+
+/* ── 02-05 · Выносим в npm-пакет ─────────────────────────────────────── */
+
+/* координаты внутри карточки — как в Figma (от внутреннего края рамки) */
+.p02-check__in {
+    position: absolute;
+    inset: 0;
+}
+
+.p02-check__in > * {
+    position: absolute;
+    white-space: nowrap;
+}
+
+.p02-check__dot {
+    left: 38px;
+    top: 47px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--pink);
+}
+
+.p02-check__mono {
+    color: var(--text-3);
+    font: 400 22px / 1.3 var(--font-mono);
+}
+
+.p02-check__mono--dim {
+    color: var(--text-dim);
+}
+
+.p02-check__center {
+    left: 298px;
+    transform: translateX(-50%);
+    text-align: center;
+}
+
+.p02-check__dc {
+    top: 129px;
+    color: var(--text);
+    font: 400 96px / 0.98 var(--font);
+    letter-spacing: -4.32px;
+}
+
+.p02-check__result {
+    top: 512px;
+    color: var(--text);
+    font: 400 32px / 1.3 var(--font);
+}
+
+.p02-d20 {
+    left: 192px;
+    top: 248px;
+    width: 212px;
+    height: 244px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.p02-d20:focus-visible {
+    outline: 2px dashed var(--line-strong);
+    outline-offset: 8px;
+    border-radius: 12px;
+}
+
+.p02-d20 svg {
+    transition: scale var(--dur-fast) var(--ease-out);
+}
+
+.p02-d20:hover svg {
+    scale: 1.03;
+}
+
+.p02-d20__num {
+    position: absolute;
+    transform: translateX(-50%);
+    color: var(--text-3);
+    font: 400 20px / 1 var(--font-mono);
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.p02-d20__num--main {
+    color: var(--bg);
+    font: 400 48px / 1 var(--font);
+    letter-spacing: -2.16px;
+}
+
+.p02-d20.is-rolling {
+    animation: p02-roll 1000ms var(--ease-out);
+}
+
+.p02-d20.is-rolling .p02-d20__num {
+    opacity: 0.7;
+}
+
+@keyframes p02-roll {
+    0% {
+        rotate: 0deg;
+        scale: 0.9;
+    }
+    60% {
+        scale: 1.06;
+    }
+    100% {
+        rotate: 720deg;
+        scale: 1;
+    }
+}
+
+.p02-check__result.is-fail {
+    color: var(--text-3);
+}
+
+.p02-npm__links {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+}
+
+.p02-npm__pkg {
+    position: absolute;
+    left: 30px;
+    top: 140px;
+    width: 300px;
+    height: 300px;
+}
+
+.p02-npm__poop {
+    position: absolute;
+    left: 184px;
+    top: 9px;
+    transform: translateX(-50%);
+    font: 400 144px / 1.25 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+    white-space: nowrap;
+}
+
+.p02-npm__box {
+    position: absolute;
+    left: 82px;
+    top: 72px;
+    width: 136px;
+    height: 156px;
+}
+
+.p02-npm__pkg.is-hit .p02-npm__box {
+    animation: p02-hit 360ms var(--ease-out);
+}
+
+@keyframes p02-hit {
+    30% {
+        translate: -4px 2px;
+        rotate: -3deg;
+    }
+    60% {
+        translate: 3px -1px;
+        rotate: 2deg;
+    }
+}
+
+.p02-npm__label {
+    position: absolute;
+    transform: translateX(-50%);
+    color: var(--text);
+    font: 400 28px / 1.45 var(--font);
+    text-align: center;
+    white-space: nowrap;
+}
+
+.p02-npm__app {
+    position: absolute;
+    left: 602px;
+    width: 196px;
+    height: 149px;
+}
+
+.p02-npm__app img {
+    position: absolute;
+    left: 56px;
+    top: 0;
+    width: 84px;
+    height: 96px;
+}
+
+.p02-npm__app .p02-npm__label {
+    left: 98px;
+    top: 108px;
+}
+
+.p02-npm__release,
+.p02-npm__bug {
+    opacity: 0;
+}
+
+.p02-npm__release {
+    fill: var(--text);
+}
+
+.p02-npm__bug {
+    fill: var(--pink);
+}
+
+.p02-check__result {
+    transition: opacity var(--dur-fast) linear;
+}
+
+/* ── 03-02 · Проблемы хаотично-злого ui-kit ──────────────────────────── */
+
+.p02-woes {
+    position: absolute;
+    left: 28px;
+    top: 56px;
+    width: 1861px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 221px;
+    gap: 28px;
+}
+
+.p02-woes li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: var(--stroke) solid var(--line);
+    border-radius: 199px;
+    color: #fff;
+    /* в макете SF Pro Display Semibold 32/36 — ближайший из подключённых: Onest 600 */
+    font: 600 32px / 36px var(--font);
+    letter-spacing: -0.02em; /* Onest шире SF Pro — подтягиваем ширину строк к макету */
+    text-align: center;
+    white-space: nowrap;
+}
+
+.p02-woes .p02-woes__wide {
+    grid-column: span 2;
+}
+
+.p02-poke {
+    overflow: hidden;
+}
+
+.p02-poke img {
+    width: 100%;
+    height: 118.75%;
+}
+
+.p02-ball {
+    padding: 0;
+    border: 0;
+    background: none;
+    rotate: 15deg;
+    cursor: pointer;
+}
+
+.p02-ball img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    transform-origin: 50% 85%;
+}
+
+.p02-ball:focus-visible {
+    outline: 2px dashed var(--line-strong);
+    outline-offset: 6px;
+    border-radius: 50%;
+}
+
+.p02-ball.is-catching img {
+    animation: p02-wobble 1800ms var(--ease-in-out);
+}
+
+@keyframes p02-wobble {
+    0%,
+    100% {
+        rotate: 0deg;
+    }
+    10%,
+    43%,
+    76% {
+        rotate: -14deg;
+    }
+    22%,
+    55%,
+    88% {
+        rotate: 12deg;
+    }
+    33%,
+    66% {
+        rotate: 0deg;
+    }
+}
+
+/* ── 03-03 · Плохой ui-kit хуже отсутствующего ──────────────────────── */
+
+.slide[data-id='03-03'] .p02-big {
+    font-size: 168px;
+}
+
+.p02-big__more {
+    display: inline-block;
+}
+
+/* ── 04-xx · общее ───────────────────────────────────────────────────── */
+
+/* Подзаголовок справа/под заголовком: Onest 36/1.45, --text-2. */
+.p02-lead {
+    color: var(--text-2);
+    font: 400 36px / 1.45 var(--font);
+    white-space: nowrap;
+}
+
+/* Заголовок образца 44/1.15. */
+.p02-h44 {
+    color: var(--text);
+    font: 400 44px / 1.15 var(--font);
+    letter-spacing: -0.88px;
+    white-space: nowrap;
+}
+
+.slide .p02-t96 {
+    font-size: 96px;
+}
+
+.slide .p02-t184 {
+    font-size: 184px;
+}
+
+/* Мини-компоненты @s7/ui (тёмная тема) — для образцов на слайдах. */
+.p02-ui-field {
+    position: absolute;
+    height: 112px;
+    border: var(--stroke) solid rgb(142 147 156 / 0.3);
+    border-radius: 400px;
+}
+
+.p02-ui-btn {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    height: 112px;
+    padding: 0 48px;
+    border-radius: 400px;
+    background: var(--ui-700);
+    color: var(--ui-40);
+    font: 500 32px / 48px var(--font);
+    white-space: nowrap;
+}
+
+.p02-ui-switch {
+    position: absolute;
+    display: flex;
+    width: 76px;
+    height: 48px;
+    padding: 4px;
+    border: 0;
+    border-radius: 480px;
+    background: var(--ui-700);
+    cursor: pointer;
+    transition: background-color var(--dur-fast) linear;
+}
+
+.p02-ui-switch span {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--ui-40);
+    transition: translate var(--dur-fast) var(--ease-out);
+}
+
+.p02-ui-switch.is-on {
+    background: var(--green);
+}
+
+.p02-ui-switch.is-on span {
+    translate: 28px 0;
+}
+
+.p02-ui-check {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.p02-ui-check::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: var(--stroke) solid var(--ui-100);
+    border-radius: 14px;
+    transition:
+        background-color var(--dur-fast) linear,
+        border-color var(--dur-fast) linear;
+}
+
+.p02-ui-check.is-on::before {
+    border-color: var(--green);
+    background: var(--green);
+}
+
+.p02-ui-check img {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    width: 32px;
+    height: 32px;
+    opacity: 0;
+    scale: 0.6;
+    transition:
+        opacity var(--dur-fast) linear,
+        scale var(--dur-fast) var(--ease-spring);
+}
+
+.p02-ui-check.is-on img {
+    opacity: 1;
+    scale: 1;
+}
+
+.p02-ui-switch:focus-visible,
+.p02-ui-check:focus-visible {
+    outline: 2px dashed var(--line-strong);
+    outline-offset: 6px;
+}
+
+/* ── 04-02 · Что такое дизайн-система ───────────────────────────────── */
+
+.p02-aa {
+    color: var(--text);
+    font: 400 168px / 1 var(--font);
+    letter-spacing: -6.72px;
+    white-space: nowrap;
+}
+
+.p02-swatches {
+    position: absolute;
+    left: 0;
+    top: 200px;
+    display: flex;
+    overflow: hidden;
+    border-radius: var(--radius);
+}
+
+/* рамка поверх образцов (в Figma — обводка внутрь) */
+.p02-swatches::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: var(--stroke) solid var(--line);
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.p02-swatches span {
+    width: 92px;
+    height: 120px;
+}
+
+.p02-pattern {
+    border-radius: 32px;
+}
+
+.p02-pattern__bar {
+    position: absolute;
+    left: 38px;
+    top: 42px;
+    width: 168px;
+    height: 18px;
+    border-radius: 9px;
+    background: var(--line-strong);
+}
+
+.p02-rules__btn {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 253px;
+    height: 140px;
+    border: var(--stroke) dashed var(--pink);
+    border-radius: 70px;
+    color: var(--ui-40);
+    font: 500 40px / 60px var(--font);
+}
+
+.p02-rules__mark {
+    position: absolute;
+    background: var(--pink);
+}
+
+.p02-rules__num {
+    position: absolute;
+    color: var(--pink);
+    font: 400 24px / 1.3 var(--font-mono);
+}
+
+/* ── 04-03 · Спецификация → платформы ───────────────────────────────── */
+
+.p02-spec {
+    overflow: visible;
+    pointer-events: none;
+}
+
+.p02-spec__pulse {
+    fill: #fff;
+    opacity: 0;
+}
+
+.p02-platform img {
+    position: absolute;
+    left: 174px;
+    top: 34px;
+    width: 48px;
+    height: 48px;
+}
+
+.p02-platform p {
+    position: absolute;
+    left: 198.5px;
+    transform: translateX(-50%);
+    color: var(--text);
+    font: 400 40px / 1.15 var(--font);
+    letter-spacing: -0.8px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.p02-platform--other {
+    border: var(--stroke) dashed var(--line-strong);
+    border-radius: var(--radius-lg);
+}
+
+.p02-platform--other p {
+    left: 198px;
+    color: var(--text-2);
+}
+
+.p02-base {
+    border-radius: 56px;
+}
+
+.p02-base > p {
+    position: absolute;
+}
+
+.p02-base__list {
+    color: var(--text-2);
+    font: 400 30px / 1.45 var(--font);
+    white-space: nowrap;
+}
+
+/* ── 04-04 · Что такое компонент ────────────────────────────────────── */
+
+.p02-agenda {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    color: var(--text);
+    font: 400 40px / 1.15 var(--font);
+    letter-spacing: -0.8px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.p02-agenda span {
+    color: var(--text-3);
+    font: 400 24px / 1.3 var(--font-mono);
+    letter-spacing: 0;
+}
+
+.p02-agenda:hover,
+.p02-agenda:focus-visible {
+    outline: none;
+    text-decoration: underline 2px var(--line-strong);
+    text-underline-offset: 10px;
+}
+
+/* ── 04-05 · Имя части — ключ в styles ───────────────────────────────── */
+
+.p02-ms {
+    position: absolute;
+    left: 62px;
+    top: 62px;
+    width: 560px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.p02-ms__label {
+    color: var(--ui-50, #d4d6db);
+    font: 400 28px / 40px var(--font);
+}
+
+.p02-ms__input {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 112px;
+    padding: 10px; /* 12 в макете: обводка Figma не занимает места, CSS-рамка — занимает */
+    border: var(--stroke) solid rgb(142 147 156 / 0.65);
+    border-radius: 400px;
+    background: var(--ui-900);
+}
+
+.p02-ms__tags {
+    flex: 1;
+    display: flex;
+    gap: 8px;
+    padding-left: 20px;
+}
+
+.p02-ms__tag {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px 8px 20px;
+    border-radius: 32px;
+    background: rgb(212 214 219 / 0.16);
+    color: var(--ui-40);
+    font: 400 28px / 40px var(--font);
+    white-space: nowrap;
+}
+
+.p02-ms__tag img {
+    width: 32px;
+    height: 32px;
+}
+
+.p02-ms__count {
+    color: #a8acb3;
+    font: 400 28px / 40px var(--font-display);
+}
+
+.p02-ms__chevron {
+    width: 40px;
+    height: 40px;
+    margin: 0 20px;
+}
+
+.p02-ms__dropdown {
+    position: absolute;
+    left: -1px;
+    right: -1px;
+    top: 119px;
+    height: 520px;
+    padding: 16px 0;
+    border-radius: 64px;
+    background: var(--ui-900);
+}
+
+.p02-ms__option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 88px;
+    padding: 0 32px;
+    color: var(--ui-40);
+    font: 400 28px / 40px var(--font);
+}
+
+.p02-ms__option img {
+    width: 32px;
+    height: 32px;
+    padding: 4px;
+    border-radius: 12px;
+    background: var(--green);
+}
+
+.p02-anat__outlines {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1628px;
+    height: 576px;
+    pointer-events: none;
+}
+
+.p02-anat__code {
+    position: absolute;
+    left: 894px;
+    top: 63px;
+    color: var(--text-3);
+    font-size: 40px;
+    line-height: 1.4;
+}
+
+.p02-anat__code .p02-c-w {
+    color: var(--text);
+}
+
+.p02-anat__key {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--pink);
+    font: inherit;
+    cursor: default;
+}
+
+.p02-anat__key:focus-visible {
+    outline: none;
+    text-decoration: underline 3px;
+    text-underline-offset: 8px;
+}
+
+.p02-anat__links {
+    overflow: visible;
+    pointer-events: none;
+}
+
+/* подсветка пары «часть ↔ ключ» */
+.p02-anat [data-part],
+.p02-anat__links [data-part] {
+    transition: opacity var(--dur-fast) linear;
+}
+
+.slide[data-focus] .p02-anat__outlines [data-part],
+.slide[data-focus] .p02-anat__key,
+.slide[data-focus] .p02-anat__links [data-part] {
+    opacity: 0.2;
+}
+
+.slide[data-focus='input'] .p02-anat [data-part='input'],
+.slide[data-focus='input'] .p02-anat__links [data-part='input'],
+.slide[data-focus='dropdown'] .p02-anat [data-part='dropdown'],
+.slide[data-focus='dropdown'] .p02-anat__links [data-part='dropdown'],
+.slide[data-focus='option'] .p02-anat [data-part='option'],
+.slide[data-focus='option'] .p02-anat__links [data-part='option'] {
+    opacity: 1;
+    stroke-opacity: 1;
+}
+
+/* ── 04-06 · Слоты ───────────────────────────────────────────────────── */
+
+.p02-sf {
+    position: absolute;
+    left: 214px;
+    display: flex;
+    align-items: center;
+    gap: 17.143px;
+    width: 800px;
+    height: 160px;
+    padding: 14.286px; /* 17.143 − рамка 2.857 */
+    border: 2.857px solid rgb(142 147 156 / 0.3);
+    border-radius: 572px;
+}
+
+.p02-sf__text {
+    flex: 1;
+    padding: 0 28.571px;
+    color: var(--ui-100);
+    font: 400 45.714px / 68.571px var(--font);
+    white-space: nowrap;
+}
+
+.p02-sf__slot {
+    position: relative;
+    width: 57.143px;
+    height: 57.143px;
+    margin-right: 28.571px;
+    padding: 0;
+    border: 0;
+    background: none;
+}
+
+.p02-sf__slot img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+button.p02-sf__slot {
+    cursor: pointer;
+}
+
+.p02-sf__slot--custom .p02-sf__default {
+    opacity: 0;
+}
+
+.p02-sf__slot--custom.is-default .p02-sf__default {
+    opacity: 1;
+}
+
+.p02-sf__slot--custom.is-default .p02-sf__own {
+    opacity: 0;
+    scale: 0.4;
+    translate: 0 -60px;
+}
+
+.p02-sf__slot--custom img {
+    transition:
+        opacity 300ms linear,
+        scale 600ms var(--ease-spring),
+        translate 600ms var(--ease-spring);
+}
+
+.p02-sf__hatch {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border: 3px dashed var(--pink);
+    border-radius: var(--radius);
+    background: repeating-linear-gradient(
+        135deg,
+        transparent 0 2px,
+        rgb(255 92 157 / 0.4) 2px 4.2px,
+        transparent 4.2px 9.9px
+    );
+    pointer-events: none;
+}
+
+.p02-slots__note {
+    position: absolute;
+    left: 1062px;
+    color: var(--text-2);
+    font: 400 40px / 1.3 var(--font);
+    white-space: nowrap;
+}
+
+.p02-slots__note--own {
+    color: var(--text);
+}
+
+.p02-slots__chips {
+    position: absolute;
+    left: 1129px;
+    top: 24px;
+    display: flex;
+    gap: 12px;
+}
+
+.p02-slots__chips .chip {
+    border-color: var(--line);
+    color: var(--text-3);
+}
+
+.p02-slots__chips .p02-chip-pink {
+    border-color: var(--line-strong);
+    color: var(--pink);
+}
+
+/* ── 04-07 · Одна анатомия — много кнопок ───────────────────────────── */
+
+.chip.p02-paint-chip {
+    color: var(--text-2);
+}
+
+.slide[data-id='04-07'] > .p02-paint-chip {
+    font-size: 24px;
+}
+
+.p02-basebtn {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    height: 168px;
+    padding: 0 56px 0 45px;
+    border: 3px solid var(--text);
+    border-radius: 84px;
+    background: var(--surface);
+    color: var(--text);
+    transition:
+        background-color var(--dur) var(--ease-out),
+        border-color var(--dur) var(--ease-out),
+        color var(--dur) var(--ease-out);
+}
+
+.p02-basebtn__icon {
+    position: relative;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: 0 0 0 0 transparent;
+    transition:
+        background-color var(--dur) var(--ease-out),
+        box-shadow var(--dur) var(--ease-out);
+}
+
+.p02-basebtn__icon::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: currentColor;
+    -webkit-mask: url('../assets/04/04-07-ticket.svg') center / contain no-repeat;
+    mask: url('../assets/04/04-07-ticket.svg') center / contain no-repeat;
+}
+
+.p02-basebtn__text {
+    font: 400 56px / 1 var(--font);
+    letter-spacing: -1.12px;
+    white-space: nowrap;
+}
+
+.p02-basebtn[data-paint='fill'] {
+    border-color: var(--green);
+    background: var(--green);
+    color: var(--ui-40);
+}
+
+.p02-basebtn[data-paint='text'] {
+    border-color: transparent;
+    background: transparent;
+    color: var(--green);
+}
+
+.p02-basebtn[data-paint='icon'] {
+    border-color: transparent;
+    background: transparent;
+    color: var(--green);
+}
+
+.p02-basebtn[data-paint='icon'] .p02-basebtn__icon {
+    background: var(--green);
+    box-shadow: 0 0 0 14px var(--green);
+    color: var(--ui-40);
+}
+
+.p02-paint-links {
+    overflow: visible;
+    pointer-events: none;
+}
+
+.p02-paint {
+    padding: 0;
+    border-radius: 32px;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color var(--dur-fast) linear;
+}
+
+.p02-paint:hover,
+.p02-paint:focus-visible,
+.p02-paint.is-on {
+    outline: none;
+    border-color: var(--line-strong);
+}
+
+.p02-paint > * {
+    position: absolute;
+}
+
+.p02-paint > .p02-paint-chip {
+    left: 38px;
+    top: 34px;
+}
+
+.p02-paint__desc {
+    left: 38px;
+    top: 97px;
+    color: var(--text-2);
+    font: 400 28px / 1.3 var(--font);
+    white-space: nowrap;
+}
+
+.p02-ui-fill,
+.p02-ui-text,
+.p02-ui-iconlabel {
+    display: flex;
+    align-items: center;
+    font: 500 32px / 45.714px var(--font);
+    white-space: nowrap;
+}
+
+.p02-ui-fill {
+    gap: 4.571px;
+    height: 91.429px;
+    padding: 0 45.714px 0 36.571px;
+    border-radius: 457px;
+    background: var(--green);
+    color: var(--ui-40);
+}
+
+.p02-ui-fill img {
+    width: 36.571px;
+    height: 36.571px;
+    margin-right: 9.143px;
+}
+
+.p02-ui-text {
+    gap: 9.143px;
+    color: var(--green);
+}
+
+.p02-ui-text img {
+    width: 36.571px;
+    height: 36.571px;
+}
+
+.p02-ui-iconlabel {
+    gap: 18.286px;
+    color: var(--green);
+}
+
+.p02-ui-iconlabel__icon {
+    display: flex;
+    padding: 9.143px;
+    border-radius: 50%;
+    background: var(--green);
+}
+
+.p02-ui-iconlabel__icon img {
+    width: 36.571px;
+    height: 36.571px;
+}
+
+/* ── 04-08 · Что унифицируют ─────────────────────────────────────────── */
+
+.p02-unify {
+    overflow: hidden;
+}
+
+.p02-unify__line {
+    position: absolute;
+    height: 2px;
+    background: var(--line);
+}
+
+.p02-unify__row {
+    position: absolute;
+    left: 0;
+    display: flex;
+    align-items: baseline;
+    width: 1632px;
+    padding: 38px 0;
+    white-space: nowrap;
+}
+
+.p02-unify__tag {
+    width: 320px;
+    color: var(--pink);
+    font: 400 24px / 1.3 var(--font-mono);
+}
+
+.p02-unify__name {
+    width: 576px;
+    color: var(--text);
+    font: 400 52px / 1.15 var(--font);
+    letter-spacing: -1.04px;
+}
+
+.p02-unify__desc {
+    width: 736px;
+    color: var(--text-2);
+    font: 400 32px / 1.45 var(--font);
+}
+
+.p02-unify__row--no > * {
+    color: var(--text-dim);
+}
+
+.p02-unify__accent {
+    position: absolute;
+    left: 278px;
+    top: 30px;
+    width: 4px;
+    height: 356px;
+    border-radius: 2px;
+    background: var(--pink);
+    transform-origin: top;
+}
+
+.slide.is-entered .p02-unify__accent[data-in] {
+    animation-name: p02-grow;
+    animation-duration: var(--dur-slow);
+}
+
+@keyframes p02-grow {
+    from {
+        scale: 1 0;
+    }
+}
+
+/* ── 04-09 · Токен — источник истины ────────────────────────────────── */
+
+.p02-tokens > * {
+    position: absolute;
+}
+
+.p02-tokens__line {
+    left: 46px;
+    width: 1536px;
+    height: 2px;
+    background: var(--line);
+}
+
+.p02-tokens__swatch {
+    left: 46px;
+    width: 96px;
+    height: 96px;
+    padding: 0;
+    border: var(--stroke) solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--dark);
+    cursor: pointer;
+    transition: background-color var(--dur) var(--ease-out);
+}
+
+.p02-tokens.is-light .p02-tokens__swatch {
+    background: var(--light);
+}
+
+.p02-tokens__swatch:focus-visible {
+    outline: 2px dashed var(--line-strong);
+    outline-offset: 6px;
+}
+
+.p02-tokens__name {
+    left: 190px;
+    color: var(--text);
+    font: 400 52px / 1.15 var(--font);
+    letter-spacing: -0.78px;
+    white-space: nowrap;
+}
+
+.p02-tokens__code {
+    left: 894px;
+    color: var(--text);
+    font: 400 44px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p02-tokens__name span,
+.p02-tokens__code span {
+    color: var(--text-dim);
+}
+
+/* Обход основы: .card (position: relative) объявлен в deck.css после .at и перебивает position: absolute.
+   Карточки с .at в этой части должны позиционироваться абсолютно. */
+.p02-check.card,
+.p02-pattern.card,
+.p02-platform.card,
+.p02-base.card,
+.p02-anat.card,
+.p02-slots.card,
+.p02-paint.card,
+.p02-tokens.card {
+    position: absolute;
+}

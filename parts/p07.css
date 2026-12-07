@@ -1,0 +1,1064 @@
+/* p07 · 06-01 … 06-20 · Промышленные стандарты */
+
+/* ── общее для части ──────────────────────────────────────────────────── */
+
+/* Карточки раздела: радиус 32, поле 40 (в макете отличаются от .card основы). */
+.p07-card {
+    border-radius: 32px;
+    padding: 40px;
+}
+
+.p07-card--agent {
+    border-color: #ff4f8b;
+}
+
+.p07-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* моно-подпись 22: номер, путь, шапка карточки */
+.p07-meta {
+    color: var(--text-3);
+    font: 400 22px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p07-chip {
+    background: transparent;
+    color: var(--text);
+}
+
+.p07-chip--pink {
+    border-color: #ff4f8b;
+    color: #ff4f8b;
+}
+
+.p07-chip--green {
+    border-color: #3d4a2a;
+    color: var(--green);
+}
+
+.p07-chip--lg {
+    padding: 12px 24px;
+}
+
+/* ряд из двух-трёх карточек под заголовком */
+.p07-pair {
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+}
+
+/* реплика справа от заголовка: первая строка приглушена */
+.p07-aside {
+    color: var(--text-2);
+    font: 400 36px / 1.45 var(--font);
+}
+
+.p07-aside span {
+    color: var(--text-dim);
+}
+
+/* скриншот в рамке (06-04, 07, 08, 10, 11, 13, 14, 16) */
+.p07-frame {
+    --frame-w: 1600px;
+    --frame-h: 900px;
+    overflow: hidden;
+    border: var(--stroke) solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+/* в Figma заливка-картинка лежит под обводкой: кадр считаем от внешнего края рамки */
+.p07-frame img {
+    position: absolute;
+    left: calc(-1 * var(--stroke));
+    top: calc(-1 * var(--stroke));
+    width: var(--frame-w);
+    height: var(--frame-h);
+    object-fit: cover;
+}
+
+/* 06-16: кадрирование заливки как в макете (w 103.79%, h 106.38%, top −6.38%) */
+.p07-frame--crop img {
+    top: calc(-1 * var(--stroke) - 0.0638 * var(--frame-h));
+    width: calc(1.0379 * var(--frame-w));
+    height: calc(1.0638 * var(--frame-h));
+    object-fit: fill;
+}
+
+/* ── 06-02 · человек и агент ──────────────────────────────────────────── */
+
+.p07-reader {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 800px;
+    height: 536px;
+}
+
+.p07-reader__list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--text-2);
+    font: 400 40px / 1.3 var(--font);
+    letter-spacing: -0.8px;
+    white-space: nowrap;
+}
+
+.p07-reader__list li:first-child {
+    color: var(--text);
+}
+
+/* ── 06-03 · Storybook ────────────────────────────────────────────────── */
+
+.p07-sb {
+    position: relative;
+    display: flex;
+    width: 1056px;
+    height: 536px;
+    overflow: hidden;
+    border: var(--stroke) solid var(--line);
+    border-radius: 32px;
+    background: var(--bg);
+}
+
+.p07-sb__tree {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    width: 322px;
+    padding: 32px;
+    border-right: var(--stroke) solid var(--line);
+}
+
+.p07-sb__node,
+.p07-sb__story {
+    color: var(--text-3);
+    font: 400 22px / 29px var(--font-mono); /* Figma округляет строку 22 × 1.3 до 29 */
+    white-space: pre;
+}
+
+/* история: отступ 6 знаков, как в дереве макета; выбранная — с плашкой и сдвигом */
+.p07-sb__story {
+    position: relative;
+    isolation: isolate;
+    width: max-content;
+    min-width: 100%;
+    padding: 0 8px 0 79.2px;
+    border: 0;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+    transition:
+        color var(--dur-fast) linear,
+        padding-left var(--dur-fast) var(--ease-out);
+}
+
+.p07-sb__story:first-of-type {
+    margin-block: 4px;
+}
+
+.p07-sb__story::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -4px 0;
+    border-radius: 8px;
+    background: #1c1e22;
+    opacity: 0;
+    transition: opacity var(--dur-fast) linear;
+}
+
+.p07-sb__story:hover {
+    color: var(--text-2);
+}
+
+.p07-sb__story.is-on {
+    padding-left: 87px;
+    color: var(--text);
+}
+
+.p07-sb__story.is-on::before {
+    opacity: 1;
+}
+
+.p07-sb__story:focus-visible {
+    outline: 2px solid var(--text-dim);
+    outline-offset: 4px;
+}
+
+.p07-sb__article {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+    padding: 40px;
+}
+
+.p07-sb__name {
+    color: var(--text);
+    font: 400 56px / 1.15 var(--font);
+    letter-spacing: -1.12px;
+    white-space: nowrap;
+}
+
+.p07-sb__import {
+    color: var(--text-3);
+    font: 400 22px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p07-sb__canvas {
+    position: relative;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 260px;
+    overflow: hidden;
+    border: var(--stroke) dashed var(--line-strong);
+    border-radius: 24px;
+}
+
+/* история без статьи — один холст на всю область */
+.p07-sb__article:not([data-view='docs']) :is(.p07-sb__name, .p07-sb__import) {
+    display: none;
+}
+
+.p07-sb__article:not([data-view='docs']) .p07-sb__canvas {
+    flex: 1;
+    height: auto;
+}
+
+.p07-sb__row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.p07-sb__row--sizes,
+.p07-sb__article[data-view='sizes'] .p07-sb__row--default {
+    display: none;
+}
+
+.p07-sb__article[data-view='sizes'] .p07-sb__row--sizes {
+    display: flex;
+}
+
+.p07-sb__btn {
+    display: flex;
+    align-items: center;
+    height: 112px;
+    padding: 0 48px;
+    border: 0;
+    border-radius: 400px;
+    background: var(--green-strong);
+    color: #fff;
+    font: 500 32px / 48px var(--font);
+    font-feature-settings: 'calt' 0;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: filter var(--dur-fast) linear;
+}
+
+.p07-sb__btn:hover {
+    filter: brightness(1.08);
+}
+
+.p07-sb__btn--md {
+    height: 88px;
+    padding: 0 36px;
+    font-size: 28px;
+}
+
+.p07-sb__btn--sm {
+    height: 64px;
+    padding: 0 26px;
+    font-size: 24px;
+}
+
+/* диалог внутри холста: открывается кнопкой, в истории Custom header — открыт сразу */
+.p07-sb__canvas::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgb(2 2 3 / 0.6);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur-fast) linear;
+}
+
+.p07-sb__dialog {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    top: 50%;
+    width: 440px;
+    padding: 24px 28px 28px;
+    border-radius: 24px;
+    background: var(--ui-920);
+    box-shadow: 0 24px 60px rgb(0 0 0 / 0.5);
+    opacity: 0;
+    visibility: hidden;
+    translate: -50% -42%;
+    pointer-events: none;
+    transition:
+        opacity var(--dur-fast) linear,
+        translate var(--dur) var(--ease-out),
+        visibility 0s linear var(--dur-fast);
+}
+
+.p07-sb__canvas.is-open::after,
+.p07-sb__article[data-view='header'] .p07-sb__canvas::after {
+    opacity: 1;
+}
+
+.p07-sb__canvas.is-open .p07-sb__dialog,
+.p07-sb__article[data-view='header'] .p07-sb__dialog {
+    opacity: 1;
+    visibility: visible;
+    translate: -50% -50%;
+    pointer-events: auto;
+    transition-delay: 0s;
+}
+
+.p07-sb__dialog-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--text);
+    font: 500 28px / 1.2 var(--font);
+}
+
+.p07-sb__article[data-view='header'] .p07-sb__dialog-head {
+    margin: -24px -28px 18px;
+    padding: 20px 28px;
+    border-radius: 24px 24px 0 0;
+    background: var(--green-deep);
+}
+
+.p07-sb__dialog-x {
+    border: 0;
+    background: none;
+    color: var(--text-3);
+    font: 400 32px / 1 var(--font);
+    cursor: pointer;
+}
+
+.p07-sb__dialog-text {
+    margin-top: 10px;
+    color: var(--text-2);
+    font: 400 22px / 1.4 var(--font);
+}
+
+.p07-sb__dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.p07-sb__mini {
+    height: 48px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--ui-900);
+    color: var(--text);
+    font: 500 20px / 1 var(--font);
+    cursor: pointer;
+}
+
+.p07-sb__mini--ok {
+    background: var(--green-strong);
+    color: #fff;
+}
+
+.p07-mdx {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 544px;
+    height: 536px;
+}
+
+.p07-mdx__body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.p07-mdx__name {
+    color: var(--text);
+    font: 400 104px / 0.98 var(--font);
+    letter-spacing: -4.68px;
+}
+
+.p07-mdx__text {
+    color: var(--text-2);
+    font: 400 28px / 1.45 var(--font);
+}
+
+/* ── 06-05 · три беды старой документации ─────────────────────────────── */
+
+.p07-groups {
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+}
+
+.p07-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    width: 522px;
+}
+
+.p07-pill {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 30px 18px 24px;
+    border: var(--stroke) solid var(--line-strong);
+    border-radius: var(--radius-round);
+    color: var(--text);
+    font: 400 30px / 1.3 var(--font);
+    white-space: nowrap;
+}
+
+.p07-x {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: var(--text-2);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ── 06-06 · код → документация ───────────────────────────────────────── */
+
+.p07-derive {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 36px;
+}
+
+.p07-derive__row {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.p07-derive__pill {
+    position: relative;
+    padding: 30px 72px;
+    border-radius: var(--radius-round);
+    font: 400 72px / 1.1 var(--font);
+    letter-spacing: -2.2px;
+    white-space: nowrap;
+}
+
+.p07-derive__pill--code {
+    border: var(--stroke) solid var(--text-dim);
+    color: var(--text);
+}
+
+.p07-derive__pill--docs {
+    background: var(--text);
+    color: var(--bg);
+}
+
+/* мягкая волна вокруг «документации», когда до неё добегает импульс */
+.p07-derive__pill--docs::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    animation: p07-derive-wave 3s var(--ease-out) 1.6s infinite;
+}
+
+.p07-derive__arrow {
+    flex: none;
+    width: 64px;
+    height: 64px;
+    overflow: visible;
+    fill: none;
+    stroke: var(--text-dim);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.p07-derive__pulse {
+    fill: var(--text);
+    stroke: none;
+    opacity: 0;
+    animation: p07-derive-pulse 3s var(--ease-in-out) 1.6s infinite;
+}
+
+@keyframes p07-derive-pulse {
+    0% {
+        opacity: 0;
+        translate: 0 0;
+    }
+
+    12% {
+        opacity: 1;
+    }
+
+    42% {
+        opacity: 1;
+        translate: 37.3px 0;
+    }
+
+    52%,
+    100% {
+        opacity: 0;
+        translate: 37.3px 0;
+    }
+}
+
+@keyframes p07-derive-wave {
+    0%,
+    40% {
+        box-shadow: 0 0 0 0 rgb(236 235 231 / 0);
+    }
+
+    48% {
+        box-shadow: 0 0 0 0 rgb(236 235 231 / 0.35);
+    }
+
+    90%,
+    100% {
+        box-shadow: 0 0 0 26px rgb(236 235 231 / 0);
+    }
+}
+
+.p07-derive__caption {
+    color: var(--text-2);
+    font: 400 32px / 1.45 var(--font);
+    white-space: nowrap;
+}
+
+.p07-chips {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+/* ── 06-09 · docgen ───────────────────────────────────────────────────── */
+
+.p07-docgen {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.p07-docgen__code {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 700px;
+}
+
+.p07-docgen__src {
+    color: var(--text-3);
+    font: 400 24px / 1.5 var(--font-mono);
+    white-space: pre;
+}
+
+.p07-docgen__tag {
+    color: #ff4f8b;
+}
+
+.p07-docgen__decl {
+    color: var(--text);
+}
+
+/* редактируемый комментарий: подсказка рамкой только при наведении/фокусе */
+.p07-docgen__edit {
+    border-radius: 6px;
+    outline: none;
+    cursor: text;
+    transition:
+        background-color var(--dur-fast) linear,
+        box-shadow var(--dur-fast) linear;
+}
+
+.p07-docgen__edit:hover,
+.p07-docgen__edit:focus {
+    background: rgb(236 235 231 / 0.07);
+    box-shadow: 0 0 0 4px rgb(236 235 231 / 0.07);
+}
+
+.p07-docgen__edit:focus {
+    color: var(--text);
+}
+
+.p07-docgen__chip {
+    position: relative;
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 22px;
+    border: var(--stroke) solid var(--green);
+    border-radius: var(--radius-round);
+    color: var(--green);
+    font: 400 22px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p07-docgen__chip svg {
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.p07-docgen__chip::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.p07-docgen__chip.is-busy::after {
+    animation: p07-docgen-ping 700ms var(--ease-out);
+}
+
+@keyframes p07-docgen-ping {
+    from {
+        box-shadow: 0 0 0 0 rgb(130 172 64 / 0.5);
+    }
+
+    to {
+        box-shadow: 0 0 0 18px rgb(130 172 64 / 0);
+    }
+}
+
+.p07-docgen__table {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 700px;
+}
+
+.p07-docgen__row {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding-top: 20px;
+    border-top: var(--stroke) solid var(--line);
+}
+
+.p07-docgen__prop {
+    flex: none;
+    width: 150px;
+    color: var(--green);
+    font: 400 26px / 1.3 var(--font-mono);
+}
+
+.p07-docgen__desc {
+    flex: 1;
+    min-width: 0;
+    color: var(--text);
+    font: 400 28px / 1.4 var(--font);
+    overflow-wrap: anywhere;
+}
+
+.p07-docgen__row.is-fresh .p07-docgen__desc {
+    animation: p07-docgen-fresh 900ms var(--ease-out);
+}
+
+@keyframes p07-docgen-fresh {
+    from {
+        color: var(--green-soft);
+        text-shadow: 0 0 18px rgb(130 172 64 / 0.6);
+    }
+}
+
+.p07-stats {
+    display: flex;
+    align-items: flex-start;
+    gap: 96px;
+}
+
+.p07-stats > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.p07-stats__num {
+    color: var(--text);
+    font: 400 88px / 1 var(--font);
+    letter-spacing: -3.5px;
+    white-space: nowrap;
+}
+
+/* ── 06-12 · одна страница, два читателя ──────────────────────────────── */
+
+.p07-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 800px;
+    height: 500px;
+}
+
+.p07-page__title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.p07-page__name {
+    color: var(--text);
+    font: 400 56px / 1.15 var(--font);
+    letter-spacing: -1.12px;
+    white-space: nowrap;
+}
+
+.p07-page__desc {
+    width: 720px;
+    color: var(--text-2);
+    font: 400 28px / 1.45 var(--font);
+}
+
+.p07-page__demo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 150px;
+    border: var(--stroke) solid var(--line);
+    border-radius: 24px;
+    background: var(--bg);
+    color: var(--green);
+    font: 400 32px / 1.3 var(--font);
+}
+
+.p07-md {
+    color: var(--text-2);
+    font: 400 22px / 1.5 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p07-md__h {
+    color: var(--text);
+}
+
+.p07-foot {
+    color: var(--text-dim);
+    font: 400 20px / 1.3 var(--font-mono);
+    white-space: pre;
+}
+
+/* наведение: один и тот же кусок в обеих карточках */
+.slide[data-id='06-12'] [data-part] {
+    border-radius: 10px;
+    transition:
+        background-color var(--dur-fast) linear,
+        box-shadow var(--dur-fast) linear;
+}
+
+.slide[data-id='06-12'][data-p07-part='title'] [data-part='title'],
+.slide[data-id='06-12'][data-p07-part='desc'] [data-part='desc'],
+.slide[data-id='06-12'][data-p07-part='variants'] [data-part='variants'] {
+    background: rgb(255 79 139 / 0.12);
+    box-shadow: 0 0 0 8px rgb(255 79 139 / 0.12);
+}
+
+/* ── 06-15 · ассистент документации ───────────────────────────────────── */
+
+.p07-chat {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    width: 960px;
+    height: 536px;
+}
+
+.p07-chat__ask {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.p07-chat__ask p {
+    width: 656px;
+    padding: 18px 28px;
+    border-radius: 28px;
+    background: #1f2636;
+    color: var(--text);
+    font: 400 30px / 1.4 var(--font);
+}
+
+.p07-chat__answer {
+    width: 880px;
+    color: var(--text);
+    font: 400 30px / 1.45 var(--font);
+}
+
+.p07-chat__answer span {
+    color: var(--green);
+}
+
+.p07-who {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 640px;
+}
+
+.p07-who__card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.p07-who__text {
+    width: 560px;
+    color: var(--text);
+    font: 400 40px / 1.3 var(--font);
+    letter-spacing: -0.8px;
+}
+
+.p07-who__note {
+    color: #ff4f8b;
+}
+
+/* ── 06-17 · ступени ──────────────────────────────────────────────────── */
+
+.p07-stairs {
+    display: flex;
+    align-items: flex-end;
+    gap: 24px;
+}
+
+.p07-stair {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 390px;
+    height: var(--h);
+    white-space: nowrap;
+}
+
+.p07-stair > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.p07-stair__title {
+    color: var(--text);
+    font: 400 40px / 1.2 var(--font);
+    letter-spacing: -0.8px;
+}
+
+.p07-stair__text {
+    color: var(--text-2);
+    font: 400 28px / 1.45 var(--font);
+}
+
+.p07-stair__lvl {
+    color: #ff4f8b;
+}
+
+/* ── 06-18 · техрадар ─────────────────────────────────────────────────── */
+
+.p07-rings,
+.p07-links {
+    overflow: visible;
+    pointer-events: none;
+}
+
+.p07-rings path {
+    fill: none;
+    stroke: var(--pink);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.p07-rings circle {
+    fill: var(--pink);
+    stroke: var(--bg);
+    stroke-width: 3;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.p07-callout {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    white-space: nowrap;
+    outline: none;
+    cursor: default;
+}
+
+.p07-callout__row {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+}
+
+.p07-callout__tag {
+    color: var(--pink);
+    font: 400 24px / 1.3 var(--font-mono);
+}
+
+.p07-callout__title {
+    color: var(--text);
+    font: 400 36px / 1.15 var(--font);
+    letter-spacing: -0.36px;
+}
+
+.p07-callout__text {
+    color: var(--text-2);
+    font: 400 26px / 1.45 var(--font);
+}
+
+.p07-radar__note {
+    color: var(--text-2);
+    font: 400 36px / 1.45 var(--font);
+    white-space: nowrap;
+}
+
+.slide[data-id='06-18'] :is(.p07-ring, .p07-callout) {
+    transition: opacity var(--dur-fast) linear;
+}
+
+.slide[data-id='06-18'][data-p07-ring] :where(.p07-ring, .p07-callout) {
+    opacity: 0.25;
+}
+
+.slide[data-id='06-18'][data-p07-ring='adopt'] [data-ring='adopt'],
+.slide[data-id='06-18'][data-p07-ring='trial'] [data-ring='trial'],
+.slide[data-id='06-18'][data-p07-ring='assess'] [data-ring='assess'],
+.slide[data-id='06-18'][data-p07-ring='hold'] [data-ring='hold'] {
+    opacity: 1;
+}
+
+/* ── 06-19 · договорённости вне компонентов ───────────────────────────── */
+
+.p07-lead {
+    color: var(--text-2);
+    font: 400 36px / 1.45 var(--font);
+}
+
+.p07-areas {
+    display: grid;
+    grid-template-columns: repeat(4, 408px);
+}
+
+.p07-area {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    white-space: nowrap;
+}
+
+.p07-area__label {
+    color: var(--text-3);
+    font: 400 24px / 1.3 var(--font-mono);
+}
+
+.p07-area__label span {
+    color: var(--pink);
+}
+
+.p07-area__list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    color: var(--text);
+    font: 400 32px / 1.15 var(--font);
+    letter-spacing: -0.32px;
+}
+
+/* ── 06-20 · скелет приложения ────────────────────────────────────────── */
+
+.p07-tree {
+    color: var(--text);
+    font: 400 28px / 52px var(--font-mono);
+}
+
+.p07-tree li {
+    width: fit-content;
+    white-space: pre;
+}
+
+.p07-tree span {
+    color: var(--text-dim);
+}
+
+.p07-links path {
+    fill: none;
+    stroke: var(--pink);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.p07-note {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    white-space: nowrap;
+    outline: none;
+    cursor: default;
+}
+
+.p07-note__title {
+    color: var(--text);
+    font: 400 32px / 1.15 var(--font);
+    letter-spacing: -0.32px;
+}
+
+.p07-note__text {
+    color: var(--text-3);
+    font: 400 22px / 1.3 var(--font-mono);
+}
+
+.slide[data-id='06-20'] :is(.p07-tree li, .p07-links g, .p07-note) {
+    transition: opacity var(--dur-fast) linear;
+}
+
+.slide[data-id='06-20'][data-p07-group] :where(.p07-tree li, .p07-links g, .p07-note) {
+    opacity: 0.25;
+}
+
+.slide[data-id='06-20'][data-p07-group='ci'] [data-group='ci'],
+.slide[data-id='06-20'][data-p07-group='cdn'] [data-group='cdn'],
+.slide[data-id='06-20'][data-p07-group='i18n'] [data-group='i18n'],
+.slide[data-id='06-20'][data-p07-group='arch'] [data-group='arch'],
+.slide[data-id='06-20'][data-p07-group='env'] [data-group='env'] {
+    opacity: 1;
+}
+
+/* ── меньше движения ──────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+    .p07-derive__pulse,
+    .p07-derive__pill--docs::after {
+        animation: none;
+    }
+}

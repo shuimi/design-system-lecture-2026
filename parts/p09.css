@@ -1,0 +1,2232 @@
+/* p09 · 07-12 … 07-23 · Хаотично-злые агенты, окончание */
+
+/* .card в основе ставит position: relative и перебивает .at — возвращаем абсолют. */
+.p09-at {
+    position: absolute;
+}
+
+/* ── общий персонаж-агент ─────────────────────────────────────────────── */
+
+.p09-agent {
+    fill: var(--orange);
+    shape-rendering: crispEdges;
+    overflow: visible;
+}
+
+.p09-agent__eye {
+    fill: var(--bg);
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: p09-blink 5.2s var(--ease-in-out) infinite;
+}
+
+@keyframes p09-blink {
+    0%,
+    92%,
+    100% {
+        scale: 1 1;
+    }
+
+    95% {
+        scale: 1 0.15;
+    }
+}
+
+/* ── 07-12 · MCP ─────────────────────────────────────────────────────── */
+
+.p09-mcp__links {
+    pointer-events: none;
+    overflow: visible;
+}
+
+.p09-mcp__line {
+    fill: none;
+    stroke: var(--pink);
+    stroke-width: 2;
+}
+
+.p09-mcp__head {
+    fill: var(--pink);
+}
+
+.p09-mcp__tool-link {
+    fill: none;
+    stroke: var(--line-strong);
+    stroke-width: 2;
+    stroke-dasharray: 5.85 5.85;
+    transition: d var(--dur) var(--ease-out);
+}
+
+.p09-mcp__packet {
+    fill: var(--pink);
+    opacity: 0;
+    filter: drop-shadow(0 0 6px rgb(255 92 157 / 0.8));
+}
+
+.p09-mcp__hub {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--pink);
+    font: 400 56px / 1 var(--font);
+    transition: box-shadow var(--dur) var(--ease-out);
+}
+
+.p09-mcp__hub.is-hit {
+    box-shadow: 0 0 36px rgb(255 92 157 / 0.35);
+    transition-duration: var(--dur-fast);
+}
+
+.p09-mcp__note {
+    color: var(--text-2);
+    font: 400 28px / 1.25 var(--font);
+    white-space: nowrap;
+}
+
+.p09-mcp__servers {
+    display: flex;
+    flex-direction: column;
+    gap: 51.6px;
+}
+
+.p09-mcp__server {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.p09-mcp__name {
+    color: var(--text);
+    font: 400 48px / 1.1 var(--font);
+    letter-spacing: -0.02em;
+    transition: color var(--dur) var(--ease-out);
+}
+
+.p09-mcp__what {
+    color: var(--text-2);
+    font: 400 28px / 1.2 var(--font);
+}
+
+.p09-mcp__server.is-hit .p09-mcp__name {
+    color: var(--pink);
+    transition-duration: var(--dur-fast);
+}
+
+.p09-mcp__server:focus-visible {
+    outline: 2px solid var(--pink);
+    outline-offset: 8px;
+    border-radius: 8px;
+}
+
+.p09-mcp__tool {
+    border-radius: var(--radius-sm);
+}
+
+.p09-mcp__tool-head {
+    position: absolute;
+    left: 22px;
+    top: 14px;
+    color: var(--text-3);
+    font: 400 20px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p09-mcp__tool::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 56px;
+    height: 2px;
+    background: var(--line-soft);
+}
+
+.p09-mcp__tool-code {
+    position: absolute;
+    left: 22px;
+    top: 76px;
+    line-height: 1.5;
+}
+
+.p09-mcp__tool-code.is-new {
+    animation: p09-swap var(--dur) var(--ease-out) backwards;
+}
+
+@keyframes p09-swap {
+    from {
+        opacity: 0;
+        translate: 0 10px;
+    }
+}
+
+/* ── 07-13 · Figma + Jira ────────────────────────────────────────────── */
+
+.p09-src__name {
+    font: 400 44px / 1.15 var(--font);
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+}
+
+.p09-src__caption {
+    color: var(--text-2);
+    font: 400 28px / 1.25 var(--font);
+    white-space: nowrap;
+}
+
+.p09-src__tools {
+    color: var(--text-3);
+    font: 400 22px / 1.4 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p09-src__links {
+    pointer-events: none;
+    overflow: visible;
+}
+
+/* миниатюры: сцена из макета в масштабе 0.779 */
+.p09-mock {
+    border: 1.56px solid var(--line-strong);
+    border-radius: 18.7px;
+    background: var(--surface);
+}
+
+.p09-mock .at {
+    display: block;
+}
+
+.p09-mock__dot {
+    width: 9.35px;
+    height: 9.35px;
+    border-radius: 50%;
+    background: var(--line-strong);
+}
+
+.p09-mock__rule {
+    height: 1.56px;
+    background: var(--c, var(--line));
+}
+
+.p09-mock__vrule {
+    width: 1.56px;
+    height: 84.13px;
+    background: var(--line-strong);
+}
+
+.p09-mock__bar {
+    height: var(--h, 9.35px);
+    border-radius: 999px;
+    background: var(--c, var(--line));
+}
+
+.p09-mock__panel {
+    border: 1.56px solid var(--line-soft);
+    border-radius: 12.46px;
+    background: var(--surface-raised);
+}
+
+.p09-mock__field {
+    border: 1.56px solid var(--line);
+    border-radius: 7.79px;
+    background: var(--surface);
+}
+
+.p09-mock__table {
+    border: 1.56px solid var(--line-strong);
+    border-radius: 7.79px;
+}
+
+/* цикл: Figma отвечает (0–40 %), потом Jira (50–90 %) */
+.p09-src__packet {
+    fill: var(--pink);
+    opacity: 0;
+    filter: drop-shadow(0 0 6px rgb(255 92 157 / 0.8));
+    animation: p09-src-packet 6s var(--ease-in-out) infinite;
+}
+
+.p09-src__packet--right {
+    --dx: -226px;
+    animation-delay: 3s;
+}
+
+@keyframes p09-src-packet {
+    0%,
+    8% {
+        opacity: 0;
+        translate: 0 0;
+    }
+
+    12% {
+        opacity: 1;
+        translate: 0 0;
+    }
+
+    36% {
+        opacity: 1;
+        translate: var(--dx, 226px) 0;
+    }
+
+    40%,
+    100% {
+        opacity: 0;
+        translate: var(--dx, 226px) 0;
+    }
+}
+
+.p09-src__call {
+    animation: p09-src-call 6s linear infinite;
+}
+
+.p09-src__call--late {
+    animation-delay: 3s;
+}
+
+@keyframes p09-src-call {
+    0%,
+    4%,
+    44%,
+    100% {
+        color: var(--text-3);
+    }
+
+    10%,
+    38% {
+        color: var(--text);
+    }
+}
+
+/* ── 07-14 · Скилл — знание по требованию ────────────────────────────── */
+
+.p09-skill__pkg {
+    color: var(--text-2);
+    font: 400 24px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p09-shelf > span {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: 36px;
+    height: var(--h);
+    border-radius: 6px;
+}
+
+.p09-shelf__spine {
+    border: 2px solid var(--line-strong);
+    background: var(--surface-raised);
+    transition:
+        opacity var(--dur) var(--ease-out),
+        translate var(--dur-slow) var(--ease-in-out),
+        border-color var(--dur) var(--ease-out);
+}
+
+/* ярлык на корешке */
+.p09-shelf__spine::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 20px;
+    width: 12px;
+    height: 48px;
+    border-radius: 3px;
+    background: var(--text-dim);
+    transition: background-color var(--dur) var(--ease-out);
+}
+
+.p09-shelf__slot {
+    border: 2px dashed var(--pink);
+}
+
+/* «взятый» скилл: в макете его на полке нет — показываем только в фазе 1 */
+.p09-shelf__spine--taken {
+    opacity: 0;
+    translate: 0 -24px;
+    border-color: var(--pink);
+}
+
+.p09-shelf__spine--taken::before {
+    background: var(--pink);
+}
+
+.p09-shelf > .p09-shelf__board {
+    left: -8px;
+    top: 290px;
+    width: 432px;
+    height: 2px;
+    border-radius: 0;
+    background: var(--line-strong);
+}
+
+.p09-skill__links {
+    pointer-events: none;
+    overflow: visible;
+}
+
+.p09-skill__pull-line {
+    fill: none;
+    stroke: var(--pink);
+    stroke-width: 2;
+    stroke-dasharray: 6 6;
+    stroke-dashoffset: 3;
+}
+
+.p09-skill__docs-link {
+    fill: none;
+    stroke: var(--line-strong);
+    stroke-width: 2;
+}
+
+.p09-skill__feed-line {
+    fill: none;
+    stroke: var(--orange);
+    stroke-width: 2;
+}
+
+.p09-skill__feed-head {
+    fill: var(--orange);
+}
+
+.p09-skill__card {
+    transition: opacity var(--dur) var(--ease-out);
+}
+
+.p09-skill__file {
+    position: absolute;
+    left: 26px;
+    top: 18px;
+    color: var(--pink);
+    font: 400 36px / 1.15 var(--font);
+    letter-spacing: -0.02em;
+}
+
+.p09-skill__card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 76px;
+    height: 2px;
+    background: var(--line);
+}
+
+.p09-skill__meta {
+    position: absolute;
+    left: 26px;
+    top: 94px;
+}
+
+.p09-skill__body {
+    position: absolute;
+    left: 26px;
+    top: 220px;
+    width: 524px;
+    padding-top: 16px;
+    border-top: 2px solid var(--line-soft);
+    color: var(--text-2);
+    font: 400 24px / 1.3 var(--font);
+    transition: opacity var(--dur) var(--ease-out);
+}
+
+.p09-skill__docs {
+    border-radius: var(--radius-sm);
+    transition:
+        opacity var(--dur) var(--ease-out),
+        border-color var(--dur) var(--ease-out);
+}
+
+.p09-skill__docs .code {
+    position: absolute;
+    left: 18px;
+    top: 10px;
+}
+
+.p09-skill__levels {
+    column-gap: 36px;
+}
+
+.p09-skill__level {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+    transition: opacity var(--dur) var(--ease-out);
+}
+
+.p09-skill__level .col__text {
+    margin-top: 7px;
+}
+
+.p09-skill__level:focus-visible {
+    outline: 2px solid var(--pink);
+    outline-offset: 8px;
+    border-radius: 8px;
+}
+
+.p09-skill__install {
+    color: var(--text-dim);
+    font: 400 20px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p09-skill__pull,
+.p09-skill__feed,
+.p09-skill__docs-link {
+    transition: opacity var(--dur) var(--ease-out);
+}
+
+/* фазы цикла: data-phase на слайде ставит p09.js */
+.slide[data-id='07-14'][data-phase] .p09-skill__level:not(.is-on) {
+    opacity: 0.4;
+}
+
+.slide[data-id='07-14'][data-phase='1'] .p09-shelf__spine:not(.p09-shelf__spine--taken)::before {
+    background: var(--text-3);
+}
+
+.slide[data-id='07-14'][data-phase='1'] .p09-shelf__spine--taken {
+    opacity: 1;
+    translate: 0 0;
+}
+
+.slide[data-id='07-14'][data-phase='1'] :is(.p09-skill__body, .p09-skill__docs, .p09-skill__docs-link) {
+    opacity: 0.25;
+}
+
+.slide[data-id='07-14'][data-phase='1'] .p09-skill__pull {
+    opacity: 0.25;
+}
+
+.slide[data-id='07-14'][data-phase='2'] .p09-skill__pull-line {
+    animation: p09-dash-flow 0.9s linear infinite;
+}
+
+.slide[data-id='07-14'][data-phase='2'] :is(.p09-skill__docs, .p09-skill__docs-link) {
+    opacity: 0.25;
+}
+
+.slide[data-id='07-14'][data-phase='3'] .p09-skill__docs {
+    border-color: var(--pink);
+}
+
+.slide[data-id='07-14'][data-phase='3'] .p09-skill__docs-link {
+    stroke: var(--pink);
+}
+
+@keyframes p09-dash-flow {
+    to {
+        stroke-dashoffset: -9;
+    }
+}
+
+/* ── 07-15 · Продвинутый скилл: скрипт вместо абзаца ─────────────────── */
+
+.p09-script__lead {
+    color: var(--text-2);
+    font: 400 36px / 1.4 var(--font);
+    white-space: nowrap;
+}
+
+.p09-script__folder {
+    border-radius: var(--radius-sm);
+}
+
+.p09-script__path {
+    position: absolute;
+    left: 20px;
+    top: 18px;
+    color: var(--text-3);
+    font: 400 22px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p09-script__folder::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 66px;
+    height: 2px;
+    background: var(--line-soft);
+}
+
+.p09-script__tree {
+    position: absolute;
+    left: 20px;
+    top: 90px;
+    font-size: 22px;
+    line-height: 1.8;
+}
+
+.p09-script__task {
+    color: var(--text-3);
+    font: 400 22px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p09-script__how {
+    font: 400 32px / 1.15 var(--font);
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+}
+
+.p09-script__prose {
+    padding: 14px 20px;
+    border: 2px solid var(--line-strong);
+    border-radius: 16px;
+    background: var(--surface);
+    color: var(--text-2);
+    font: 400 24px / 1.3 var(--font);
+}
+
+.p09-script__divider {
+    height: 2px;
+    background: var(--line);
+}
+
+.p09-script__pill {
+    padding: 15.5px 0 0 58px;
+    border: 2px solid var(--pink);
+    border-radius: 33px;
+    background: var(--surface);
+    color: var(--pink);
+    font: 400 24px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p09-script__links {
+    pointer-events: none;
+    overflow: visible;
+}
+
+.p09-script__ref {
+    fill: none;
+    stroke: var(--pink);
+    stroke-width: 2;
+    stroke-dasharray: 6 6;
+    stroke-dashoffset: -3;
+}
+
+.p09-script__arrow path {
+    fill: none;
+    stroke-width: 2;
+}
+
+.p09-script__arrow--bad path {
+    stroke: var(--orange);
+}
+
+.p09-script__arrow--good path {
+    stroke: #97c459;
+}
+
+.p09-script__arrow--bad .p09-script__arrow-head {
+    fill: var(--orange);
+    stroke: none;
+}
+
+.p09-script__arrow--good .p09-script__arrow-head {
+    fill: #97c459;
+    stroke: none;
+}
+
+.p09-script__runs {
+    display: flex;
+    gap: 16px;
+}
+
+.p09-run {
+    position: relative;
+    flex: none;
+    width: 110px;
+    height: 110px;
+    border: 2px solid var(--line-strong);
+    border-radius: 16px;
+    background: var(--surface);
+}
+
+.p09-run__mark {
+    position: absolute;
+    top: 72px;
+    font: 400 28px / 1 var(--font);
+    white-space: nowrap;
+}
+
+.p09-run__mark--bad {
+    left: 44.5px;
+    top: 74px;
+    color: var(--orange);
+    font-family: var(--font-mono);
+}
+
+.p09-run__mark--good {
+    left: 38px;
+    color: #97c459;
+}
+
+/* фигуры результата; переход между ними — плавная «смена ответа» */
+.p09-run__shape {
+    position: absolute;
+    left: 29px;
+    top: 18px;
+    width: 48px;
+    height: 48px;
+    border-radius: 0;
+    background: var(--text-2);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    rotate: var(--rot, 0deg);
+    transition:
+        left var(--dur) var(--ease-out),
+        top var(--dur) var(--ease-out),
+        width var(--dur) var(--ease-out),
+        height var(--dur) var(--ease-out),
+        border-radius var(--dur) var(--ease-out),
+        clip-path var(--dur) var(--ease-out),
+        rotate var(--dur) var(--ease-out);
+}
+
+.p09-run__shape[data-shape='circle'] {
+    left: 27px;
+    top: 16px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+}
+
+.p09-run__shape[data-shape='triangle'] {
+    left: 28.75px;
+    top: 16px;
+    width: 48.5px;
+    height: 37.5px;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%, 0 100%);
+}
+
+.p09-run__shape[data-shape='pill'] {
+    left: 19.86px;
+    top: 23.18px;
+    width: 70px;
+    height: 24px;
+    border-radius: 12px;
+    rotate: var(--rot, -14deg);
+}
+
+.p09-run__shape[data-shape='diamond'] {
+    left: 27px;
+    top: 14px;
+    width: 52px;
+    height: 52px;
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.p09-run__shape[data-shape='same'] {
+    top: 16px;
+    border-radius: 10px;
+    background: var(--text);
+}
+
+.slide[data-id='07-15'] .p09-run.is-run {
+    animation: p09-run-pop var(--dur) var(--ease-spring);
+}
+
+@keyframes p09-run-pop {
+    40% {
+        scale: 0.92;
+    }
+}
+
+.p09-script__verdict {
+    font: 400 24px / 1.25 var(--font);
+    white-space: nowrap;
+}
+
+.p09-script__verdict--bad {
+    color: var(--orange);
+}
+
+.p09-script__verdict--good {
+    color: #97c459;
+}
+
+/* ── 07-16 · Жизненный цикл агента ───────────────────────────────────── */
+
+.p09-life__map {
+    pointer-events: none;
+    overflow: visible;
+}
+
+.p09-life__map path {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.p09-life__turn,
+.p09-life__turn-head {
+    stroke: var(--text-dim);
+    stroke-width: 2;
+}
+
+.p09-life__turn {
+    stroke-dasharray: 8 10;
+    stroke-dashoffset: 4;
+}
+
+.p09-life__route {
+    stroke: var(--line-strong);
+    stroke-width: 3;
+}
+
+.p09-life__tool {
+    stroke: var(--pink);
+    stroke-width: 3;
+}
+
+.p09-life__pulse {
+    fill: var(--text);
+    opacity: 0;
+    filter: drop-shadow(0 0 8px rgb(255 92 157 / 0.9));
+}
+
+.p09-life__note {
+    color: var(--text-3);
+    font: 400 18px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p09-life__note--tool {
+    color: var(--pink);
+}
+
+.p09-life__event {
+    position: absolute;
+    left: var(--x);
+    top: 746px;
+    display: flex;
+    flex-direction: column;
+    gap: 9.4px;
+    white-space: nowrap;
+}
+
+.p09-life__event b {
+    font: 400 22px / 1.3 var(--font-mono);
+    color: var(--text);
+    transition: color var(--dur) var(--ease-out);
+}
+
+.p09-life__event span {
+    color: var(--text-2);
+    font: 400 21px / 1.4 var(--font);
+}
+
+.p09-life__event--tool b {
+    color: var(--text-3);
+}
+
+/* точка на линии: полая 18 (центр y=716), розовая 22 у хуков, квадрат у инструмента */
+.p09-life__dot {
+    position: absolute;
+    left: -1px;
+    top: -39px;
+    width: 18px;
+    height: 18px;
+    border: 3px solid var(--text-3);
+    border-radius: 50%;
+    background: var(--bg);
+    transition:
+        box-shadow var(--dur) var(--ease-out),
+        scale var(--dur) var(--ease-out);
+}
+
+.p09-life__event--hook .p09-life__dot {
+    left: -3px;
+    top: -41px;
+    width: 22px;
+    height: 22px;
+    border-color: var(--pink);
+    background: var(--pink);
+}
+
+.p09-life__event--tool .p09-life__dot {
+    border-radius: 4px;
+}
+
+.p09-life__event.is-hit .p09-life__dot {
+    scale: 1.35;
+    box-shadow: 0 0 18px rgb(255 92 157 / 0.8);
+    transition-duration: var(--dur-fast);
+}
+
+.p09-life__event.is-hit b {
+    color: var(--pink);
+    transition-duration: var(--dur-fast);
+}
+
+/* ── 07-17 · Линтинг в хуках ─────────────────────────────────────────── */
+
+.p09-hook__lead {
+    color: var(--text-2);
+    font: 400 36px / 1.45 var(--font);
+    white-space: nowrap;
+}
+
+.p09-hook__row {
+    display: grid;
+    grid-template-columns: 180px 364px 1fr;
+    height: 64px;
+    border-top: 2px solid var(--line);
+    white-space: nowrap;
+}
+
+.p09-hook__row > span:first-child {
+    padding-top: 20px;
+    color: var(--text-3);
+    font: 400 18px / 1.3 var(--font-mono);
+}
+
+.p09-hook__row > span:nth-child(2) {
+    padding-top: 16px;
+    color: var(--text-dim);
+    font: 400 24px / 1.15 var(--font);
+}
+
+.p09-hook__row > span:nth-child(3) {
+    padding-top: 16px;
+    color: var(--text);
+    font: 400 24px / 1.15 var(--font);
+}
+
+.p09-hook__row b {
+    display: inline-block;
+    width: 24px;
+    font-weight: 400;
+    font-size: 28px;
+    line-height: 0;
+    color: #97c459;
+}
+
+.p09-hook__rows .p09-hook__row:last-child {
+    height: 66px;
+    border-bottom: 2px solid var(--line);
+}
+
+.p09-hook__row.p09-hook__row--head {
+    height: 44px;
+    border-top: 0;
+}
+
+.p09-hook__row--head > span:nth-child(n) {
+    padding-top: 8px;
+    color: var(--text-3);
+    font: 400 20px / 1.3 var(--font-mono);
+}
+
+.p09-hook__row--head > .p09-hook__hook {
+    color: var(--pink);
+}
+
+.p09-hook__out {
+    overflow: hidden;
+    border: 2px solid var(--line);
+    border-radius: 20px;
+    background: var(--surface);
+}
+
+.p09-hook__out-head {
+    position: absolute;
+    left: 22px;
+    top: 18px;
+    color: var(--text-3);
+    font: 400 16px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p09-hook__exit {
+    position: absolute;
+    left: 564px;
+    top: 15px;
+    padding: 3px 12px;
+    border: 2px solid var(--pink);
+    border-radius: 999px;
+    color: var(--pink);
+    font: 400 15px / normal var(--font-mono);
+    white-space: nowrap;
+}
+
+.p09-hook__out::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 56px;
+    height: 2px;
+    background: var(--line);
+}
+
+.p09-hook__log {
+    position: absolute;
+    left: 22px;
+    top: 74px;
+    color: var(--text-2);
+    font-size: 18px;
+    line-height: 1.5;
+    white-space: normal;
+}
+
+.p09-hook__log p {
+    height: 27px;
+    white-space: pre;
+}
+
+.p09-hook__file {
+    color: var(--text);
+}
+
+.p09-hook__ok {
+    color: #97c459;
+}
+
+/* строки вывода — медленнее обычного входа, как терминал */
+.slide[data-id='07-17'].is-entered .p09-hook__log > [data-in] {
+    animation-duration: 260ms;
+    animation-delay: calc(var(--i) * 150ms + 700ms);
+}
+
+.p09-hook__tiers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 36px;
+    padding-top: 28px;
+    border-top: 2px solid var(--line);
+}
+
+.p09-hook__when {
+    color: var(--text-3);
+    font: 400 20px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p09-hook__when--hot {
+    color: var(--pink);
+}
+
+.p09-hook__what {
+    margin-top: 10px;
+    color: var(--text-2);
+    font: 400 24px / 1.35 var(--font);
+    white-space: nowrap;
+}
+
+/* ── 07-18 · Весь тулинг ─────────────────────────────────────────────── */
+
+.p09-tools {
+    display: grid;
+    grid-template-columns: repeat(5, 312px);
+    grid-auto-rows: 176px;
+    gap: 16px 18px;
+}
+
+.p09-tool,
+.p09-tools__sum {
+    position: relative;
+    overflow: hidden;
+    border: 2px solid var(--line);
+    border-radius: 20px;
+    background: var(--surface);
+    transition:
+        opacity var(--dur) var(--ease-out),
+        border-color var(--dur) var(--ease-out);
+}
+
+.p09-tool__name {
+    position: absolute;
+    left: 18px;
+    top: 16px;
+    font: 400 24px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p09-tool__what {
+    position: absolute;
+    left: 18px;
+    top: 56px;
+    width: 272px;
+    color: var(--text-2);
+    font: 400 21px / 1.35 var(--font);
+}
+
+.p09-tool__when {
+    position: absolute;
+    left: 18px;
+    top: 136px;
+    color: var(--text-3);
+    font: 400 15px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+/* цветная точка стадии перед подписью */
+:is(.p09-tool__when, .p09-tools__stage)::before {
+    content: '';
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: var(--dot);
+    vertical-align: 0;
+}
+
+.p09-dot--hook {
+    --dot: var(--pink);
+}
+
+.p09-dot--commit {
+    --dot: var(--orange);
+}
+
+.p09-dot--ci {
+    --dot: var(--text-3);
+}
+
+.p09-dot--prod {
+    --dot: #97c459;
+}
+
+.p09-tools__sum {
+    grid-column: span 2;
+    padding: 28px 26px;
+    border-color: var(--pink);
+    font: 400 28px / 1.3 var(--font);
+    white-space: nowrap;
+}
+
+.p09-tools__legend {
+    display: flex;
+    gap: 41.5px;
+}
+
+.p09-tools__stage {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-3);
+    font: 400 18px / 1.3 var(--font-mono);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color var(--dur-fast) linear;
+}
+
+.p09-tools__stage::before {
+    margin-right: 9px;
+    vertical-align: 1px;
+}
+
+.p09-tools__stage:hover,
+.p09-tools__stage.is-on {
+    color: var(--text);
+}
+
+.p09-tools__stage:focus-visible {
+    outline: 2px solid var(--pink);
+    outline-offset: 6px;
+    border-radius: 6px;
+}
+
+/* выбранная стадия: data-stage на слайде ставит p09.js */
+.slide[data-id='07-18'][data-stage] .p09-tool:not(.is-match) {
+    opacity: 0.28;
+}
+
+.slide[data-id='07-18'][data-stage] .p09-tool.is-match {
+    border-color: var(--stage-color);
+}
+
+/* ── 07-19 · ai-tips ─────────────────────────────────────────────────── */
+
+.p09-tips__lead {
+    color: var(--text-2);
+    font: 400 36px / 1.45 var(--font);
+    white-space: nowrap;
+}
+
+.p09-tips__panel {
+    overflow: hidden;
+    border: 2px solid var(--line);
+    border-radius: 20px;
+    background: var(--surface);
+}
+
+.p09-tips__panel::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 56px;
+    height: 2px;
+    background: var(--line);
+}
+
+.p09-tips__head {
+    position: absolute;
+    left: 22px;
+    top: 18px;
+    color: var(--text-3);
+    font: 400 16px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p09-tips__badge {
+    position: absolute;
+    left: 574px;
+    top: 15px;
+    padding: 3px 12px;
+    border: 2px solid #97c459;
+    border-radius: 999px;
+    color: #97c459;
+    font: 400 15px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p09-tips__code {
+    position: absolute;
+    left: 22px;
+    top: 78px;
+    color: var(--text-2);
+    font-size: 18px;
+    line-height: 1.6;
+    white-space: normal;
+}
+
+.p09-tips__code p {
+    height: 28.8px;
+    white-space: pre;
+}
+
+.p09-tips__add,
+.p09-tips__tip {
+    color: #97c459;
+}
+
+.p09-tips__hit {
+    color: var(--orange);
+    border-radius: 4px;
+}
+
+.p09-tips__pkg {
+    color: var(--text);
+}
+
+.p09-tips__tip {
+    border-radius: 4px;
+}
+
+.p09-tips__then {
+    position: absolute;
+    left: 22px;
+    top: 244px;
+    color: var(--pink);
+    font: 400 22px / 1.15 var(--font);
+    white-space: nowrap;
+}
+
+.p09-tips__links {
+    pointer-events: none;
+}
+
+.p09-tips__links path {
+    fill: none;
+    stroke: var(--text-3);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.p09-tips__hook {
+    z-index: 1;
+    padding: 6px 14px;
+    border: 2px solid var(--pink);
+    border-radius: 999px;
+    background: var(--surface);
+    font: 400 16px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p09-tips__how {
+    color: var(--text-3);
+    font: 400 15px / 1.3 var(--font-mono);
+    text-align: center;
+    white-space: nowrap;
+}
+
+.p09-tips__cols {
+    column-gap: 32px;
+}
+
+.p09-tips__cols .col__num {
+    color: var(--text-3);
+}
+
+.p09-tips__cols .col__text {
+    margin-top: 7px;
+    font-size: 22px;
+    line-height: 1.35;
+}
+
+/* цикл 7 с: скан → вспышки совпадений → пакет через хук → вспышки подсказок */
+.p09-tips__scan {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 78px;
+    height: 28.8px;
+    background: linear-gradient(90deg, rgb(255 92 157 / 0.16), rgb(255 92 157 / 0.04) 70%, transparent);
+    box-shadow: inset 3px 0 0 var(--pink);
+    opacity: 0;
+    animation: p09-tips-scan 7s linear infinite;
+}
+
+@keyframes p09-tips-scan {
+    0% {
+        opacity: 0;
+        translate: 0 0;
+    }
+
+    3% {
+        opacity: 1;
+        translate: 0 0;
+    }
+
+    38% {
+        opacity: 1;
+        translate: 0 144px;
+    }
+
+    42%,
+    100% {
+        opacity: 0;
+        translate: 0 144px;
+    }
+}
+
+.p09-tips__hit--1,
+.p09-tips__hit--2,
+.p09-tips__tip--1,
+.p09-tips__tip--2 {
+    animation: p09-tips-glow 7s linear infinite;
+}
+
+.p09-tips__hit--1 {
+    --glow: rgb(217 119 87 / 0.28);
+    animation-delay: 0.1s;
+}
+
+.p09-tips__hit--2 {
+    --glow: rgb(217 119 87 / 0.28);
+    animation-delay: 1.7s;
+}
+
+.p09-tips__tip--1 {
+    --glow: rgb(151 196 89 / 0.24);
+    animation-delay: 4.3s;
+}
+
+.p09-tips__tip--2 {
+    --glow: rgb(151 196 89 / 0.24);
+    animation-delay: 4.7s;
+}
+
+@keyframes p09-tips-glow {
+    0%,
+    16%,
+    100% {
+        background-color: transparent;
+    }
+
+    3%,
+    12% {
+        background-color: var(--glow);
+    }
+}
+
+.p09-tips__packet {
+    border-radius: 50%;
+    background: var(--pink);
+    box-shadow: 0 0 10px rgb(255 92 157 / 0.9);
+    opacity: 0;
+    animation: p09-tips-packet 7s var(--ease-in-out) infinite;
+}
+
+@keyframes p09-tips-packet {
+    0%,
+    42% {
+        opacity: 0;
+        translate: 0 0;
+    }
+
+    44% {
+        opacity: 1;
+        translate: 0 0;
+    }
+
+    58% {
+        opacity: 1;
+        translate: 298px 0;
+    }
+
+    60%,
+    100% {
+        opacity: 0;
+        translate: 298px 0;
+    }
+}
+
+/* ── 07-20 · Агент пишет так, как написано вокруг ────────────────────── */
+
+.p09-copy__lead {
+    color: var(--text-2);
+    font: 400 36px / 1.4 var(--font);
+    white-space: nowrap;
+}
+
+.p09-copy > * {
+    position: absolute;
+}
+
+.p09-copy__label {
+    left: 144px;
+    top: 0;
+    color: var(--text-3);
+    font: 400 20px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p09-copy__src {
+    left: 144px;
+    top: 34px;
+    width: 440px;
+    height: 100px;
+    padding: 11px 18px;
+    border: 2px solid var(--line-soft);
+    border-radius: 14px;
+    background: var(--surface-raised);
+    font: 400 20px / 1.25 var(--font-mono);
+    white-space: pre;
+}
+
+.p09-copy__src .t-kw {
+    color: var(--pink);
+}
+
+.p09-copy__src b {
+    font-family: var(--font);
+    font-weight: 400;
+    color: #97c459;
+}
+
+.p09-copy__arrows {
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 134px;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.p09-copy__arrows path {
+    fill: none;
+    stroke-width: 2;
+}
+
+.p09-copy--bad .p09-copy__arrows path {
+    stroke: var(--pink);
+}
+
+.p09-copy--good .p09-copy__arrows path {
+    stroke: #97c459;
+}
+
+.p09-copy__arrows .p09-copy__head {
+    stroke: none;
+}
+
+.p09-copy--bad .p09-copy__head {
+    fill: var(--pink);
+}
+
+.p09-copy--good .p09-copy__head {
+    fill: #97c459;
+}
+
+.p09-copy__agent {
+    left: 696px;
+    top: 44px;
+    width: 109.95px;
+    height: 80px;
+}
+
+.p09-copy__agent .p09-agent {
+    width: 100%;
+    height: 100%;
+    animation: p09-copy-hop 7s var(--ease-out) infinite;
+}
+
+.p09-copy__tiles {
+    left: 918px;
+    top: 34px;
+    display: flex;
+    gap: 18px;
+}
+
+.p09-copy__tile {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    border: 2px solid var(--line-strong);
+    border-radius: 16px;
+    background: var(--surface);
+    animation: p09-copy-tile 7s var(--ease-out) infinite backwards;
+    animation-delay: calc(var(--n) * 0.7s);
+}
+
+/* две «строки кода» на плитке */
+.p09-copy__tile i {
+    position: absolute;
+    left: 20px;
+    top: 18px;
+    width: 56px;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--line-strong);
+}
+
+.p09-copy__tile i + i {
+    top: 34px;
+    width: 40px;
+}
+
+.p09-copy__mark {
+    position: absolute;
+    left: 20px;
+    top: 56px;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.p09-copy--bad .p09-copy__mark {
+    color: var(--pink);
+    font: 400 24px / 1 var(--font-mono);
+}
+
+.p09-copy--good .p09-copy__mark {
+    color: #97c459;
+    font: 400 30px / 1 var(--font);
+}
+
+.p09-copy__verdict {
+    left: 1396px;
+    top: 68px;
+    font: 400 24px / 1.36 var(--font);
+    white-space: nowrap;
+}
+
+.p09-copy--bad .p09-copy__verdict {
+    color: var(--pink);
+}
+
+.p09-copy--good .p09-copy__verdict {
+    color: #97c459;
+}
+
+/* цикл 7 с: плитки появляются по одной (с 0.8 с, шаг 0.7 с), держатся, гаснут; агент «кивает» на каждую */
+@keyframes p09-copy-tile {
+    0%,
+    10% {
+        opacity: 0;
+        scale: 0.8;
+    }
+
+    16%,
+    86% {
+        opacity: 1;
+        scale: 1;
+    }
+
+    94%,
+    100% {
+        opacity: 0;
+        scale: 1;
+    }
+}
+
+@keyframes p09-copy-hop {
+    0%,
+    8%,
+    18%,
+    28%,
+    38%,
+    48%,
+    100% {
+        translate: 0 0;
+    }
+
+    11%,
+    21%,
+    31%,
+    41% {
+        translate: 0 -6px;
+    }
+}
+
+.p09-copy__cols {
+    column-gap: 36px;
+}
+
+.p09-copy__cols .col__text {
+    margin-top: 7px;
+}
+
+.p09-copy__source {
+    color: var(--text-dim);
+    font: 400 20px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p09-copy__link {
+    color: var(--text);
+    font: 400 32px / 1.3 var(--font-mono);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.p09-copy__link:hover {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+/* ── 07-21 · Шаблонное приложение ────────────────────────────────────── */
+
+.p09-tpl {
+    overflow: hidden;
+    border: 2px solid var(--line);
+    border-radius: 20px;
+    background: var(--surface);
+}
+
+.p09-tpl::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 56px;
+    height: 2px;
+    background: var(--line);
+}
+
+.p09-tpl__head {
+    position: absolute;
+    left: 22px;
+    top: 18px;
+    color: var(--text-3);
+    font: 400 16px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p09-tpl__tree {
+    position: absolute;
+    left: 22px;
+    top: 76px;
+    font-size: 20px;
+    line-height: 1.5;
+    white-space: normal;
+}
+
+.p09-tpl__tree p {
+    height: 30px;
+    white-space: pre;
+    transition: opacity var(--dur) var(--ease-out);
+}
+
+.p09-tpl__tree i {
+    font-style: normal;
+    color: var(--text-dim);
+}
+
+.p09-tpl__tree span {
+    color: var(--text-3);
+}
+
+.p09-tpl__tree b {
+    font-weight: 400;
+    color: var(--pink);
+}
+
+.p09-tpl__list > li + li {
+    margin-top: 0;
+    padding-top: 16px;
+    border-top: 2px solid var(--line);
+}
+
+.p09-tpl__list > li:first-child {
+    height: 168px;
+}
+
+.p09-tpl__list > li:nth-child(2) {
+    height: 186px;
+}
+
+.p09-tpl__item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity var(--dur) var(--ease-out);
+}
+
+.p09-tpl__item:focus-visible {
+    outline: 2px solid var(--pink);
+    outline-offset: 6px;
+    border-radius: 8px;
+}
+
+.p09-tpl__num {
+    color: var(--text-3);
+    font: 400 22px / 1.3 var(--font-mono);
+}
+
+.p09-tpl__title {
+    margin-top: 5.4px;
+    font: 400 40px / 1.15 var(--font);
+    letter-spacing: -0.02em;
+}
+
+.p09-tpl__text {
+    margin-top: 10px;
+    color: var(--text-2);
+    font: 400 26px / 1.35 var(--font);
+}
+
+/* подсветка: data-show на слайде ставит p09.js */
+.slide[data-id='07-21'][data-show] .p09-tpl__tree p:not(.is-lit) {
+    opacity: 0.25;
+}
+
+.slide[data-id='07-21'][data-show] .p09-tpl__item:not(.is-on) {
+    opacity: 0.45;
+}
+
+/* ── 07-22 · Прокси между Figma и агентом ────────────────────────────── */
+
+.p09-proxy__row {
+    color: var(--text-3);
+    font: 400 22px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p09-proxy__row--new {
+    color: var(--pink);
+}
+
+.p09-proxy__links {
+    pointer-events: none;
+    overflow: visible;
+}
+
+.p09-proxy__links path {
+    fill: none;
+    stroke-width: 2;
+}
+
+.p09-proxy__grey path {
+    stroke: var(--text-3);
+}
+
+.p09-proxy__pink path {
+    stroke: var(--pink);
+}
+
+.p09-proxy__links .p09-proxy__head {
+    stroke: none;
+}
+
+.p09-proxy__grey .p09-proxy__head {
+    fill: var(--text-3);
+}
+
+.p09-proxy__pink .p09-proxy__head {
+    fill: var(--pink);
+}
+
+.p09-proxy__pink .p09-proxy__dash {
+    stroke-dasharray: 6.4 6.4;
+    stroke-dashoffset: -3.2;
+}
+
+.p09-proxy__box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--line-strong);
+    border-radius: 16px;
+    background: var(--surface);
+    font: 400 30px / 1.2 var(--font);
+    white-space: nowrap;
+}
+
+.p09-proxy__box--proxy {
+    border-color: var(--pink);
+    color: var(--pink);
+    font-size: 34px;
+}
+
+.p09-proxy__payload {
+    color: var(--text-2);
+    font: 400 24px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p09-proxy__payload--digest {
+    color: var(--pink);
+}
+
+.p09-proxy__result {
+    border: 2px solid var(--line-strong);
+    border-radius: 24px;
+    background: var(--surface);
+}
+
+.p09-proxy__result > span {
+    position: absolute;
+}
+
+.p09-proxy__crooked {
+    left: 27.56px;
+    top: 39.94px;
+    width: 230px;
+    height: 46px;
+    border-radius: 4px;
+    background: var(--orange);
+    rotate: 5deg;
+}
+
+.p09-proxy__crooked-label {
+    left: 61.45px;
+    top: 51.65px;
+    width: 130px;
+    height: 7px;
+    border-radius: 2px;
+    background: var(--bg);
+    rotate: 5deg;
+}
+
+.p09-proxy__button {
+    left: 24px;
+    top: 24px;
+    width: 220px;
+    height: 54px;
+    border-radius: 27px;
+    background: var(--text);
+}
+
+.p09-proxy__button-label {
+    left: 90px;
+    top: 48px;
+    width: 88px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--bg);
+}
+
+.p09-proxy__verdict {
+    left: 382px;
+    top: 22px;
+    font: 400 44px / 1 var(--font);
+}
+
+.p09-proxy__verdict--bad {
+    color: var(--pink);
+}
+
+.p09-proxy__verdict--good {
+    color: #97c459;
+}
+
+.p09-proxy__code {
+    position: absolute;
+    left: 24px;
+    top: 104px;
+    color: var(--text-2);
+    font: 400 24px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p09-proxy__code--good {
+    color: var(--text);
+}
+
+.p09-proxy__jobs {
+    font: 400 34px / 1.2 var(--font);
+    white-space: nowrap;
+}
+
+.p09-proxy__jobs b {
+    font-weight: 400;
+    color: var(--pink);
+}
+
+.p09-proxy__see {
+    color: var(--text-dim);
+    font: 400 20px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+/* цикл 4.5 с: тяжёлый состав сверху ползёт к агенту; снизу он уходит в прокси, а дальше летит одна точка */
+.p09-proxy__train {
+    display: flex;
+    gap: 6px;
+    opacity: 0;
+}
+
+.p09-proxy__train i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--text-3);
+}
+
+.p09-proxy__train--top {
+    animation: p09-proxy-slow 4.5s linear infinite;
+}
+
+.p09-proxy__train--bottom {
+    animation: p09-proxy-in 4.5s linear infinite;
+}
+
+.p09-proxy__digest {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--pink);
+    box-shadow: 0 0 10px rgb(255 92 157 / 0.9);
+    opacity: 0;
+    animation: p09-proxy-digest 4.5s var(--ease-in-out) infinite;
+}
+
+@keyframes p09-proxy-slow {
+    0% {
+        opacity: 1;
+        translate: 0 0;
+    }
+
+    82% {
+        opacity: 1;
+        translate: 510px 0;
+    }
+
+    90%,
+    100% {
+        opacity: 0;
+        translate: 540px 0;
+    }
+}
+
+@keyframes p09-proxy-in {
+    0% {
+        opacity: 1;
+        translate: 0 0;
+    }
+
+    30% {
+        opacity: 1;
+        translate: 230px 0;
+    }
+
+    31%,
+    100% {
+        opacity: 0;
+        translate: 230px 0;
+    }
+}
+
+@keyframes p09-proxy-digest {
+    0%,
+    32% {
+        opacity: 0;
+        translate: 0 0;
+    }
+
+    34% {
+        opacity: 1;
+        translate: 0 0;
+    }
+
+    48% {
+        opacity: 1;
+        translate: 204px 0;
+    }
+
+    51%,
+    100% {
+        opacity: 0;
+        translate: 204px 0;
+    }
+}
+
+/* ── 07-23 · Компоненты и токены ─────────────────────────────────────── */
+
+.p09-dict__cols p {
+    color: var(--text-3);
+    font: 400 24px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p09-dict__cols .p09-dict__proxy {
+    color: var(--pink);
+}
+
+.p09-dict {
+    border-top: 2px solid var(--line);
+}
+
+/* строка 140 px (с линией); элементы — по координатам макета относительно строки */
+.p09-dict__row {
+    position: relative;
+    height: 140px;
+    border-bottom: 2px solid var(--line);
+}
+
+.p09-dict__row > * {
+    position: absolute;
+}
+
+/* стрелка прокси: x 680…990 слайда → 536…846 в строке */
+.p09-dict__row::before {
+    content: '';
+    position: absolute;
+    left: 536px;
+    top: 69px;
+    width: 296px;
+    height: 2px;
+    background: var(--pink);
+}
+
+.p09-dict__row::after {
+    content: '';
+    position: absolute;
+    left: 832px;
+    top: 63px;
+    width: 14px;
+    height: 14px;
+    background: var(--pink);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.p09-dict__from {
+    left: var(--x);
+    top: 53px;
+    color: var(--text-2);
+    font: 400 26px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p09-dict__to {
+    left: 866px;
+    top: 49px;
+    display: flex;
+    align-items: flex-start;
+    gap: 31px;
+    white-space: nowrap;
+}
+
+.p09-dict__to b {
+    border-radius: 6px;
+    color: var(--text);
+    font: 400 32px / 1.3 var(--font-mono);
+}
+
+.p09-dict__pkg {
+    margin-top: 4px;
+    color: var(--text-dim);
+    font: 400 26px / 1.3 var(--font-mono);
+}
+
+.p09-dict__button {
+    left: 0;
+    top: 34px;
+    width: 250px;
+    height: 72px;
+    border-radius: 36px;
+    background: var(--text);
+}
+
+.p09-dict__button i {
+    position: absolute;
+    left: 80px;
+    top: 33px;
+    width: 90px;
+    height: 7px;
+    border-radius: 3px;
+    background: var(--bg);
+}
+
+/* значок компонента Figma — фиолетовый ромб */
+.p09-dict__icon {
+    left: 275px;
+    top: 57px;
+    width: 26px;
+    height: 26px;
+    background: #9747ff;
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.p09-dict__swatch {
+    left: 0;
+    top: 32px;
+    width: 76px;
+    height: 76px;
+    border: 2px solid var(--line-strong);
+    border-radius: 14px;
+    background: var(--text);
+}
+
+.p09-dict__block {
+    left: 0;
+    top: 38px;
+    width: 64px;
+    height: 64px;
+    border: 2px solid var(--line-strong);
+    border-radius: 10px;
+    background: var(--surface-raised);
+}
+
+.p09-dict__block--2 {
+    left: 124px;
+}
+
+/* линейка 12 px: черта и две засечки */
+.p09-dict__ruler {
+    left: 70px;
+    top: 60px;
+    width: 48px;
+    height: 20px;
+    border-inline: 2px solid var(--pink);
+    background: linear-gradient(var(--pink), var(--pink)) 0 9px / 100% 2px no-repeat;
+}
+
+.p09-dict__note {
+    color: var(--text-2);
+    font: 400 28px / 1.25 var(--font);
+    white-space: nowrap;
+}
+
+/* цикл 4.8 с: строка за строкой — точка по стрелке, вспышка пары справа */
+.p09-dict__row .p09-dict__to b {
+    animation: p09-dict-hit 4.8s linear infinite;
+    animation-delay: calc(var(--n) * 1.6s);
+}
+
+.p09-dict__row .p09-dict__from {
+    animation: p09-dict-src 4.8s linear infinite;
+    animation-delay: calc(var(--n) * 1.6s);
+}
+
+.p09-dict__packet {
+    left: 536px;
+    top: 65px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--text);
+    box-shadow: 0 0 10px rgb(255 92 157 / 0.9);
+    opacity: 0;
+    animation: p09-dict-run 4.8s var(--ease-in-out) infinite;
+    animation-delay: calc(var(--n) * 1.6s);
+}
+
+@keyframes p09-dict-run {
+    0% {
+        opacity: 0;
+        translate: 0 0;
+    }
+
+    2% {
+        opacity: 1;
+        translate: 0 0;
+    }
+
+    17% {
+        opacity: 1;
+        translate: 286px 0;
+    }
+
+    20%,
+    100% {
+        opacity: 0;
+        translate: 286px 0;
+    }
+}
+
+@keyframes p09-dict-hit {
+    0%,
+    16%,
+    36%,
+    100% {
+        background-color: transparent;
+    }
+
+    20%,
+    30% {
+        background-color: rgb(255 92 157 / 0.16);
+    }
+}
+
+@keyframes p09-dict-src {
+    0%,
+    20%,
+    100% {
+        color: var(--text-2);
+    }
+
+    3%,
+    14% {
+        color: var(--text);
+    }
+}
+
+/* ── меньше движения: циклы части выключены, остаётся статичный кадр ─── */
+
+@media (prefers-reduced-motion: reduce) {
+    .p09-agent__eye,
+    .p09-src__packet,
+    .p09-src__call,
+    .p09-skill__pull-line,
+    .p09-run,
+    .p09-tips__scan,
+    .p09-tips__hit,
+    .p09-tips__tip,
+    .p09-tips__packet,
+    .p09-copy__agent .p09-agent,
+    .p09-copy__tile,
+    .p09-proxy__train,
+    .p09-proxy__digest,
+    .p09-dict__packet,
+    .p09-dict__row .p09-dict__to b,
+    .p09-dict__row .p09-dict__from {
+        animation: none !important;
+    }
+}

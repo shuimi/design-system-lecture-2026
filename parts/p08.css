@@ -1,0 +1,2000 @@
+/* p08 · 07-01 … 07-11 · Хаотично-злые агенты, начало */
+
+/* ── общее для части ─────────────────────────────────────────────────── */
+
+/* Поле и кнопка формы поиска (мини-UI в иллюстрациях). */
+.p08-field {
+    display: flex;
+    align-items: center;
+    padding-left: 18px;
+    border-radius: 12px;
+    background: #1c1e22;
+    color: var(--text);
+    font: 400 20px / 1.15 var(--font);
+    white-space: nowrap;
+}
+
+.p08-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-round);
+    background: var(--ui-40);
+    color: var(--bg);
+    font: 400 20px / 1.15 var(--font);
+    white-space: nowrap;
+}
+
+/* Моно-тег без подложки («базовый минимум», AGT-теги). */
+.p08-tag {
+    display: inline-flex;
+    padding: 8px 18px;
+    border: var(--stroke) solid var(--line-strong);
+    border-radius: var(--radius-round);
+    color: var(--text-3);
+    font: 400 22px / var(--mono-lh) var(--font-mono);
+    white-space: nowrap;
+}
+
+/* ✓ / ✗ — кистевые знаки, как в макете (в подмножествах Onest/JetBrains Mono их нет). */
+.p08-mark {
+    font-family: 'Zapf Dingbats', var(--font-mono);
+    font-weight: 400;
+}
+
+/* Клодик-агент: SVG растягивается по рамке .at. */
+.p08-agent {
+    display: block;
+    object-fit: fill;
+}
+
+/* ── 07-02 · Базовый минимум → учим агентов ──────────────────────────── */
+
+.p08-base > li {
+    display: flex;
+    align-items: center;
+    height: 120px;
+    padding: 0 0 12px 3.5px;
+    border-bottom: var(--stroke) solid var(--line);
+    color: var(--text-dim);
+    font: 400 64px / 1.15 var(--font);
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+}
+
+.p08-base img {
+    width: 45px;
+    height: 33px;
+    margin-right: 31.5px;
+}
+
+.p08-base .p08-tag {
+    margin-left: auto;
+    letter-spacing: normal;
+}
+
+.p08-goals {
+    display: grid;
+    grid-template-columns: repeat(3, 528px);
+    column-gap: 24px;
+}
+
+.p08-goals > li {
+    height: 364px;
+    padding: 22px;
+}
+
+.p08-ill {
+    position: relative;
+    height: 204px;
+    overflow: hidden;
+    border: var(--stroke) solid var(--line-soft);
+    border-radius: var(--radius-sm);
+    background: var(--surface-raised);
+}
+
+.p08-ill__code {
+    position: absolute;
+    left: 20px;
+    top: 22px;
+    color: var(--text-2);
+    font: 400 20px / 1.5 var(--font-mono);
+    white-space: pre;
+}
+
+.p08-ill__code b {
+    font-weight: 400;
+}
+
+.p08-c-str {
+    color: #97c459;
+}
+
+.p08-c-tag {
+    color: var(--text);
+}
+
+.p08-c-kw {
+    color: var(--pink);
+}
+
+.p08-ill--ui {
+    display: grid;
+    grid-template-columns: repeat(3, 140px);
+    grid-template-rows: 56px 52px;
+    gap: 16px 8px;
+    padding: 38px 0 0 20px;
+}
+
+.p08-ill--ui .p08-btn {
+    grid-column: 1 / -1;
+}
+
+.p08-ill--ux {
+    display: flex;
+    align-items: flex-start;
+    padding: 20px 0 0 20px;
+}
+
+.p08-screen {
+    position: relative;
+    width: 120px;
+    height: 136px;
+    border: var(--stroke) solid var(--line-strong);
+    border-radius: 10px;
+    background: var(--surface);
+}
+
+.p08-screen i {
+    position: absolute;
+    left: 12px;
+    border-radius: 6px;
+    background: #1c1e22;
+}
+
+/* заголовок, два поля, кнопка, две строки */
+.p08-screen i:nth-child(1) {
+    top: 14px;
+    width: 56px;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--line-strong);
+}
+
+.p08-screen i:nth-child(2),
+.p08-screen i:nth-child(3) {
+    top: 32px;
+    width: 44px;
+    height: 22px;
+}
+
+.p08-screen i:nth-child(3) {
+    left: 60px;
+}
+
+.p08-screen i:nth-child(4) {
+    top: 62px;
+    width: 92px;
+    height: 22px;
+    border-radius: var(--radius-round);
+    background: var(--ui-40);
+}
+
+.p08-screen i:nth-child(5),
+.p08-screen i:nth-child(6) {
+    top: 96px;
+    width: 70px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--line);
+}
+
+.p08-screen i:nth-child(6) {
+    top: 108px;
+    width: 46px;
+}
+
+.p08-screen figcaption {
+    position: absolute;
+    left: -2px;
+    right: -2px;
+    top: 144px;
+    color: var(--text-dim);
+    font: 400 14px / 1.3 var(--font-mono);
+    text-align: center;
+}
+
+.p08-eq {
+    width: 38px;
+    margin-top: 48px;
+    color: #97c459;
+    font: 400 30px / 1.3 var(--font-mono);
+    text-align: center;
+}
+
+.p08-goals__num {
+    margin-top: 24px;
+    color: var(--text-dim);
+    font: 400 22px / 1.3 var(--font-mono);
+}
+
+.p08-goals__title {
+    margin-top: 3.4px;
+    font: 400 var(--h2-size) / 1.15 var(--font);
+    letter-spacing: var(--h-tracking);
+    white-space: nowrap;
+}
+
+/* ── 07-03 · Разные промпты → устойчивый результат ───────────────────── */
+
+.p08-links {
+    overflow: visible;
+    pointer-events: none;
+}
+
+.p08-links__in path {
+    stroke: var(--line-strong);
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.p08-links__in circle {
+    fill: var(--line-strong);
+}
+
+.p08-links__out path {
+    stroke: var(--pink);
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+.p08-links__out circle {
+    fill: var(--pink);
+}
+
+.p08-prompt {
+    display: flex;
+    gap: 12px;
+    padding: 12px 22px;
+    border: var(--stroke) solid var(--line-strong);
+    border-radius: var(--radius-round);
+    background: var(--surface);
+    color: var(--text-2);
+    font: 400 22px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p08-prompt span:first-child {
+    color: var(--text-dim);
+}
+
+.p08-hub__label {
+    position: absolute;
+    left: 48px;
+    top: 0;
+    color: var(--text-3);
+    font: 400 20px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p08-hub__orbit {
+    position: absolute;
+    left: 0;
+    top: 62px;
+    width: 300px;
+    height: 300px;
+    overflow: visible;
+}
+
+.p08-hub__orbit circle {
+    stroke: var(--line-strong);
+    stroke-width: 2;
+    stroke-dasharray: 6 6;
+}
+
+.p08-hub__inner {
+    position: absolute;
+    left: 52px;
+    top: 114px;
+    width: 196px;
+    height: 196px;
+    overflow: visible;
+}
+
+.p08-hub__inner circle {
+    stroke: var(--line);
+    stroke-width: 2;
+}
+
+.p08-hub__agent {
+    position: absolute;
+    left: 84px;
+    top: 164px;
+    width: 132px;
+    height: 96px;
+}
+
+.p08-std {
+    position: absolute;
+    left: var(--sx);
+    top: var(--sy);
+    padding: 6px 14px;
+    border: var(--stroke) solid var(--line-strong);
+    border-radius: var(--radius-round);
+    background: var(--surface);
+    color: var(--text-3);
+    font: 400 18px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p08-result {
+    padding: 20px 22px;
+}
+
+.p08-result__head {
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-3);
+    font: 400 18px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p08-result__head span:last-child {
+    color: #97c459;
+}
+
+.p08-result__form {
+    display: grid;
+    grid-template-columns: 172px 172px;
+    grid-template-rows: 48px 48px;
+    gap: 8px;
+    margin-top: 18.6px;
+    padding-bottom: 24px;
+    border-bottom: var(--stroke) solid var(--line);
+}
+
+.p08-result__form .p08-field {
+    padding-left: 16px;
+}
+
+.p08-result__form .p08-btn {
+    grid-column: 1 / -1;
+}
+
+.p08-result__checks {
+    margin-top: 13px;
+}
+
+.p08-result__checks li {
+    display: grid;
+    grid-template-columns: 40px 1fr auto;
+    align-items: center;
+    height: 48px;
+    white-space: nowrap;
+}
+
+.p08-result__checks img {
+    width: 25px;
+    height: 19px;
+    margin-left: 0.5px;
+}
+
+.p08-result__checks span {
+    font: 400 26px / 1.15 var(--font);
+}
+
+.p08-result__checks small {
+    color: var(--text-dim);
+    font: 400 16px / 1.3 var(--font-mono);
+}
+
+/* цикл 07-03: импульсы по связям, вздрагивание агента, галки по очереди (4 с) */
+
+.p08-pulse path {
+    fill: none;
+    stroke-dasharray: 0.12 1;
+    stroke-dashoffset: 0.12;
+    stroke-linecap: round;
+    animation: p08-pulse 4s linear infinite;
+    animation-delay: calc(var(--d, 0) * 1s);
+}
+
+.p08-pulse--in path {
+    stroke: var(--text-2);
+    stroke-width: 3;
+    animation-name: p08-pulse-in;
+}
+
+.p08-pulse--out path {
+    stroke: #ffd2e4;
+    stroke-width: 4;
+    stroke-dasharray: 0.16 1;
+    stroke-dashoffset: 0.16;
+    animation-name: p08-pulse-out;
+}
+
+@keyframes p08-pulse-in {
+    0% {
+        stroke-dashoffset: 0.12;
+    }
+    30%,
+    100% {
+        stroke-dashoffset: -1;
+    }
+}
+
+@keyframes p08-pulse-out {
+    0%,
+    45% {
+        stroke-dashoffset: 0.16;
+    }
+    65%,
+    100% {
+        stroke-dashoffset: -1;
+    }
+}
+
+.p08-hub__orbit {
+    animation: p08-spin 60s linear infinite;
+}
+
+.p08-hub__agent {
+    animation: p08-agent-hop 4s var(--ease-in-out) infinite;
+}
+
+@keyframes p08-spin {
+    to {
+        rotate: 1turn;
+    }
+}
+
+@keyframes p08-agent-hop {
+    0%,
+    38%,
+    52%,
+    100% {
+        translate: 0 0;
+    }
+    44% {
+        translate: 0 -10px;
+    }
+}
+
+.p08-result__checks img {
+    animation: p08-check 4s var(--ease-out) infinite;
+    animation-delay: calc(var(--d, 0) * 1s);
+}
+
+@keyframes p08-check {
+    0%,
+    62%,
+    80%,
+    100% {
+        scale: 1;
+        filter: none;
+    }
+    68% {
+        scale: 1.35;
+        filter: drop-shadow(0 0 6px rgb(151 196 89 / 0.9));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .p08-pulse path,
+    .p08-hub__orbit,
+    .p08-hub__agent,
+    .p08-result__checks img {
+        animation: none;
+    }
+}
+
+/* ── 07-04 · Один промпт → четыре результата ─────────────────────────── */
+
+.p08-fork path {
+    stroke: var(--line-strong);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.p08-fork path.p08-fork--light {
+    stroke: var(--text-3);
+}
+
+.p08-fork path.p08-fork--bold {
+    stroke-width: 3;
+}
+
+.p08-stack i {
+    position: absolute;
+    width: 493px;
+    height: 70px;
+    border: var(--stroke) solid var(--line);
+    border-radius: 20px;
+    background: var(--surface);
+}
+
+.p08-stack p {
+    position: absolute;
+    left: 0;
+    top: 0;
+    padding: 16px 26px;
+    border: var(--stroke) solid var(--line-strong);
+    border-radius: 20px;
+    background: var(--surface);
+    color: var(--text);
+    font: 400 26px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p08-pipe {
+    padding: 12px 16px;
+    border: var(--stroke) solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+    white-space: nowrap;
+}
+
+.p08-pipe p {
+    color: var(--text-dim);
+    font: 400 15px / 1.3 var(--font-mono);
+}
+
+.p08-pipe ul {
+    margin-top: 8.5px;
+    color: var(--text);
+    font: 400 18px / 1.5 var(--font-mono);
+}
+
+.p08-pipe b {
+    font-weight: 400;
+}
+
+.p08-runs {
+    display: grid;
+    grid-template-columns: repeat(4, 390px);
+    column-gap: 24px;
+}
+
+.p08-runs > li {
+    height: 330px;
+    padding: 17px 22px 0;
+}
+
+.p08-run__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    color: var(--text-dim);
+    font: 400 16px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p08-run__head span:first-child {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--text-3);
+    font-size: 18px;
+}
+
+.p08-run__head i {
+    width: 10px;
+    height: 10px;
+    margin-left: 1px;
+    border-radius: 50%;
+    background: var(--c);
+    color: var(--c);
+}
+
+.p08-run__preview {
+    position: relative;
+    height: 140px;
+    margin-top: 11.6px;
+    overflow: hidden;
+    border: var(--stroke) solid var(--line-soft);
+    border-radius: var(--radius-sm);
+    background: var(--surface-raised);
+}
+
+.p08-run__preview > * {
+    position: absolute;
+}
+
+.p08-run__preview .p08-field {
+    padding-left: 14px;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+.p08-run__preview .p08-btn {
+    font-size: 16px;
+}
+
+.p08-run2 .p08-field {
+    padding-left: 12px;
+    border-radius: 4px;
+    font-size: 15px;
+}
+
+.p08-run2 .p08-btn {
+    border-radius: 4px;
+    background: var(--pink);
+    font-size: 18px;
+}
+
+.p08-run3 span {
+    color: var(--text-2);
+    font: 400 14px / 1.15 var(--font);
+}
+
+.p08-run3 b {
+    height: 28px;
+    padding: 4px 7px;
+    border: 1px solid #80848c;
+    border-radius: 2px;
+    background: var(--ui-40);
+    color: var(--bg);
+    font: 400 14px / 1.15 var(--font);
+}
+
+.p08-run3 b.p08-run3__submit {
+    padding-left: 17px;
+    background: #d4d6db;
+}
+
+.p08-run4 .p08-field {
+    padding-left: 12px;
+    font-size: 14px;
+}
+
+.p08-cal {
+    left: 126px;
+    top: 50px;
+    display: grid;
+    grid-template-columns: repeat(7, 22px);
+    grid-template-rows: 20px repeat(3, 12px);
+    gap: 4px;
+    align-content: start;
+    width: 198px;
+    height: 76px;
+    padding: 0 10px;
+    border-radius: 6px;
+    background: var(--text);
+}
+
+.p08-cal p {
+    grid-column: 1 / -1;
+    height: 20px;
+    padding-top: 4px;
+    color: var(--bg);
+    font: 400 12px / 1.15 var(--font);
+}
+
+.p08-cal i {
+    border-radius: 2px;
+    background: #d4d6db;
+}
+
+.p08-cal i.is-on {
+    background: var(--orange);
+}
+
+.p08-run__code {
+    height: 74px;
+    margin-top: 16px;
+    color: var(--text-2);
+    font: 400 16px / 1.5 var(--font-mono);
+    white-space: pre;
+}
+
+.p08-run__code b {
+    font-weight: 400;
+}
+
+.p08-run__verdict {
+    color: var(--c);
+    font: 400 18px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+/* цикл 07-04: первая ступень — светлый импульс по серой «вилке», вторая — цвета запуска */
+.slide[data-id='07-04'] .p08-pulse--in path {
+    stroke: var(--text);
+}
+
+.p08-pulse--run path:nth-child(1) {
+    stroke: #d7f0b4;
+}
+
+.p08-pulse--run path:nth-child(2) {
+    stroke: #ffd2bf;
+}
+
+.p08-pulse--run path {
+    stroke-width: 5;
+}
+
+.p08-run__head i {
+    animation: p08-glow 4s var(--ease-out) infinite;
+    animation-delay: calc(var(--d, 0) * 1s);
+}
+
+@keyframes p08-glow {
+    0%,
+    62%,
+    82%,
+    100% {
+        scale: 1;
+        box-shadow: 0 0 0 0 transparent;
+    }
+    68% {
+        scale: 1.6;
+        box-shadow: 0 0 12px 2px currentColor;
+    }
+}
+
+/* ── 07-05 · Вернулись к хаосу ───────────────────────────────────────── */
+
+.p08-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        1190.4px 1080px at 1516.8px 1058.4px,
+        rgb(255 92 157 / 0.2),
+        rgb(255 92 157 / 0.134) 16.667%,
+        rgb(255 92 157 / 0.082) 33.333%,
+        rgb(255 92 157 / 0.0435) 50%,
+        rgb(255 92 157 / 0.0178) 66.667%,
+        rgb(255 92 157 / 0.0039) 83.333%,
+        transparent
+    );
+    pointer-events: none;
+}
+
+.p08-lead {
+    color: var(--text-2);
+    font: 400 36px / 1.45 var(--font);
+    white-space: nowrap;
+}
+
+.p08-chaos,
+.p08-chaos > div,
+.p08-bot {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.p08-debris i {
+    position: absolute;
+    border-radius: var(--radius-round);
+}
+
+.p08-rot {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.p08-rot > * {
+    flex: none;
+    rotate: var(--r);
+    white-space: nowrap;
+}
+
+.p08-snip {
+    padding: 12px 18px;
+    border: var(--stroke) solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text-2);
+    font: 400 20px / 1.3 var(--font-mono);
+}
+
+.p08-snip b {
+    color: var(--pink);
+    font-weight: 400;
+}
+
+.p08-snip--dim {
+    color: var(--text-dim);
+}
+
+.p08-buy {
+    padding: 10px 22px;
+    color: var(--bg);
+    font: 400 22px / 1.3 var(--font);
+}
+
+.p08-buy--pink {
+    padding-inline: 30px;
+    border-radius: var(--radius-round);
+    background: var(--pink);
+    font-size: 24px;
+}
+
+.p08-buy--square {
+    padding-block: 12px;
+    border-radius: 4px;
+    background: var(--line-strong);
+    color: var(--text);
+}
+
+.p08-buy--outline {
+    border: var(--stroke) solid var(--text);
+    border-radius: 8px;
+    color: var(--text);
+}
+
+.p08-buy--green {
+    padding-inline: 26px;
+    border-radius: var(--radius-round);
+    background: var(--green);
+}
+
+.p08-buy--almost {
+    padding: 8px 18px;
+    background: var(--ui-40);
+    font-size: 20px;
+}
+
+.p08-floor {
+    background: var(--line);
+}
+
+.p08-bot__tail {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: var(--line-strong);
+}
+
+.p08-bubble {
+    padding: 10px 20px;
+    border: var(--stroke) solid var(--line-strong);
+    border-radius: var(--radius-round);
+    background: var(--surface);
+    color: var(--text);
+    font: 400 22px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p08-meta {
+    color: var(--text-3);
+    font: 400 22px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p08-meta b {
+    font-weight: 400;
+}
+
+/* циклы 07-05: агенты подпрыгивают «готово!», куски кода и кнопки плавают, обломки дрожат */
+
+.p08-bot .p08-agent {
+    transform-origin: 50% 100%;
+    animation: p08-hop 2.6s var(--ease-in-out) infinite;
+    animation-delay: calc(var(--n) * -0.55s);
+}
+
+.p08-bot .p08-bubble,
+.p08-bot .p08-bot__tail {
+    animation: p08-bob 2.6s var(--ease-in-out) infinite;
+    animation-delay: calc(var(--n) * -0.55s);
+}
+
+@keyframes p08-hop {
+    0%,
+    55%,
+    100% {
+        translate: 0 0;
+        scale: 1 1;
+    }
+    62% {
+        translate: 0 0;
+        scale: 1.06 0.92;
+    }
+    74% {
+        translate: 0 -22px;
+        scale: 0.97 1.04;
+    }
+    88% {
+        translate: 0 0;
+        scale: 1.03 0.97;
+    }
+}
+
+@keyframes p08-bob {
+    0%,
+    60%,
+    100% {
+        translate: 0 0;
+    }
+    76% {
+        translate: 0 -8px;
+    }
+}
+
+.p08-rot > * {
+    animation: p08-float 7s var(--ease-in-out) infinite;
+    animation-delay: calc(var(--n) * -1.2s);
+}
+
+@keyframes p08-float {
+    0%,
+    100% {
+        translate: 0 0;
+        rotate: var(--r);
+    }
+    50% {
+        translate: 0 -8px;
+        rotate: calc(var(--r) * 0.6);
+    }
+}
+
+.p08-debris i {
+    animation: p08-jitter 5s var(--ease-in-out) infinite;
+    animation-delay: calc(var(--n) * -0.7s);
+}
+
+@keyframes p08-jitter {
+    0%,
+    100% {
+        translate: 0 0;
+    }
+    33% {
+        translate: 3px -5px;
+    }
+    66% {
+        translate: -3px 3px;
+    }
+}
+
+/* ── 07-06 · Две задачи с разными подходами ──────────────────────────── */
+
+.p08-tasks {
+    border-bottom: var(--stroke) solid var(--line);
+}
+
+.p08-tasks > li {
+    position: relative;
+    height: 240px;
+    white-space: nowrap;
+}
+
+.p08-tasks > li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: var(--stroke);
+    background: var(--line);
+}
+
+.p08-tasks > li > * {
+    position: absolute;
+}
+
+.p08-tasks__num {
+    left: 0;
+    top: 50px;
+    color: var(--text-3);
+    font: 400 24px / 1.3 var(--font-mono);
+}
+
+.p08-tasks__title {
+    left: 68px;
+    top: 38px;
+    font: 400 56px / 1.15 var(--font);
+    letter-spacing: -0.02em;
+}
+
+.p08-tasks__title b {
+    font-weight: 400;
+}
+
+.p08-tasks__text {
+    left: 68px;
+    top: 116px;
+    color: var(--text-2);
+    font: 400 28px / 1.45 var(--font);
+}
+
+.p08-level {
+    color: var(--text-3);
+    font: 400 26px / 1.3 var(--font-mono);
+    white-space: pre;
+}
+
+.p08-level b {
+    font-weight: 400;
+}
+
+/* Шкала сложности: 4 группы × 3 деления. --cell/--g/--gg/--fs меняются для мелкой шкалы (07-07). */
+.p08-scale {
+    --cell: 36px;
+    --g: 6px;
+    --gg: 18px;
+    --fs: 18px;
+    --lt: 12px;
+    position: absolute;
+    display: flex;
+    gap: var(--gg);
+}
+
+.p08-scale > div {
+    display: grid;
+    grid-template-columns: repeat(3, var(--cell));
+    grid-template-rows: var(--cell) auto;
+    column-gap: var(--g);
+    row-gap: var(--lt);
+}
+
+.p08-scale i {
+    border: var(--stroke) solid var(--line);
+    border-radius: 2px;
+    background: var(--surface);
+}
+
+.p08-scale i.is-on {
+    border-color: var(--on);
+    background: var(--on);
+}
+
+.p08-scale span {
+    grid-column: 1 / -1;
+    color: var(--text-dim);
+    font: 400 var(--fs) / 1.3 var(--font-mono);
+    text-align: center;
+}
+
+.p08-scale span.is-on {
+    color: var(--on);
+}
+
+.p08-scale__edge {
+    position: absolute;
+    width: 2px;
+    background: var(--line-strong);
+}
+
+.p08-scale__spill {
+    position: absolute;
+    width: var(--cell);
+    height: var(--cell);
+    border-radius: 2px;
+    background: var(--on);
+}
+
+/* вход: деления заполняются по одному; за краем шкалы — медленно «сыплются» */
+.slide.is-entered .p08-scale i.is-on {
+    animation: p08-cell-in 360ms var(--ease-spring) backwards;
+    animation-delay: calc(var(--n) * 70ms + var(--in-delay, 500ms));
+}
+
+@keyframes p08-cell-in {
+    from {
+        border-color: var(--line);
+        background: var(--surface);
+        scale: 0.7;
+    }
+}
+
+.p08-scale__spill {
+    animation: p08-spill 3.2s var(--ease-in-out) infinite;
+    animation-delay: calc((var(--n) - 12) * 0.18s);
+}
+
+@keyframes p08-spill {
+    0%,
+    100% {
+        translate: 0 0;
+    }
+    50% {
+        translate: 3px 7px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .p08-pulse path,
+    .p08-run__head i,
+    .p08-bot .p08-agent,
+    .p08-bot .p08-bubble,
+    .p08-bot .p08-bot__tail,
+    .p08-rot > *,
+    .p08-debris i,
+    .p08-scale i,
+    .p08-scale__spill {
+        animation: none !important;
+    }
+}
+
+/* ── 07-07 · Две задачи достижения красивого UI ──────────────────────── */
+
+.p08-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: var(--stroke) solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.p08-panel > * {
+    position: absolute;
+}
+
+.p08-panel__cap {
+    color: var(--text-dim);
+    font: 400 14px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p08-panel__chip {
+    padding: 7px 12px;
+    border: var(--stroke) solid var(--line-strong);
+    border-radius: var(--radius-round);
+    background: var(--surface);
+    color: var(--text-2);
+    font: 400 16px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p08-panel__chip--pink {
+    padding: 8px 14px;
+    border-color: var(--pink);
+    color: var(--text);
+    font-size: 18px;
+}
+
+.p08-mini,
+.p08-select,
+.p08-empty {
+    width: 240px;
+    height: 180px;
+}
+
+.p08-mini > *,
+.p08-win > * {
+    position: absolute;
+}
+
+.p08-mini__bar {
+    width: 90px;
+    height: 10px;
+    border-radius: 5px;
+    background: var(--line-strong);
+}
+
+.p08-mini .p08-field,
+.p08-win .p08-field {
+    width: 100px;
+    height: 34px;
+    padding-left: 10px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.p08-mini .p08-btn,
+.p08-win .p08-btn {
+    width: 208px;
+    height: 34px;
+    font-size: 14px;
+}
+
+.p08-select {
+    border: var(--stroke) solid var(--pink);
+}
+
+.p08-handle {
+    width: 10px;
+    height: 10px;
+    border: var(--stroke) solid var(--pink);
+    background: var(--text);
+}
+
+.p08-arrows {
+    left: 0;
+    top: 0;
+    width: 768px;
+    height: 260px;
+    overflow: visible;
+}
+
+.p08-arrows path {
+    stroke: var(--text-3);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.p08-arrows__dot {
+    fill: var(--text);
+    opacity: 0;
+    animation: p08-hop-dot 1.8s var(--ease-in-out) infinite;
+    animation-delay: calc(var(--d, 0) * 1s);
+}
+
+@keyframes p08-hop-dot {
+    0% {
+        opacity: 0;
+        translate: 0 0;
+    }
+    15% {
+        opacity: 1;
+    }
+    45% {
+        opacity: 1;
+        translate: var(--dx) 0;
+    }
+    55%,
+    100% {
+        opacity: 0;
+        translate: var(--dx) 0;
+    }
+}
+
+.p08-win {
+    height: 180px;
+    border: var(--stroke) solid var(--line-strong);
+    border-radius: 12px;
+    background: var(--surface-raised);
+}
+
+.p08-win__bar {
+    left: -2px;
+    right: -2px;
+    top: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 0 2px 12px;
+    border-bottom: var(--stroke) solid var(--line);
+    color: var(--text-dim);
+    font: 400 12px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p08-win__bar i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--line-strong);
+}
+
+.p08-win__bar span {
+    margin-left: 10px;
+}
+
+.p08-empty {
+    width: 220px;
+    border: var(--stroke) dashed var(--line-strong);
+}
+
+.p08-question {
+    width: 48px;
+    height: 67.2px;
+    animation: p08-blink 2.4s var(--ease-in-out) infinite;
+}
+
+@keyframes p08-blink {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.35;
+    }
+}
+
+.p08-broken {
+    inset: 0;
+}
+
+.p08-broken > * {
+    position: absolute;
+}
+
+.p08-broken > i {
+    rotate: var(--r);
+    animation: p08-wobble 2.2s var(--ease-in-out) infinite alternate;
+    animation-delay: calc(var(--n) * -0.4s);
+}
+
+.p08-broken .p08-rot > * {
+    animation: p08-wobble 2.2s var(--ease-in-out) infinite alternate;
+    animation-delay: calc(var(--n) * -0.4s);
+}
+
+.p08-broken .p08-rot span {
+    color: var(--text);
+    font: 400 14px / 1.15 var(--font);
+}
+
+.p08-broken__btn {
+    width: 168px;
+    height: 40px;
+    padding: 9.5px 0 0 40px;
+    border-radius: 4px;
+    background: var(--green);
+    color: var(--bg);
+    font: 400 16px / 1.15 var(--font);
+    font-style: normal;
+}
+
+.p08-broken__out {
+    left: 656px;
+    top: 120px;
+    width: 110px;
+    height: 30px;
+    padding: 4px 12px;
+    border: var(--stroke) solid var(--pink);
+    border-radius: 16px;
+    background: #1c1e22;
+    color: var(--text);
+    font: 400 14px / 1.15 var(--font);
+    white-space: nowrap;
+    animation: p08-wobble 2.2s var(--ease-in-out) infinite alternate;
+    animation-delay: -0.8s;
+}
+
+@keyframes p08-wobble {
+    from {
+        rotate: calc(var(--r, 0deg) - 1.5deg);
+        translate: -2px 0;
+    }
+    to {
+        rotate: calc(var(--r, 0deg) + 1.5deg);
+        translate: 2px 1px;
+    }
+}
+
+.p08-sub__num {
+    color: var(--text-dim);
+    font: 400 22px / 1.3 var(--font-mono);
+}
+
+.p08-sub__title {
+    margin-top: 3.4px;
+    font: 400 44px / 1.15 var(--font);
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+}
+
+.p08-level--sm {
+    margin-top: 26.8px;
+    font-size: 24px;
+}
+
+.p08-scale.p08-scale--sm {
+    --cell: 28px;
+    --g: 5px;
+    --gg: 14px;
+    --fs: 16px;
+    --lt: 10px;
+}
+
+/* ── 07-08 · Множество сложностей ────────────────────────────────────── */
+
+.p08-agt {
+    display: grid;
+    grid-template-columns: repeat(4, 390px);
+    gap: 20px 24px;
+}
+
+.p08-agt > li {
+    position: relative;
+    height: 170px;
+    border: var(--stroke) solid var(--line);
+    border-radius: 20px;
+    background: var(--surface);
+}
+
+.p08-agt > li > * {
+    position: absolute;
+}
+
+.p08-agt span:first-of-type {
+    left: 22px;
+    top: 22px;
+    color: var(--text-dim);
+    font: 400 18px / 1.3 var(--font-mono);
+}
+
+.p08-agt__tag {
+    right: 22px;
+    top: 20px;
+    padding: 4px 12px;
+    border: var(--stroke) solid var(--line-strong);
+    border-radius: var(--radius-round);
+    color: var(--text-3);
+    font: 400 16px / 1.3 var(--font-mono);
+}
+
+.p08-agt p {
+    left: 22px;
+    top: 68px;
+    width: 342px;
+    font: 400 30px / 1.2 var(--font);
+    letter-spacing: -0.01em;
+}
+
+.p08-agt > li.p08-agt__more {
+    border: 0;
+    background: none;
+}
+
+.p08-agt__more span:first-of-type {
+    left: 24px;
+    top: 24px;
+    color: var(--pink);
+}
+
+.p08-agt__more p {
+    left: 24px;
+    top: 70px;
+    color: var(--text-3);
+}
+
+.p08-agt__more svg {
+    inset: 0;
+    width: 390px;
+    height: 170px;
+    overflow: visible;
+}
+
+.p08-agt__more rect {
+    stroke: var(--line-strong);
+    stroke-width: 2;
+    stroke-dasharray: 6 6;
+    animation: p08-ants 1.6s linear infinite;
+}
+
+@keyframes p08-ants {
+    to {
+        stroke-dashoffset: -12;
+    }
+}
+
+/* ── 07-09 · Агент знает только контекст ─────────────────────────────── */
+
+.p08-ctx > * {
+    position: absolute;
+}
+
+.p08-ctx__cap {
+    left: 30px;
+    top: 22px;
+    color: var(--text-3);
+    font: 400 20px / 1.3 var(--font-mono);
+}
+
+.p08-ctx__rows li {
+    position: absolute;
+    left: 30px;
+    width: 596px;
+    height: 84px;
+    border: var(--stroke) solid var(--line-soft);
+    border-radius: var(--radius-sm);
+    background: var(--surface-raised);
+    white-space: nowrap;
+}
+
+.p08-ctx__rows b {
+    position: absolute;
+    left: 20px;
+    top: 4px;
+    font: 400 32px / 1.15 var(--font);
+    letter-spacing: -0.02em;
+}
+
+.p08-ctx__rows span {
+    position: absolute;
+    left: 20px;
+    top: 44px;
+    color: var(--text-2);
+    font: 400 24px / 1.3 var(--font);
+}
+
+.p08-brace {
+    left: 642px;
+    width: 20px;
+    overflow: visible;
+}
+
+.p08-brace path {
+    stroke: var(--line-strong);
+    stroke-width: 2;
+}
+
+.p08-ctx__note {
+    left: 678px;
+    color: var(--text-2);
+    font: 400 24px / 1.25 var(--font);
+    white-space: nowrap;
+}
+
+.p08-ctx__agent {
+    left: 844px;
+    top: 212px;
+    width: 200px;
+    height: 145px;
+}
+
+.p08-ghosts {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.p08-ghosts li {
+    height: 76px;
+    padding: 19px 22px 0;
+    border: var(--stroke) dashed var(--line-strong);
+    border-radius: var(--radius-sm);
+    color: var(--text-dim);
+    font: 400 28px / 1.2 var(--font);
+    white-space: nowrap;
+}
+
+.p08-nope {
+    color: var(--pink);
+    font: 400 24px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+/* цикл 07-09: строки читаются сверху вниз (6 с), агент «кивает», призраки тускнеют */
+
+.p08-ctx__rows li {
+    animation: p08-read 6s var(--ease-in-out) infinite;
+    animation-delay: calc(var(--n) * 0.8s);
+}
+
+@keyframes p08-read {
+    0%,
+    16%,
+    100% {
+        border-color: var(--line-soft);
+        background: var(--surface-raised);
+    }
+    6% {
+        border-color: var(--text-3);
+        background: var(--surface-strong);
+    }
+}
+
+.p08-ctx__agent {
+    animation: p08-nod 6s var(--ease-in-out) infinite;
+}
+
+/* кивок на каждую подсвеченную строку (пики строк: 6 %, 19,3 %, 32,7 %, 46 %, 59,3 %) */
+@keyframes p08-nod {
+    0%,
+    3%,
+    10%,
+    16.3%,
+    23.3%,
+    29.7%,
+    36.7%,
+    43%,
+    50%,
+    56.3%,
+    63.3%,
+    100% {
+        translate: 0 0;
+    }
+    6%,
+    19.3%,
+    32.7%,
+    46%,
+    59.3% {
+        translate: 0 -6px;
+    }
+}
+
+.p08-ghosts li {
+    animation: p08-fade 5s var(--ease-in-out) infinite;
+    animation-delay: calc(var(--n) * -1.6s);
+}
+
+@keyframes p08-fade {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.35;
+    }
+}
+
+/* ── 07-10 · AGENTS.md — README для агента ───────────────────────────── */
+
+.p08-file > * {
+    position: absolute;
+}
+
+.p08-file__name {
+    left: 30px;
+    top: 20px;
+    right: -2px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font: 400 36px / 1.15 var(--font);
+    letter-spacing: -0.02em;
+}
+
+.p08-file__name i {
+    width: 12px;
+    height: 12px;
+    border-radius: 6px;
+    background: var(--orange);
+}
+
+.p08-file::after {
+    content: '';
+    position: absolute;
+    left: -2px;
+    right: -2px;
+    top: 80px;
+    height: var(--stroke);
+    background: var(--line);
+}
+
+.p08-file__col {
+    top: 104px;
+    display: flex;
+    flex-direction: column;
+    width: 392px;
+}
+
+.p08-file__col p {
+    height: 54px;
+    font: 400 32px / 1.15 var(--font);
+    letter-spacing: -0.02em;
+}
+
+.p08-file__col span {
+    height: 48px;
+    margin-bottom: 10px;
+    padding: 7.5px 12px 0;
+    border: var(--stroke) solid var(--line-soft);
+    border-radius: 10px;
+    background: var(--surface-raised);
+    color: var(--text);
+    font: 400 22px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p08-file__col i {
+    width: 300px;
+    height: 8px;
+    margin-top: 20px;
+    border-radius: 4px;
+    background: var(--line-strong);
+}
+
+.p08-file__col i:last-child {
+    width: 220px;
+    margin-top: 14px;
+}
+
+.p08-feed {
+    overflow: visible;
+}
+
+.p08-feed path:first-child {
+    stroke: var(--orange);
+    stroke-width: 2;
+}
+
+.p08-feed path:nth-child(2) {
+    fill: var(--orange);
+}
+
+.p08-reader {
+    width: 100%;
+    height: 100%;
+    transform-origin: 50% 100%;
+}
+
+.p08-cols {
+    grid-template-columns: repeat(3, 500px);
+}
+
+.p08-cols .col__text {
+    margin-top: 7.2px;
+}
+
+/* цикл 07-10 (6 с): строки файла подсвечиваются по очереди → импульс по стрелке → агент «кивает» */
+
+.p08-file__col span {
+    animation: p08-read 6s var(--ease-in-out) infinite;
+    animation-delay: calc(var(--n) * 0.5s);
+}
+
+.p08-feed__dot {
+    fill: #ffd2bf;
+    opacity: 0;
+    animation: p08-feed 6s var(--ease-in-out) infinite;
+}
+
+@keyframes p08-feed {
+    0%,
+    50% {
+        opacity: 0;
+        translate: 0 0;
+    }
+    54% {
+        opacity: 1;
+    }
+    64% {
+        opacity: 1;
+        translate: 60px 0;
+    }
+    68%,
+    100% {
+        opacity: 0;
+        translate: 60px 0;
+    }
+}
+
+.p08-reader {
+    animation: p08-gulp 6s var(--ease-in-out) infinite;
+}
+
+@keyframes p08-gulp {
+    0%,
+    64%,
+    84%,
+    100% {
+        scale: 1 1;
+        translate: 0 0;
+    }
+    69% {
+        scale: 1.04 0.94;
+    }
+    75% {
+        scale: 0.98 1.03;
+        translate: 0 -10px;
+    }
+}
+
+/* ── 07-11 · Промпт — просьба, harness — закон ───────────────────────── */
+
+.p08-law__tail {
+    width: 10px;
+    height: 10px;
+    border-radius: 5px;
+    background: var(--line-strong);
+}
+
+.p08-law__ask {
+    width: 192px;
+    height: 64px;
+    padding: 13px 0 0 23.5px;
+    border-radius: 32px;
+    font-size: 26px;
+}
+
+.p08-law__caption {
+    color: var(--text-2);
+    font: 400 28px / 1.25 var(--font);
+    white-space: nowrap;
+}
+
+.p08-law__cmd {
+    overflow: visible;
+}
+
+.p08-law__cmd path:first-child {
+    stroke: var(--text-3);
+    stroke-width: 2;
+}
+
+.p08-law__cmd path:nth-child(2) {
+    fill: var(--text-3);
+}
+
+.p08-law .p08-rot {
+    z-index: 1;
+}
+
+.p08-note {
+    position: relative;
+    width: 384px;
+    height: 216px;
+    border: var(--stroke) dashed var(--orange);
+    border-radius: 16px;
+    background: var(--surface);
+}
+
+.p08-note > * {
+    position: absolute;
+    left: 26px;
+    white-space: nowrap;
+}
+
+.p08-note p:first-child {
+    top: 24px;
+    color: var(--text-3);
+    font: 400 24px / 1.3 var(--font-mono);
+}
+
+.p08-note__ask {
+    top: 80px;
+    color: var(--orange);
+    font: 400 52px / 1.15 var(--font);
+    letter-spacing: -0.02em;
+}
+
+.p08-note i {
+    top: 162px;
+    width: 240px;
+    height: 10px;
+    border-radius: 5px;
+    background: var(--line-strong);
+}
+
+.p08-wall i {
+    position: absolute;
+    height: 35.441px;
+    border: 2.126px solid var(--pink);
+    border-radius: 4.253px;
+    background: rgb(255 92 157 / 0.18);
+}
+
+.p08-cross {
+    color: var(--pink);
+    font: 400 52px / 1 'Zapf Dingbats', var(--font);
+}
+
+.p08-law__rule {
+    border: var(--stroke) solid var(--line-soft);
+    border-radius: var(--radius-sm);
+    background: var(--surface-raised);
+    white-space: nowrap;
+}
+
+.p08-law__rule p:first-child {
+    height: 56px;
+    padding: 14px 0 0 18px;
+    border-bottom: var(--stroke) solid var(--line-soft);
+    color: var(--text-3);
+    font: 400 20px / 1.3 var(--font-mono);
+}
+
+.p08-law__rule p:last-child {
+    padding: 22px 0 0 18px;
+    color: var(--text);
+    font: 400 22px / 1.5 var(--font-mono);
+}
+
+.p08-law__rule b {
+    color: var(--pink);
+    font-weight: 400;
+}
+
+.p08-levers {
+    display: grid;
+    grid-template-columns: repeat(3, 500px);
+    column-gap: 56px;
+}
+
+.p08-levers li {
+    display: flex;
+    flex-direction: column;
+    white-space: nowrap;
+}
+
+.p08-levers li::before {
+    content: '';
+    width: 40px;
+    height: 3px;
+    background: var(--c);
+}
+
+.p08-levers b {
+    margin-top: 13px;
+    font: 400 46px / 1.1 var(--font);
+    letter-spacing: -0.02em;
+}
+
+.p08-levers span {
+    margin-top: 9.4px;
+    color: var(--text-2);
+    font: 400 22px / 1.3 var(--font-mono);
+}
+
+/* цикл 07-11 (5 с): «git push» уходит от агента, проходит под запиской и упирается в стену */
+
+.p08-packet {
+    padding: 2px 10px;
+    border: var(--stroke) solid var(--text-3);
+    border-radius: var(--radius-round);
+    background: var(--surface);
+    color: var(--text);
+    font: 400 16px / 1.3 var(--font-mono);
+    white-space: nowrap;
+    opacity: 0;
+    animation: p08-packet 5s var(--ease-in-out) infinite;
+}
+
+@keyframes p08-packet {
+    0% {
+        opacity: 0;
+        translate: 0 0;
+    }
+    6% {
+        opacity: 1;
+    }
+    56% {
+        opacity: 1;
+        translate: 648px 0;
+    }
+    62% {
+        opacity: 1;
+        translate: 624px 0;
+    }
+    74%,
+    100% {
+        opacity: 0;
+        translate: 630px 0;
+    }
+}
+
+.p08-wall i {
+    animation: p08-wall 5s var(--ease-out) infinite;
+}
+
+@keyframes p08-wall {
+    0%,
+    55%,
+    80%,
+    100% {
+        background: rgb(255 92 157 / 0.18);
+    }
+    60% {
+        background: rgb(255 92 157 / 0.55);
+    }
+}
+
+.p08-cross {
+    animation: p08-cross 5s var(--ease-spring) infinite;
+}
+
+@keyframes p08-cross {
+    0%,
+    55%,
+    80%,
+    100% {
+        scale: 1;
+    }
+    62% {
+        scale: 1.4;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .p08-arrows__dot,
+    .p08-question,
+    .p08-broken > i,
+    .p08-broken .p08-rot > *,
+    .p08-broken__out,
+    .p08-agt__more rect,
+    .p08-ctx__rows li,
+    .p08-ctx__agent,
+    .p08-ghosts li,
+    .p08-file__col span,
+    .p08-feed__dot,
+    .p08-reader,
+    .p08-packet,
+    .p08-wall i,
+    .p08-cross {
+        animation: none !important;
+    }
+}

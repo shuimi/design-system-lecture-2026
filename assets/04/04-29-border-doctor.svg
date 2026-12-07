@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="176" height="176" viewBox="0 0 176 176" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Border" clip-path="url(#clip0_0_293)">
+<circle id="Inside border" cx="88" cy="88" r="81.125" stroke-width="13.75" stroke="#232528"/>
+<circle id="Outside border" cx="88" cy="88" r="85.25" stroke-width="5.5" stroke="#249587"/>
+</g>
+<defs>
+<clipPath id="clip0_0_293">
+<rect width="176" height="176" fill="white"/>
+</clipPath>
+</defs>
+</svg>

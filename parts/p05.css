@@ -1,0 +1,1399 @@
+/* p05 · 05-01 … 05-12 · Хаотично-злые стандарты, начало */
+
+/* ── общее для части ──────────────────────────────────────────────────── */
+
+/* Бейдж «● при сборке / ● в браузере» — чип основы, но крупнее и с точкой. */
+.p05-badge {
+    gap: 12px;
+    padding: 10px 20px;
+    color: var(--text);
+    font-size: 24px;
+}
+
+.p05-badge::before {
+    content: '';
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--text);
+}
+
+.p05-badge--runtime::before {
+    background: var(--pink);
+}
+
+/* Источник под блоком: моно 19, ссылки без подчёркивания. */
+.p05-src {
+    color: var(--text-dim);
+    font: 400 19px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p05-src a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.p05-src a:hover {
+    color: var(--text-3);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* Код в карточке: моно 26/1.35, база — --text-3. Цвета подсветки — из макета. */
+.p05-code {
+    padding: 20px 28px;
+    color: var(--text-3);
+    font-size: 26px;
+    line-height: 1.35;
+}
+
+.p05-code .t-com {
+    font-style: italic;
+}
+
+.p05-code .p05-c-id {
+    color: var(--text);
+}
+
+.p05-code .p05-c-sel {
+    color: #fbe998;
+}
+
+.p05-code .p05-c-var {
+    color: var(--pink-soft);
+}
+
+.p05-code .p05-c-tag {
+    color: #f7a1a2;
+}
+
+.p05-code .p05-c-attr {
+    color: #fdd49b;
+}
+
+.p05-code .p05-c-kw {
+    color: #cfc0ec;
+}
+
+/* ── 05-02 · Четыре подхода — одна кнопка ─────────────────────────────── */
+
+.p05-ways {
+    display: grid;
+    grid-template-columns: repeat(2, 792px);
+    column-gap: 48px;
+    row-gap: 32px;
+}
+
+.p05-way {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.p05-way__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.p05-way__title {
+    font: 400 48px / 1.15 var(--font);
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+}
+
+.p05-way .p05-code {
+    height: 184px;
+}
+
+/* ── 05-03 · Выбираем, за что платить ─────────────────────────────────── */
+
+.p05-src--lg {
+    font-size: 20px;
+}
+
+/* Отметка: да / с оговорками / нет — круг 36 (в легенде 26). */
+.p05-mark {
+    flex: none;
+    display: block;
+    width: 36px;
+    height: 36px;
+    border: 2.7px solid var(--text);
+    border-radius: 50%;
+}
+
+.p05-mark--sm {
+    width: 26px;
+    height: 26px;
+    border-width: 2.5px;
+}
+
+.p05-mark[data-v='full'] {
+    background: var(--text);
+}
+
+.p05-mark[data-v='half'] {
+    background: linear-gradient(90deg, var(--text) 50%, transparent 50%);
+}
+
+.p05-legend {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    color: var(--text-3);
+    font: 400 22px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p05-legend li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.p05-matrix__head {
+    display: grid;
+    grid-template-columns: 432px repeat(4, 300px);
+    align-items: end;
+    padding-bottom: 25px; /* 24 + округление строк текста в Figma */
+}
+
+.p05-matrix__col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.p05-matrix__name {
+    font: 400 32px / 1.15 var(--font);
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+}
+
+/* «● при сборке» — моно 22 с точкой 12. */
+.p05-kind {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-3);
+    font: 400 22px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p05-kind::before {
+    content: '';
+    flex: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--text);
+}
+
+.p05-kind--runtime::before {
+    background: var(--pink);
+}
+
+.p05-matrix__rows {
+    border-bottom: var(--stroke) solid var(--line);
+}
+
+.p05-matrix__row {
+    display: grid;
+    grid-template-columns: 432px repeat(4, 300px);
+    align-items: start;
+    padding: 22px 0;
+    border-top: var(--stroke) solid var(--line);
+    transition: background-color var(--dur-fast) linear;
+}
+
+.p05-crit {
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    font: 400 36px / 1.15 var(--font);
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    cursor: pointer;
+    text-decoration: underline 2px transparent;
+    text-underline-offset: 8px;
+    transition: text-decoration-color var(--dur-fast) linear;
+}
+
+.p05-crit:hover {
+    text-decoration-color: var(--line-strong);
+}
+
+.p05-crit[aria-pressed='true'] {
+    text-decoration-color: var(--pink);
+}
+
+.p05-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    color: var(--text-2);
+    font: 400 26px / 1.45 var(--font);
+    white-space: nowrap;
+}
+
+/* Интерактив: выбранные критерии гасят подходы, где по ним «нет». */
+.p05-matrix :is(.p05-matrix__col, .p05-cell) {
+    transition: opacity var(--dur) var(--ease-out);
+}
+
+.p05-matrix .is-out {
+    opacity: 0.25;
+}
+
+.p05-matrix .p05-cell.is-cost .p05-mark {
+    border-color: var(--pink);
+}
+
+.p05-matrix .p05-cell.is-cost {
+    color: var(--pink);
+    opacity: 1;
+}
+
+/* ── 05-04 · Что выбрали мы — тогда и сейчас ──────────────────────────── */
+
+.p05-src--pre {
+    white-space: pre;
+}
+
+.p05-then__head {
+    display: grid;
+    grid-template-columns: 720px 192px 720px;
+    padding-bottom: 24px;
+    color: var(--text-dim);
+    font: 400 22px / 1.3 var(--font-mono);
+}
+
+.p05-then__label--now {
+    grid-column: 3;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-3);
+}
+
+.p05-then__label--now::before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--pink);
+}
+
+.p05-then__rows {
+    border-bottom: var(--stroke) solid var(--line);
+}
+
+.p05-then__row {
+    display: grid;
+    grid-template-columns: 696px 216px 720px;
+    align-items: center;
+    padding: 28px 0;
+    border-top: var(--stroke) solid var(--line);
+    font: 400 36px / 1.2 var(--font);
+    letter-spacing: -0.01em;
+}
+
+.p05-then__now {
+    grid-column: 3;
+    color: var(--text-3);
+}
+
+.p05-then__arrow {
+    grid-column: 2;
+    grid-row: 1;
+    margin-left: 68px;
+    overflow: visible;
+    stroke: var(--text-3);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ── 05-05 · HTML приходит кусками ────────────────────────────────────── */
+
+/* Внутри карточки координаты — от внутреннего края рамки, как в коде макета. */
+.p05-ssr__caption {
+    position: absolute;
+    left: 38px;
+    top: 34px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-3);
+    font: 400 22px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p05-ssr__caption::before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--pink);
+}
+
+.p05-ssr__legend {
+    position: absolute;
+    left: 1190px;
+    top: 34px;
+    display: flex;
+    gap: 28px;
+    color: var(--text-3);
+    font: 400 22px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p05-ssr__legend li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.p05-ssr__legend li::before {
+    content: '';
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    background: var(--key);
+}
+
+.p05-ssr__key--server {
+    --key: var(--text);
+}
+
+.p05-ssr__key--network {
+    --key: var(--text-dim);
+}
+
+.p05-ssr__key--browser {
+    --key: var(--pink);
+}
+
+.p05-ssr__divider {
+    position: absolute;
+    left: 38px;
+    top: 284px;
+    width: 1552px;
+    height: 2px;
+    background: var(--line);
+}
+
+.p05-lane {
+    position: absolute;
+    left: -2px;
+    top: var(--top);
+    width: 1552px;
+    height: 162px;
+}
+
+.p05-lane__title {
+    position: absolute;
+    left: 40px;
+    top: 18px;
+    font: 400 36px / 1.15 var(--font);
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+}
+
+.p05-lane__text {
+    position: absolute;
+    left: 40px;
+    top: 66px;
+    color: var(--text-2);
+    font: 400 26px / 1.45 var(--font);
+    white-space: nowrap;
+}
+
+.p05-lane__axis {
+    position: absolute;
+    left: 480px;
+    top: 128px;
+    width: 1112px;
+    height: 2px;
+    background: var(--line-strong);
+}
+
+/* Полоса: --bx — начало от оси, --bw — длина. --play (ставит p05.js) — сколько оси уже «прошло». */
+.p05-bar {
+    position: absolute;
+    left: calc(480px + var(--bx));
+    width: var(--bw);
+    height: 32px;
+    padding: 3px 12px 0;
+    overflow: hidden;
+    border-radius: 8px;
+    font: 400 20px / 1.3 var(--font-mono);
+    font-style: normal;
+    white-space: nowrap;
+    clip-path: inset(0 calc(var(--bw) - clamp(0px, var(--play, 2000px) - var(--bx), var(--bw))) 0 0 round 8px);
+}
+
+.p05-bar--server {
+    top: 0;
+    background: var(--text);
+    color: var(--bg);
+}
+
+.p05-bar--network {
+    top: 40px;
+    background: var(--text-dim);
+    color: var(--text);
+}
+
+.p05-bar--browser {
+    top: 80px;
+    background: var(--pink);
+    color: var(--bg);
+}
+
+.p05-mk {
+    position: absolute;
+    left: calc(480px + var(--bx));
+    top: -8px;
+    width: 2px;
+    height: 136px;
+    background: var(--text-3);
+}
+
+.p05-mk__label {
+    position: absolute;
+    left: calc(480px + var(--lx));
+    top: 138px;
+    color: var(--text-3);
+    font: 400 18px / 1.3 var(--font-mono);
+    font-style: normal;
+    white-space: nowrap;
+}
+
+.p05-mk,
+.p05-mk__label {
+    transition: opacity var(--dur) var(--ease-out);
+}
+
+.p05-ssr .is-wait {
+    opacity: 0;
+    transition: none;
+}
+
+/* Курсор времени: виден только пока идёт цикл. */
+.p05-ssr__playhead {
+    position: absolute;
+    left: calc(478px + var(--play, 0px));
+    top: 82px;
+    width: 2px;
+    height: 362px;
+    background: linear-gradient(transparent, rgb(255 92 157 / 0.8) 12%, rgb(255 92 157 / 0.8) 88%, transparent);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.p05-ssr.is-playing .p05-ssr__playhead {
+    opacity: 1;
+}
+
+.p05-ssr .p05-lane {
+    transition: opacity 400ms linear;
+}
+
+.p05-ssr.is-fading .p05-bar {
+    opacity: 0;
+    transition: opacity 400ms linear;
+}
+
+/* .card объявлен в deck.css после .at и перебивает position: absolute → возвращаем. */
+.p05-ssr {
+    position: absolute;
+}
+
+/* ── 05-06 · Стили приходят позже ─────────────────────────────────────── */
+
+/* Чип с точкой: моно 22, текст светлый (в основе — --text-2). */
+.p05-chip {
+    gap: 10px;
+    color: var(--text);
+}
+
+.p05-chip::before {
+    content: '';
+    flex: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--text);
+}
+
+.p05-chip--pink::before {
+    background: var(--pink);
+}
+
+/* Картинка — на весь кадр 747×420, рамка 2px поверх (как обводка «внутрь» в Figma). */
+.p05-shot {
+    overflow: hidden;
+    border-radius: var(--radius);
+}
+
+.p05-shot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: var(--stroke) solid var(--line);
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.p05-shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.p05-shot .chip {
+    position: absolute;
+    z-index: 1;
+    left: 24px;
+    top: 347px;
+}
+
+.p05-fouc__arrow {
+    overflow: visible;
+    stroke: var(--text-3);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.p05-fouc__note {
+    font: 400 36px / 1.45 var(--font);
+    white-space: nowrap;
+}
+
+.p05-fouc__note span {
+    color: var(--text-3);
+}
+
+/* «Прыжок»: страница со стилями влетает и подпрыгивает, как при позднем CSS. */
+.slide[data-id='05-06'].is-entered .p05-shot--jump {
+    animation-name: p05-jump;
+    animation-duration: 900ms;
+    animation-timing-function: linear;
+}
+
+@keyframes p05-jump {
+    0% {
+        opacity: 0;
+        translate: 0 0;
+    }
+
+    8% {
+        opacity: 1;
+        translate: 0 0;
+    }
+
+    30% {
+        translate: 0 -26px;
+    }
+
+    52% {
+        translate: 0 0;
+    }
+
+    68% {
+        translate: 0 -9px;
+    }
+
+    84%,
+    100% {
+        translate: 0 0;
+    }
+}
+
+/* ── 05-07 · Библиотеки уходят одна за другой ─────────────────────────── */
+
+/* Розовое «угасание» из угла (радиальный градиент макета). */
+.p05-fade-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.p05-fade-glow--left {
+    background: radial-gradient(
+        1305.6px 1188px at 0 864px,
+        rgb(255 92 157 / 0.17),
+        rgb(255 92 157 / 0.1138) 16.667%,
+        rgb(255 92 157 / 0.0697) 33.333%,
+        rgb(255 92 157 / 0.037) 50%,
+        rgb(255 92 157 / 0.0152) 66.667%,
+        rgb(255 92 157 / 0.0033) 83.333%,
+        rgb(255 92 157 / 0)
+    );
+}
+
+.p05-years {
+    display: flex;
+    gap: 32px;
+}
+
+.p05-years > li {
+    display: flex;
+    flex-direction: column;
+    width: 300.8px;
+}
+
+.p05-years__month {
+    color: var(--text-3);
+    font: 400 22px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p05-years__year {
+    margin-top: 2px;
+    font: 400 72px / 0.98 var(--font);
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+}
+
+.p05-years__event {
+    margin-top: 21px; /* 20 + округление строк Figma */
+    font: 400 26px / 33px var(--font); /* 1.25, Figma округляет до 33 */
+    letter-spacing: -0.01em;
+}
+
+.p05-years .p05-src {
+    margin-top: 14px;
+}
+
+.p05-pulse {
+    overflow: visible;
+}
+
+.p05-pulse__line {
+    stroke-width: 3;
+}
+
+.p05-pulse path {
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Импульс: короткий отрезок бежит по линии и гаснет к концу. В покое (снимок) не виден. */
+.p05-pulse__blip {
+    stroke: var(--pink);
+    stroke-width: 4;
+    stroke-dasharray: 0.05 2;
+    stroke-dashoffset: 0.05;
+    opacity: 0;
+}
+
+.slide[data-id='05-07'].is-entered .p05-pulse__line {
+    animation-duration: 2400ms;
+    animation-timing-function: linear;
+    animation-delay: 300ms;
+}
+
+.slide[data-id='05-07'].is-entered .p05-years > li {
+    animation-delay: calc(var(--d) * 1ms);
+}
+
+.slide[data-id='05-07'].is-entered .p05-pulse__end {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation-delay: 2700ms;
+}
+
+.slide[data-id='05-07'].is-active .p05-pulse__blip {
+    animation: p05-blip 5s linear 3.2s infinite;
+}
+
+@keyframes p05-blip {
+    0% {
+        stroke-dashoffset: 0.05;
+        opacity: 0.95;
+    }
+
+    60% {
+        stroke-dashoffset: -1;
+        opacity: 0;
+    }
+
+    100% {
+        stroke-dashoffset: -1;
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .slide[data-id='05-07'] .p05-pulse__blip {
+        animation: none !important;
+    }
+}
+
+/* ── 05-08 · тогда → сейчас, акцент справа ────────────────────────────── */
+
+.p05-then--now .p05-then__was {
+    color: var(--text-3);
+}
+
+.p05-then--now .p05-then__now {
+    color: var(--text);
+}
+
+/* Вход: начинаем с акцента 05-04 и перетекаем к «сейчас» построчно. */
+.slide[data-id='05-08'].is-entered .p05-then__was {
+    animation: p05-dim 700ms var(--ease-in-out) backwards;
+    animation-delay: calc(450ms + var(--r) * 140ms);
+}
+
+.slide[data-id='05-08'].is-entered .p05-then__now {
+    animation: p05-lit 700ms var(--ease-in-out) backwards;
+    animation-delay: calc(650ms + var(--r) * 140ms);
+}
+
+.slide[data-id='05-08'].is-entered .p05-then__arrow path {
+    animation: p05-nudge 900ms var(--ease-in-out) 500ms backwards;
+}
+
+.slide[data-id='05-08'] .p05-then__row:nth-child(1) {
+    --r: 0;
+}
+
+.slide[data-id='05-08'] .p05-then__row:nth-child(2) {
+    --r: 1;
+}
+
+.slide[data-id='05-08'] .p05-then__row:nth-child(3) {
+    --r: 2;
+}
+
+@keyframes p05-dim {
+    from {
+        color: var(--text);
+    }
+}
+
+@keyframes p05-lit {
+    from {
+        color: var(--text-3);
+    }
+}
+
+@keyframes p05-nudge {
+    50% {
+        translate: 14px 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .slide[data-id='05-08'] :is(.p05-then__was, .p05-then__now, .p05-then__arrow path) {
+        animation: none !important;
+    }
+}
+
+/* ── 05-09 · styled-components — снова жив ────────────────────────────── */
+
+.p05-fade-glow--right {
+    background: radial-gradient(
+        1440px 1242px at 1920px 864px,
+        rgb(255 92 157 / 0.24),
+        rgb(255 92 157 / 0.1607) 16.667%,
+        rgb(255 92 157 / 0.0984) 33.333%,
+        rgb(255 92 157 / 0.0522) 50%,
+        rgb(255 92 157 / 0.0214) 66.667%,
+        rgb(255 92 157 / 0.0047) 83.333%,
+        rgb(255 92 157 / 0)
+    );
+}
+
+.p05-alive__quote {
+    color: var(--text-2);
+    font: 400 36px / 1.45 var(--font);
+}
+
+.p05-alive__quote span {
+    color: var(--text-dim);
+}
+
+.p05-alive path {
+    stroke-width: 3;
+}
+
+.p05-alive__dot {
+    fill: var(--pink);
+}
+
+/* «Сердцебиение» точки: кольцо расходится и гаснет. В покое (снимок) кольца нет. */
+.p05-alive__ring {
+    fill: none;
+    stroke: var(--pink);
+    stroke-width: 2;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.p05-alive__was {
+    color: var(--text-dim);
+    font: 400 22px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p05-alive__event {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.p05-alive__month {
+    color: var(--text-3);
+    font: 400 22px / 1.3 var(--font-mono);
+}
+
+.p05-alive__num {
+    font: 400 96px / 0.98 var(--font);
+    letter-spacing: -0.045em;
+}
+
+.p05-alive__text {
+    color: var(--text-2);
+    font: 400 28px / 1.45 var(--font);
+}
+
+/* Вход: плоская линия → пульс (линейно), события — на своих пиках, точка — в конце. */
+.slide[data-id='05-09'].is-entered .p05-alive__flat {
+    animation-duration: 900ms;
+    animation-timing-function: linear;
+    animation-delay: 300ms;
+}
+
+.slide[data-id='05-09'].is-entered .p05-alive__was {
+    animation-delay: 300ms;
+}
+
+.slide[data-id='05-09'].is-entered .p05-alive__beat {
+    animation-duration: 1800ms;
+    animation-timing-function: linear;
+    animation-delay: 1200ms;
+}
+
+.slide[data-id='05-09'].is-entered .p05-alive__event--1 {
+    animation-delay: 1450ms;
+}
+
+.slide[data-id='05-09'].is-entered .p05-alive__event--2 {
+    animation-delay: 2400ms;
+}
+
+.slide[data-id='05-09'].is-entered .p05-alive__dot {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation-delay: 2950ms;
+}
+
+.slide[data-id='05-09'].is-active .p05-alive__ring {
+    animation: p05-ring 1600ms var(--ease-out) 3200ms infinite;
+}
+
+@keyframes p05-ring {
+    0% {
+        opacity: 0.8;
+        scale: 1;
+    }
+
+    70%,
+    100% {
+        opacity: 0;
+        scale: 3.2;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .slide[data-id='05-09'] .p05-alive__ring {
+        animation: none !important;
+    }
+}
+
+/* ── 05-10 · State of CSS: что выбирают ───────────────────────────────── */
+
+.p05-poll__caption {
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--text-3);
+    font: 400 28px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p05-poll__legend {
+    position: absolute;
+    left: 1019px;
+    top: 0;
+    display: flex;
+    gap: 40px;
+}
+
+.p05-poll__key {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-2);
+    font: 400 28px / 1.3 var(--font-mono);
+    white-space: nowrap;
+    cursor: pointer;
+    text-decoration: underline 2px transparent;
+    text-underline-offset: 8px;
+    transition: text-decoration-color var(--dur-fast) linear;
+}
+
+.p05-poll__key::before {
+    content: '';
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--kind);
+}
+
+.p05-poll__key:hover,
+.p05-poll__key[aria-pressed='true'] {
+    text-decoration-color: var(--kind);
+}
+
+.p05-poll [data-kind='build'] {
+    --kind: var(--text);
+}
+
+.p05-poll [data-kind='runtime'] {
+    --kind: var(--pink);
+}
+
+.p05-poll [data-kind='mixed'] {
+    --kind: var(--text-dim);
+}
+
+.p05-poll__rows {
+    position: absolute;
+    left: 0;
+    top: 56px;
+    width: 1632px;
+}
+
+.p05-poll__row {
+    display: flex;
+    align-items: flex-start;
+    height: 62px;
+    white-space: nowrap;
+    transition: opacity var(--dur) var(--ease-out);
+}
+
+.p05-poll__name {
+    width: 400px;
+    margin-top: 10.5px;
+    font: 400 36px / 1.15 var(--font);
+    letter-spacing: -0.01em;
+}
+
+.p05-poll__bar {
+    flex: none;
+    width: var(--bar);
+    height: 52px;
+    margin-top: 5px;
+    border-radius: 26px;
+    background: var(--kind);
+    transform-origin: left center;
+}
+
+.p05-poll__row b {
+    margin: 10.5px 0 0 20px;
+    font: 400 36px / 1.15 var(--font);
+    letter-spacing: -0.01em;
+}
+
+.p05-poll__pct {
+    margin: 17.5px 0 0 14px;
+    color: var(--text-3);
+    font: 400 24px / 1.3 var(--font-mono);
+}
+
+/* Интерактив: выбранная группа ярко, остальные гаснут. */
+.p05-poll.is-filtered .p05-poll__row:not(.is-on) {
+    opacity: 0.22;
+}
+
+/* Вход: полосы растут слева направо по очереди, цифры — следом. */
+.slide[data-id='05-10'].is-entered .p05-poll__bar {
+    animation: p05-grow 900ms var(--ease-out) backwards;
+    animation-delay: calc(350ms + var(--i) * 90ms);
+}
+
+.slide[data-id='05-10'].is-entered .p05-poll__row :is(b, .p05-poll__pct) {
+    animation: in-fade 600ms var(--ease-out) backwards;
+    animation-delay: calc(750ms + var(--i) * 90ms);
+}
+
+.slide[data-id='05-10'].is-entered .p05-poll__name {
+    animation: in-rise var(--dur) var(--ease-out) backwards;
+    animation-delay: calc(250ms + var(--i) * 70ms);
+}
+
+@keyframes p05-grow {
+    from {
+        scale: 0 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .slide[data-id='05-10'] .p05-poll__row * {
+        animation: none !important;
+    }
+}
+
+/* ── 05-11 · ИИ пишет CSS ─────────────────────────────────────────────── */
+
+.p05-ai > * {
+    position: absolute;
+}
+
+.p05-ai__floor {
+    left: 0;
+    top: 636px;
+    width: 1632px;
+    height: 2px;
+    background: var(--line);
+}
+
+.p05-ai__code {
+    top: 116px;
+    color: var(--text-2);
+    font: 400 28px / 1.5 var(--font-mono);
+    white-space: pre;
+}
+
+.p05-ai__code--1 {
+    left: 0;
+}
+
+.p05-ai__code--2 {
+    left: 544px;
+    font-size: 26px;
+}
+
+.p05-ai__code b {
+    color: var(--pink);
+    font-weight: 400;
+}
+
+.p05-ai__cursor {
+    left: 151.2px;
+    top: 162px;
+    width: 16px;
+    height: 34px;
+    background: var(--pink);
+}
+
+.p05-ai__agent--typing {
+    left: 0;
+    top: 444px;
+    width: 264px;
+    height: 192px;
+}
+
+.p05-ai__agent--happy {
+    left: 544px;
+    top: 444px;
+    width: 264px;
+    height: 192px;
+}
+
+.p05-ai__agent--thinking {
+    left: 1088px;
+    top: 380px;
+    width: 352px;
+    height: 256px;
+}
+
+.p05-ai__question {
+    left: 1204px;
+    top: 164px;
+    width: 120px;
+    height: 168px;
+}
+
+.p05-ai__bubble {
+    left: 760px;
+    top: 352px;
+    padding: 10px 22px;
+    border: var(--stroke) solid var(--line-strong);
+    border-radius: var(--radius-round);
+    background: var(--surface);
+    font: 400 28px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p05-ai__tail {
+    left: 782px;
+    top: 422px;
+    width: 12px;
+    height: 12px;
+    background: var(--line-strong);
+}
+
+.p05-ai__caption {
+    left: var(--cx);
+    top: 662px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.p05-ai__num {
+    color: var(--text-dim);
+    font: 400 22px / 1.3 var(--font-mono);
+}
+
+.p05-ai__title {
+    font: 400 44px / 1.15 var(--font);
+    letter-spacing: -0.02em;
+}
+
+.p05-ai__text {
+    color: var(--text-2);
+    font: 400 28px / 1.45 var(--font);
+}
+
+/* Циклы — пиксельные, ступеньками (steps), только на активном слайде. */
+/* Вход (in-*) и цикл — одним списком: цикл стартует после входа, свойства не спорят. */
+.slide[data-id='05-11'].is-entered .p05-ai__cursor {
+    animation:
+        in-fade var(--dur-slow) var(--ease-out) backwards calc(var(--i) * var(--stagger) + 120ms),
+        p05-blink 1.1s steps(1) 1.4s infinite;
+}
+
+.slide[data-id='05-11'].is-entered .p05-ai__agent--typing {
+    animation:
+        in-rise var(--dur) var(--ease-out) backwards calc(var(--i) * var(--stagger) + 120ms),
+        p05-type 0.9s steps(1) 1.4s infinite;
+}
+
+.slide[data-id='05-11'].is-entered .p05-ai__agent--happy {
+    animation:
+        in-rise var(--dur) var(--ease-out) backwards calc(var(--i) * var(--stagger) + 120ms),
+        p05-hop 3.2s steps(1) 2s infinite;
+}
+
+.slide[data-id='05-11'].is-entered .p05-ai__question {
+    animation:
+        in-pop var(--dur) var(--ease-spring) backwards calc(var(--i) * var(--stagger) + 120ms),
+        p05-wonder 2.4s steps(1) 2.2s infinite;
+}
+
+@keyframes p05-blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+@keyframes p05-type {
+    0%,
+    50% {
+        translate: 0 0;
+    }
+
+    25%,
+    75% {
+        translate: 0 -6px;
+    }
+}
+
+@keyframes p05-hop {
+    0% {
+        translate: 0 0;
+    }
+
+    6% {
+        translate: 0 -24px;
+    }
+
+    12% {
+        translate: 0 -12px;
+    }
+
+    18% {
+        translate: 0 0;
+    }
+
+    24% {
+        translate: 0 -12px;
+    }
+
+    30%,
+    100% {
+        translate: 0 0;
+    }
+}
+
+@keyframes p05-wonder {
+    0%,
+    100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .slide[data-id='05-11'] :is(.p05-ai__cursor, .p05-ai__agent, .p05-ai__question) {
+        animation: none !important;
+    }
+}
+
+/* ── 05-12 · За простым визуалом — боль и слёзы ───────────────────────── */
+
+.p05-fade-glow--bottom {
+    background: radial-gradient(
+        1190.4px 1080px at 1516.8px 1058.4px,
+        rgb(255 92 157 / 0.2),
+        rgb(255 92 157 / 0.134) 16.667%,
+        rgb(255 92 157 / 0.082) 33.333%,
+        rgb(255 92 157 / 0.0435) 50%,
+        rgb(255 92 157 / 0.0178) 66.667%,
+        rgb(255 92 157 / 0.0039) 83.333%,
+        rgb(255 92 157 / 0)
+    );
+}
+
+/* В этом макете строки заголовка — 98 px (а не 0.98 em). */
+.p05-berg__title {
+    line-height: 98px;
+}
+
+.p05-berg__line {
+    background: #ff5c9e;
+    transform-origin: left center;
+}
+
+.p05-berg {
+    display: flex;
+    gap: 24px;
+}
+
+.p05-berg__col {
+    position: relative;
+    width: 307.2px;
+}
+
+.p05-berg__top {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-left: 4px;
+}
+
+.p05-berg__top img {
+    width: 52px;
+    height: 52px;
+}
+
+.p05-berg__name {
+    font: 400 44px / 1 var(--font);
+    letter-spacing: -1.2px;
+    white-space: nowrap;
+}
+
+.p05-berg__deep {
+    position: absolute;
+    left: 0;
+    top: 143px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 307.2px;
+    height: 383px;
+    padding: 32px 20px 28px;
+    border-radius: 0 0 28px 28px;
+    background: linear-gradient(rgb(255 92 158 / 0.13), rgb(255 92 158 / 0.02) 75%, rgb(255 92 158 / 0));
+}
+
+.p05-berg__pain {
+    color: var(--text-2);
+    font: 400 28px / 1.4 var(--font);
+}
+
+.p05-berg__pain code {
+    color: var(--text);
+    font: 400 25px / 1.4 var(--font-mono);
+}
+
+/* В Figma строка, где только моно-код 25 px, ниже по высоте (35 вместо 39) — подтягиваем. */
+.p05-berg__last {
+    position: relative;
+    top: -4px;
+}
+
+.p05-berg__fix {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--text-3);
+    font: 400 22px / 1.3 var(--font-mono);
+}
+
+.p05-berg__fix span {
+    padding: 7px 14px;
+    border: var(--stroke) solid #5c2a3d;
+    border-radius: var(--radius-round);
+    color: #ffb8cf;
+    font-size: 20px;
+    white-space: nowrap;
+}
+
+/* Вход: надводная часть → ватерлиния → подводные панели раскрываются вниз. */
+.slide[data-id='05-12'].is-entered .p05-berg__top {
+    animation: in-rise var(--dur) var(--ease-out) backwards;
+    animation-delay: calc(260ms + var(--n) * 80ms);
+}
+
+.slide[data-id='05-12'].is-entered .p05-berg__line {
+    animation: p05-grow 900ms var(--ease-in-out) 500ms backwards;
+}
+
+.slide[data-id='05-12'].is-entered .p05-berg__deep {
+    animation: p05-sink 1100ms var(--ease-out) backwards;
+    animation-delay: calc(1100ms + var(--n) * 140ms);
+}
+
+.slide[data-id='05-12'].is-entered .p05-berg__fix {
+    animation: in-fade var(--dur-slow) var(--ease-out) backwards;
+    animation-delay: calc(1700ms + var(--n) * 140ms);
+}
+
+@keyframes p05-sink {
+    from {
+        clip-path: inset(0 0 100% 0 round 0 0 28px 28px);
+    }
+
+    to {
+        clip-path: inset(0 0 0 0 round 0 0 28px 28px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .slide[data-id='05-12'] :is(.p05-berg__top, .p05-berg__line, .p05-berg__deep, .p05-berg__fix) {
+        animation: none !important;
+    }
+}

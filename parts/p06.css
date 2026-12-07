@@ -1,0 +1,1718 @@
+/* p06 · 05-13 … 05-23 */
+
+/* ── общее для части ──────────────────────────────────────────────────── */
+
+/* .card из основы ставит position: relative и перебивает .at — возвращаем абсолют своим карточкам. */
+.at:is(.p06-who, .p06-vs, .p06-once, .p06-rule, .p06-shot, .p06-snap, .p06-browser, .p06-term, .p06-arts) {
+    position: absolute;
+}
+
+/* Слой для абсолютных координат макета внутри карточки (от внутреннего края рамки). */
+.p06-in {
+    position: absolute;
+    inset: 0;
+}
+
+/* Розовое свечение снизу справа (05-13, 05-14). */
+.p06-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+        1190.4px 1080px at 1516.8px 1058.4px,
+        rgb(255 92 157 / 0.2),
+        rgb(255 92 157 / 0.134) 16.667%,
+        rgb(255 92 157 / 0.082) 33.333%,
+        rgb(255 92 157 / 0.0435) 50%,
+        rgb(255 92 157 / 0.0178) 66.667%,
+        rgb(255 92 157 / 0.0039) 83.333%,
+        transparent
+    );
+}
+
+.p06-cap {
+    color: var(--text-3);
+    font: 400 22px / var(--mono-lh) var(--font-mono);
+    white-space: nowrap;
+}
+
+.p06-lead {
+    color: var(--text-2);
+    font: 400 36px / 1.45 var(--font);
+}
+
+.p06-foot {
+    color: var(--text-dim);
+    font: 400 22px / var(--mono-lh) var(--font-mono);
+    white-space: nowrap;
+}
+
+.p06-foot--sm {
+    color: var(--text-3);
+    font-size: 17px;
+}
+
+.p06-foot a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.p06-foot a:hover {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* Чипы части: без заливки, цвета — по макету. */
+.p06-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.p06-chip {
+    background: none;
+    color: var(--text);
+}
+
+.p06-chip--pink {
+    border-color: #5c2a3d;
+    color: #ffb8cf;
+}
+
+.p06-chip--green {
+    border-color: #3d4a2a;
+    color: #cfe3a6;
+}
+
+.p06-chip--red {
+    border-color: #5a2f2b;
+    color: #ff8f80;
+}
+
+.p06-chip--sm {
+    padding: 6px 16px;
+    font-size: 20px;
+}
+
+.p06-chip--xs {
+    padding: 6px 12px;
+    font-size: 18px;
+}
+
+/*
+ * Кнопка и поле @s7/ui (тёмная тема) в масштабе --k от размера lg1 (112 px):
+ * 0.8 — 05-21, 0.72 — 05-23, 0.65 — 05-22, 0.27 — миниатюры артефактов.
+ */
+.p06-btn {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: calc(4px * var(--k, 1));
+    height: calc(112px * var(--k, 1));
+    padding: 0 calc(40px * var(--k, 1));
+    border: 0;
+    border-radius: 999px;
+    background: var(--ui-700);
+    color: #e9ebed;
+    font: 500 calc(32px * var(--k, 1)) / calc(48px * var(--k, 1)) var(--font);
+    font-feature-settings: 'calt' 0;
+    white-space: nowrap;
+}
+
+.p06-btn img {
+    flex: none;
+    width: calc(40px * var(--k, 1));
+    height: calc(40px * var(--k, 1));
+}
+
+.p06-btn span {
+    padding: 0 calc(8px * var(--k, 1));
+}
+
+.p06-btn--primary {
+    background: var(--green);
+    color: #eceff5;
+}
+
+.p06-field {
+    display: flex;
+    flex-direction: column;
+    gap: calc(8px * var(--k, 1));
+    font-feature-settings: 'calt' 0;
+}
+
+.p06-field__label {
+    color: #dde3ed;
+    font: 400 calc(28px * var(--k, 1)) / calc(40px * var(--k, 1)) var(--font);
+    white-space: nowrap;
+}
+
+.p06-field__box {
+    display: flex;
+    align-items: center;
+    gap: calc(12px * var(--k, 1));
+    height: calc(112px * var(--k, 1));
+    padding: 0 calc(32px * var(--k, 1));
+    border: calc(2px * var(--k, 1)) solid rgb(122 134 154 / 0.3);
+    border-radius: 999px;
+    transition: border-color var(--dur-fast) linear;
+}
+
+.p06-field__box.is-active {
+    border-color: rgb(122 134 154 / 0.65);
+}
+
+.p06-field__value {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-width: 0;
+    overflow: hidden;
+    color: #eceff5;
+    font: 400 calc(32px * var(--k, 1)) / calc(48px * var(--k, 1)) var(--font);
+    white-space: nowrap;
+}
+
+.p06-field__box img {
+    flex: none;
+    width: calc(40px * var(--k, 1));
+    height: calc(40px * var(--k, 1));
+}
+
+.p06-field__caret {
+    flex: none;
+    width: calc(2px * var(--k, 1));
+    height: calc(48px * var(--k, 1));
+    border-radius: calc(4px * var(--k, 1));
+    background: #eceff5;
+}
+
+/* Попиксельный дифф кнопки: красное — вчера и сегодня, тёмно-зелёное — совпало. */
+.p06-pxdiff {
+    position: absolute;
+    width: 356px;
+    height: 126px;
+}
+
+.p06-pxdiff i {
+    position: absolute;
+    left: 0;
+    width: 100%;
+}
+
+.p06-pxdiff__was,
+.p06-pxdiff__now {
+    height: 112px;
+    border-radius: 56px;
+    background: #ff3b30;
+}
+
+.p06-pxdiff__was {
+    top: 0;
+}
+
+.p06-pxdiff__now {
+    top: 14px;
+}
+
+.p06-pxdiff__same {
+    top: 14px;
+    height: 98px;
+    border-radius: 49px;
+    background: #2d3a1a;
+}
+
+.p06-pxdiff span {
+    position: absolute;
+    left: 92px;
+    color: #ff3b30;
+    font: 500 32px / 1 var(--font);
+    white-space: nowrap;
+}
+
+.p06-pxdiff__was-text {
+    top: 40px;
+}
+
+.p06-pxdiff__now-text {
+    top: 54px;
+}
+
+.p06-pxdiff--form {
+    position: relative;
+    width: 416px;
+    height: 104px;
+    margin-top: 20px;
+}
+
+.p06-pxdiff--form :is(.p06-pxdiff__was, .p06-pxdiff__now) {
+    height: 90px;
+    border-radius: 45px;
+}
+
+.p06-pxdiff--form .p06-pxdiff__same {
+    height: 76px;
+    border-radius: 38px;
+    background: #1f2a12;
+}
+
+.p06-pxdiff--form span {
+    left: 138px;
+    font-size: 26px;
+}
+
+.p06-pxdiff--form .p06-pxdiff__was-text {
+    top: 32px;
+}
+
+.p06-pxdiff--form .p06-pxdiff__now-text {
+    top: 46px;
+}
+
+@keyframes p06-fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes p06-pop {
+    from {
+        opacity: 0;
+        scale: 0.6;
+    }
+}
+
+/* ── 05-13 · Финальный босс — Combobox ────────────────────────────────── */
+
+.p06-route {
+    overflow: visible;
+}
+
+.p06-route path {
+    stroke: #ff5c9e;
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Маршрут рисуется медленнее обычного: шаги появляются, когда линия проходит петлю. */
+.slide.is-entered .p06-route__line[data-in] {
+    animation-duration: 1800ms;
+    animation-delay: 400ms;
+    animation-timing-function: linear;
+}
+
+.p06-route__num {
+    color: var(--text-3);
+    font: 400 24px / var(--mono-lh) var(--font-mono);
+}
+
+.p06-step {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.p06-step__title {
+    font: 400 36px / 1.15 var(--font);
+    letter-spacing: -0.7px;
+    white-space: nowrap;
+}
+
+.p06-step__text {
+    width: 304px;
+    color: var(--text-2);
+    font: 400 26px / 1.4 var(--font);
+}
+
+.p06-chips--built {
+    gap: 14px 12px;
+}
+
+/* Мультиселект @s7/ui: поле с тегами + выпадающий список. */
+.p06-cb__field {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 112px;
+    padding: 12px;
+    border: var(--stroke) solid rgb(122 134 154 / 0.3);
+    border-radius: 400px;
+    color: #eceff5;
+    font: 400 28px / 40px var(--font-display);
+    font-feature-settings: 'calt' 0;
+}
+
+.p06-cb__tags {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    height: 56px;
+    margin-left: 20px;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, #000 90%, transparent);
+}
+
+.p06-cb__tag {
+    display: inline-flex;
+    flex: none;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 8px 12px 8px 20px;
+    border-radius: 32px;
+    background: rgb(39 52 75 / 0.6);
+    white-space: nowrap;
+}
+
+.p06-cb__tag.is-new {
+    animation: p06-pop var(--dur) var(--ease-spring) backwards;
+}
+
+.p06-cb__x,
+.p06-cb__clear,
+.p06-cb__chevron {
+    display: grid;
+    flex: none;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    cursor: pointer;
+}
+
+.p06-cb__x {
+    width: 32px;
+    height: 40px;
+}
+
+.p06-cb__x img {
+    width: 32px;
+    height: 32px;
+}
+
+.p06-cb__clear {
+    margin: 0 20px 0 4px;
+}
+
+.p06-cb__chevron {
+    margin-right: 20px;
+    transition: rotate var(--dur) var(--ease-out);
+}
+
+.p06-cb__clear img,
+.p06-cb__chevron img {
+    width: 40px;
+    height: 40px;
+}
+
+.p06-cb__chevron[aria-expanded='false'] {
+    rotate: -90deg;
+}
+
+.p06-cb__x:hover,
+.p06-cb__x:focus-visible,
+.p06-cb__clear:hover,
+.p06-cb__clear:focus-visible,
+.p06-cb__chevron:hover,
+.p06-cb__chevron:focus-visible {
+    background: rgb(255 255 255 / 0.08);
+    outline: none;
+}
+
+.p06-cb__drop {
+    display: flex;
+    flex-direction: column;
+    padding-top: 24px;
+    overflow: hidden;
+    border-radius: 64px;
+    background: #222a37;
+    color: #eceff5;
+    font: 400 28px / 40px var(--font-display);
+    font-feature-settings: 'calt' 0;
+    transform-origin: 50% 0;
+    transition:
+        opacity var(--dur-fast) linear,
+        scale var(--dur) var(--ease-out);
+}
+
+.p06-cb__drop.is-closed {
+    opacity: 0;
+    scale: 1 0.9;
+    pointer-events: none;
+}
+
+.p06-cb__group {
+    padding: 0 24px 24px;
+    color: #95a0b3;
+}
+
+.p06-cb__opt {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    height: 88px;
+    padding: 0 24px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color var(--dur-fast) linear;
+}
+
+.p06-cb__opt:hover,
+.p06-cb__opt:focus-visible {
+    background: rgb(255 255 255 / 0.05);
+    outline: none;
+}
+
+.p06-cb__box {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: var(--stroke) solid #7a869a;
+    border-radius: 12px;
+    transition:
+        background-color var(--dur-fast) linear,
+        border-color var(--dur-fast) linear;
+}
+
+.p06-cb__box img {
+    width: 24px;
+    height: 24px;
+    opacity: 0;
+    scale: 0.5;
+    transition:
+        opacity var(--dur-fast) linear,
+        scale var(--dur-fast) var(--ease-spring);
+}
+
+.p06-cb__opt[aria-pressed='true'] .p06-cb__box {
+    border-color: transparent;
+    background: var(--green);
+}
+
+.p06-cb__opt[aria-pressed='true'] .p06-cb__box img {
+    opacity: 1;
+    scale: 1;
+}
+
+/* ── 05-14 · Паттерны ─────────────────────────────────────────────────── */
+
+.p06-link {
+    text-decoration: none;
+    transition: border-color var(--dur-fast) linear;
+}
+
+.p06-link:hover {
+    border-color: var(--text-3);
+}
+
+.p06-patterns {
+    display: grid;
+    grid-template-columns: repeat(3, 528px);
+    gap: 24px;
+}
+
+.p06-pattern {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 256px;
+    padding: 32px 36px;
+    border-radius: 32px;
+}
+
+.p06-pattern__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--text-3);
+    font: 400 22px / var(--mono-lh) var(--font-mono);
+}
+
+.p06-pattern__title {
+    font: 400 42px / 1.15 var(--font);
+    letter-spacing: -0.84px;
+    white-space: nowrap;
+}
+
+.p06-pattern__title--mono {
+    font: 400 38px / 1.15 var(--font-mono);
+    letter-spacing: 0;
+}
+
+.p06-pattern__text {
+    margin-top: 8px;
+    color: var(--text-2);
+    font: 400 26px / 1.4 var(--font);
+}
+
+/* ── 05-15 · Доступность ──────────────────────────────────────────────── */
+
+.p06-who {
+    display: flex;
+    flex-direction: column;
+    padding: 46px;
+}
+
+.p06-who__head {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 22px;
+    border-bottom: var(--stroke) solid var(--line);
+    color: var(--text-3);
+    font: 400 var(--mono-size) / var(--mono-lh) var(--font-mono);
+}
+
+.p06-who__list li + li {
+    border-top: var(--stroke) solid var(--line);
+}
+
+.p06-who__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 58px 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    text-align: left;
+    cursor: default;
+}
+
+.p06-who__row:focus-visible {
+    outline: none;
+}
+
+.p06-who__text {
+    display: flex;
+    flex-direction: column;
+    white-space: nowrap;
+}
+
+.p06-who__when {
+    margin-bottom: 14px;
+    color: var(--text-3);
+    font: 400 var(--mono-size) / var(--mono-lh) var(--font-mono);
+}
+
+.p06-who__when--you {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--text);
+}
+
+.p06-who__when--you i {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--pink);
+}
+
+.p06-who__when--you b {
+    color: var(--pink);
+    font-weight: 400;
+}
+
+.p06-who__title {
+    font: 400 var(--h2-size) / 1.15 var(--font);
+    letter-spacing: -0.88px;
+}
+
+.p06-who__sub {
+    margin-top: 6px;
+    color: var(--text-2);
+    font: 400 var(--body-size) / var(--body-lh) var(--font);
+}
+
+.p06-who__icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-3);
+    font: 400 22px / var(--mono-lh) var(--font-mono);
+}
+
+.p06-who__icon img {
+    width: 64px;
+    height: 64px;
+}
+
+/* Пара «человек ↔ опора» подсвечивается, остальное приглушается. */
+.slide[data-id='05-15'] :is(.p06-a11y .row, .p06-who__row) {
+    transition: opacity var(--dur-fast) linear;
+}
+
+.slide[data-id='05-15'].is-hl :is(.p06-a11y .row, .p06-who__row):not(.is-on) {
+    opacity: 0.28;
+}
+
+/* ── 05-16 · Выглядит одинаково — работает по-разному ─────────────────── */
+
+.p06-vs {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+    padding: 44px;
+}
+
+.p06-vs__btn {
+    transition:
+        outline-color var(--dur-fast) linear,
+        scale var(--dur-fast) var(--ease-out);
+    outline: 3px solid transparent;
+    outline-offset: 8px;
+}
+
+button.p06-vs__btn {
+    cursor: pointer;
+}
+
+.p06-vs__btn:focus-visible,
+.p06-vs__btn.is-focus {
+    outline-color: #ecebe7;
+}
+
+.p06-vs__btn.is-hit {
+    animation: p06-press 360ms var(--ease-out);
+}
+
+@keyframes p06-press {
+    40% {
+        scale: 0.95;
+        filter: brightness(1.25);
+    }
+}
+
+.p06-vs__code {
+    color: var(--text-2);
+    font: 400 28px / var(--mono-lh) var(--font-mono);
+    white-space: pre;
+}
+
+.p06-vs__bad {
+    color: var(--pink);
+    font-weight: 400;
+}
+
+.p06-vs__good {
+    color: var(--green-strong);
+    font-weight: 400;
+}
+
+.p06-vs__checks {
+    align-self: stretch;
+    border-top: var(--stroke) solid var(--line);
+}
+
+.p06-vs__checks li {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 22px 0;
+    transition: opacity var(--dur) var(--ease-out);
+}
+
+.p06-vs__checks li + li {
+    border-top: var(--stroke) solid var(--line);
+}
+
+.p06-vs__checks img {
+    width: 36px;
+    height: 36px;
+}
+
+.p06-vs__checks span:first-of-type {
+    flex: none;
+    width: 190px;
+    color: var(--text-3);
+    font: 400 var(--mono-size) / var(--mono-lh) var(--font-mono);
+}
+
+.p06-vs__checks span:last-child {
+    font: 400 30px / 1.3 var(--font);
+    white-space: nowrap;
+}
+
+.p06-vs.is-play .p06-vs__checks li:not(.is-on) {
+    opacity: 0.3;
+}
+
+/* ── 05-17 · Один раз в Button — работает везде ───────────────────────── */
+
+.p06-once__label {
+    position: absolute;
+    left: 36px;
+    top: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-3);
+    font: 400 22px / var(--mono-lh) var(--font-mono);
+}
+
+.p06-once__label i {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--pink);
+}
+
+.p06-once__ver {
+    position: absolute;
+    left: 1314px;
+    top: 32px;
+    color: var(--text-dim);
+    font: 400 22px / var(--mono-lh) var(--font-mono);
+    white-space: nowrap;
+}
+
+.p06-once__btn {
+    position: absolute;
+    left: 636px;
+    top: 238px;
+    cursor: pointer;
+}
+
+.p06-once__ring {
+    position: absolute;
+    left: 625px;
+    top: 227px;
+    width: 378px;
+    height: 134px;
+    border: 3px solid #ecebe7;
+    border-radius: 400px;
+    pointer-events: none;
+}
+
+.p06-once__g {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px 32px;
+    border: var(--stroke) solid var(--line);
+    border-radius: 32px;
+    background: var(--bg);
+    white-space: nowrap;
+}
+
+.p06-once__g p {
+    font: 400 30px / 1.2 var(--font);
+}
+
+.p06-once__g span {
+    color: var(--text-3);
+    font: 400 22px / var(--mono-lh) var(--font-mono);
+}
+
+/* Гарантии «вылетают» из кнопки: старт — центр кнопки (--dx/--dy от карточки). */
+.slide.is-entered .p06-once__g[data-in] {
+    animation-name: p06-fly;
+    animation-duration: 760ms;
+}
+
+@keyframes p06-fly {
+    from {
+        opacity: 0;
+        translate: var(--dx) var(--dy);
+        scale: 0.3;
+    }
+}
+
+/* ── 05-18 · Компонент знает не всё ───────────────────────────────────── */
+
+.p06-rule {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding: 44px;
+}
+
+.p06-rule__code {
+    color: var(--text);
+    font: 400 30px / 1.65 var(--font-mono);
+}
+
+.p06-rule__code p {
+    white-space: pre;
+}
+
+.p06-rule__prop {
+    padding-left: 40px;
+    color: var(--text-2);
+}
+
+.p06-rule__added {
+    display: flex;
+    gap: 36px;
+    color: var(--pink);
+}
+
+.p06-rule__added::before {
+    content: '';
+    flex: none;
+    width: 4px;
+    background: var(--pink);
+}
+
+/* Строка «дописывается»: шаг раскрывает её слева направо. */
+.p06-rule__added span {
+    transition: clip-path 900ms steps(34, end);
+}
+
+.p06-rule__added[data-step]:not(.is-shown) span {
+    clip-path: inset(0 100% 0 0);
+}
+
+.p06-rule__added[data-step]:not(.is-shown) {
+    translate: none;
+}
+
+.p06-rule__note {
+    width: 812px;
+    color: var(--text-2);
+    font: 400 var(--body-size) / var(--body-lh) var(--font);
+}
+
+/* ── 05-19 · Одна кнопка — три вопроса ────────────────────────────────── */
+
+.p06-ask {
+    display: grid;
+    grid-template-columns: repeat(3, 522.67px);
+    column-gap: 32px;
+}
+
+.p06-ask__card {
+    display: flex;
+    flex-direction: column;
+    height: 536px;
+    padding: 40px;
+    border-radius: 32px;
+}
+
+.p06-ask__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--text-3);
+    font: 400 22px / var(--mono-lh) var(--font-mono);
+}
+
+.p06-win {
+    position: relative;
+    flex: none;
+    height: 240px;
+    margin-top: 28px;
+    overflow: hidden;
+    border: var(--stroke) solid var(--line);
+    border-radius: 24px;
+    background: var(--bg);
+}
+
+.p06-win--center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+}
+
+.p06-ask__title {
+    margin-top: auto;
+    font: 400 var(--h2-size) / 1.15 var(--font);
+    letter-spacing: -0.88px;
+    white-space: nowrap;
+}
+
+.p06-ask__text {
+    margin-top: 8px;
+    color: var(--text-2);
+    font: 400 var(--body-size) / var(--body-lh) var(--font);
+    white-space: nowrap;
+}
+
+.p06-spec__btn {
+    position: absolute;
+    left: 67px;
+    top: 98px;
+}
+
+.p06-spec {
+    position: absolute;
+    background: #ff4f8b;
+}
+
+.p06-spec.p06-spec__outline {
+    left: 65px;
+    top: 96px;
+    width: 360px;
+    height: 116px;
+    border: var(--stroke) dashed #ff4f8b;
+    border-radius: 58px;
+    background: none;
+}
+
+.p06-spec__tag {
+    position: absolute;
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: #ff4f8b;
+    color: #fff;
+    font: 400 18px / 1 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p06-unit__checks {
+    display: flex;
+    gap: 8px;
+}
+
+.p06-unit__checks li {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 12px 8px 8px;
+    border: var(--stroke) solid #3d4a2a;
+    border-radius: 999px;
+    color: var(--green);
+    font: 400 20px / 1 var(--font-mono);
+}
+
+.p06-unit__checks img {
+    width: 18px;
+    height: 18px;
+}
+
+/* Вход: редлайны проявляются, проверки отмечаются по очереди, «сегодня» съезжает на 14 px. */
+.slide[data-id='05-19'].is-entered :is(.p06-spec, .p06-spec__tag) {
+    animation: p06-fade-in var(--dur) linear 900ms backwards;
+}
+
+.slide[data-id='05-19'].is-entered .p06-unit__checks li {
+    animation: p06-pop var(--dur) var(--ease-spring) backwards;
+    animation-delay: calc(1000ms + var(--n) * 140ms);
+}
+
+.slide[data-id='05-19'].is-entered :is(.p06-pxdiff__now, .p06-pxdiff__now-text, .p06-pxdiff__same) {
+    animation: p06-shift 900ms var(--ease-in-out) 1100ms backwards;
+}
+
+@keyframes p06-shift {
+    from {
+        translate: 0 -14px;
+    }
+}
+
+/* ── 05-20 · Unit-тест — контракт компонента ──────────────────────────── */
+
+.p06-links {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    pointer-events: none;
+}
+
+.p06-links path {
+    stroke: var(--line-strong);
+    stroke-width: 2;
+}
+
+.p06-promise {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px 12px 14px;
+    border: var(--stroke) solid #3d4a2a;
+    border-radius: 999px;
+    background: var(--bg);
+    color: #cfe3a6;
+    font: 400 24px / 1 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p06-promise img {
+    width: 24px;
+    height: 24px;
+}
+
+.p06-promise.is-ping {
+    animation: p06-ping 700ms var(--ease-out);
+}
+
+@keyframes p06-ping {
+    30% {
+        border-color: var(--green-strong);
+        scale: 1.08;
+    }
+}
+
+/* Настоящий <fieldset disabled>: легенда снимает/ставит disabled, кнопка реагирует сама. */
+.p06-fs {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: var(--stroke) dashed #4a4d55;
+    border-radius: 28px;
+}
+
+.p06-fs__legend {
+    position: absolute;
+    left: 26px;
+    top: -16.5px;
+    padding: 0 12px;
+    background: var(--bg);
+}
+
+.p06-fs__toggle {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-3);
+    font: 400 22px / var(--mono-lh) var(--font-mono);
+    white-space: pre;
+    cursor: pointer;
+    transition: color var(--dur-fast) linear;
+}
+
+.p06-fs__toggle:hover,
+.p06-fs__toggle:focus-visible {
+    color: var(--text);
+    outline: none;
+}
+
+.p06-fs__toggle[aria-pressed='false'] span {
+    display: none;
+}
+
+.p06-fs__btn {
+    position: absolute;
+    left: 40px;
+    top: 47px;
+    background: var(--green);
+    color: #eceff5;
+    transition:
+        background-color var(--dur) linear,
+        color var(--dur) linear;
+}
+
+.p06-fs__btn:disabled {
+    background: var(--green-deep);
+    color: #222a37;
+}
+
+.p06-fs__btn:disabled .p06-fs__on,
+.p06-fs__btn:enabled .p06-fs__off {
+    display: none;
+}
+
+.p06-matrix__cap {
+    margin-bottom: 14px;
+    color: var(--text-dim);
+    font: 400 22px / var(--mono-lh) var(--font-mono);
+    white-space: nowrap;
+}
+
+.p06-matrix__rows li {
+    display: flex;
+    align-items: center;
+    height: 46px;
+    color: var(--text-3);
+    font: 400 22px / var(--mono-lh) var(--font-mono);
+}
+
+.p06-matrix__rows li > span:first-child {
+    width: 200px;
+}
+
+.p06-dots {
+    display: flex;
+    gap: 22px;
+}
+
+.p06-dots i {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--green);
+}
+
+.p06-matrix__more .p06-dots i {
+    background: #2f3a1f;
+}
+
+/* Прогон: точки загораются по очереди, как отчёт раннера (--d ставит p06.js). */
+.slide[data-id='05-20'].is-entered .p06-matrix__rows li:not(.p06-matrix__more) .p06-dots i {
+    animation: p06-dot 260ms var(--ease-out) backwards;
+    animation-delay: calc(700ms + var(--d, 0) * 22ms);
+}
+
+@keyframes p06-dot {
+    from {
+        background-color: #2f3a1f;
+        scale: 0.7;
+    }
+}
+
+.p06-total {
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    padding-top: 26px;
+    white-space: nowrap;
+}
+
+.p06-total__num {
+    margin-right: 6px;
+    font: 400 132px / 0.9 var(--font);
+    letter-spacing: -6px;
+}
+
+.p06-total__cap {
+    color: var(--text-3);
+    font: 400 22px / var(--mono-lh) var(--font-mono);
+}
+
+/* ── 05-21 · Скриншотный тест — вычитание картинок ────────────────────── */
+
+.p06-shot {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 480px;
+    height: 490px;
+    padding: 24px 32px 32px;
+    border-radius: 32px;
+}
+
+.p06-shot__name {
+    margin-bottom: 12px;
+    color: var(--text-3);
+    font: 400 20px / var(--mono-lh) var(--font-mono);
+    white-space: nowrap;
+}
+
+.p06-shot .p06-field {
+    width: 416px;
+}
+
+.p06-shot .p06-field + .p06-field {
+    margin-top: 12px;
+}
+
+.p06-shot__btn {
+    width: 416px;
+    margin-top: 20px;
+}
+
+.p06-shot--diff .p06-shot__name {
+    color: #ff8f80;
+}
+
+.p06-shot--diff .p06-field {
+    opacity: 0.2;
+}
+
+.p06-shot__cal {
+    position: absolute;
+    left: 390.4px;
+    top: 269.2px;
+    width: 32px;
+    height: 32px;
+}
+
+.p06-shot__scan {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 2px;
+    background: #ff3b30;
+    box-shadow: 0 0 18px 4px rgb(255 59 48 / 0.45);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.p06-op {
+    color: var(--text-dim);
+    font: 400 120px / 1 var(--font);
+}
+
+.p06-recipe {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    white-space: nowrap;
+}
+
+.p06-recipe__arrow {
+    color: var(--text-dim);
+    font: 400 22px / var(--mono-lh) var(--font-mono);
+}
+
+.p06-recipe__total {
+    color: var(--green);
+    font: 400 22px / var(--mono-lh) var(--font-mono);
+}
+
+/* Вход: линия сравнения проходит diff.png сверху вниз и проявляет отличия. */
+.slide[data-id='05-21'].is-entered .p06-shot__scan {
+    animation: p06-scan 1500ms var(--ease-in-out) 1100ms backwards;
+}
+
+@keyframes p06-scan {
+    0% {
+        opacity: 1;
+        translate: 0 60px;
+    }
+
+    92% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        translate: 0 470px;
+    }
+}
+
+.slide[data-id='05-21'].is-entered .p06-shot__cal {
+    animation: p06-fade-in 300ms linear 1700ms backwards;
+}
+
+.slide[data-id='05-21'].is-entered .p06-shot--diff .p06-pxdiff {
+    animation: p06-fade-in 300ms linear 2100ms backwards;
+}
+
+/* ── 05-22 · Snapshot — ложная тревога ────────────────────────────────── */
+
+.p06-commit {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: var(--text-3);
+    font: 400 var(--mono-size) / var(--mono-lh) var(--font-mono);
+    white-space: pre;
+}
+
+.p06-commit i {
+    width: 22px;
+    height: 22px;
+    border: 3px solid var(--text-3);
+    border-radius: 50%;
+}
+
+.p06-commit b {
+    color: var(--text);
+    font-weight: 400;
+}
+
+.p06-snap {
+    width: 800px;
+    height: 484px;
+    border-radius: 32px;
+}
+
+.p06-snap__name {
+    position: absolute;
+    left: 30px;
+    top: 34px;
+    color: var(--text-3);
+    font: 400 22px / var(--mono-lh) var(--font-mono);
+}
+
+.p06-snap__chip {
+    position: absolute;
+    left: 673px;
+    top: 26px;
+}
+
+.p06-snap__diff {
+    position: absolute;
+    left: 30px;
+    top: 90px;
+    font: 400 19px / 1.55 var(--font-mono);
+}
+
+.p06-snap__diff p {
+    white-space: pre;
+}
+
+.p06-snap__del {
+    color: #ff8f80;
+}
+
+.p06-snap__add {
+    color: #9fd17a;
+}
+
+.p06-snap__fade {
+    position: absolute;
+    left: -2px;
+    top: 182px;
+    width: 800px;
+    height: 300px;
+    background: linear-gradient(rgb(8 9 11 / 0), var(--surface) 75%);
+}
+
+.p06-snap__score {
+    position: absolute;
+    top: 266px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    color: var(--text-3);
+    font: 400 22px / var(--mono-lh) var(--font-mono);
+    white-space: nowrap;
+}
+
+.p06-snap__num {
+    /* трекинг после последней буквы в Figma не считается — компенсируем */
+    margin-right: 8px;
+    font: 400 168px / 0.85 var(--font);
+    letter-spacing: -8px;
+}
+
+.p06-snap__num--bad {
+    color: #ff6b5e;
+}
+
+.p06-snap__num--good {
+    color: var(--green);
+}
+
+.p06-snap__pair {
+    position: absolute;
+    left: 30px;
+    top: 110px;
+    display: flex;
+    gap: 40px;
+}
+
+.p06-snap__pair > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.p06-snap__pair p {
+    color: var(--text-3);
+    font: 400 18px / var(--mono-lh) var(--font-mono);
+}
+
+/* ── 05-23 · Агент проверяет себя ─────────────────────────────────────── */
+
+.p06-browser {
+    border-radius: 28px;
+}
+
+.p06-browser__bar {
+    position: absolute;
+    left: -2px;
+    top: -2px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 1120px;
+    height: 62px;
+    padding: 0 24px;
+    border-bottom: var(--stroke) solid var(--line);
+}
+
+.p06-browser__bar i {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--line-strong);
+}
+
+.p06-browser__url {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    height: 36px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: #121316;
+    color: var(--text-3);
+    font: 400 18px / 1 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p06-browser__page {
+    position: absolute;
+    left: 0;
+    top: 60px;
+    width: 1116px;
+    height: 336px;
+    overflow: hidden;
+    background: var(--bg);
+}
+
+.p06-form {
+    position: absolute;
+    display: flex;
+    align-items: flex-end;
+    gap: calc(27.78px * var(--k));
+}
+
+.p06-form .p06-field {
+    width: calc(347.22px * var(--k));
+}
+
+.p06-browser__page .p06-form {
+    left: 40px;
+    top: 36px;
+}
+
+.p06-suggest {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    padding: calc(8px * var(--k));
+    border: calc(2px * var(--k)) solid var(--ui-900);
+    border-radius: calc(24px * var(--k));
+    background: var(--ui-920);
+    box-shadow: 0 calc(20px * var(--k)) calc(40px * var(--k)) rgb(0 0 0 / 0.5);
+    transition:
+        opacity var(--dur-fast) linear,
+        translate var(--dur) var(--ease-out);
+}
+
+.p06-browser__page .p06-suggest {
+    left: 310px;
+    top: 161.4px;
+}
+
+.p06-suggest li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: calc(360px * var(--k));
+    height: calc(60px * var(--k));
+    padding: 0 calc(20px * var(--k));
+    border-radius: calc(16px * var(--k));
+    white-space: nowrap;
+    transition: background-color var(--dur-fast) linear;
+}
+
+.p06-suggest li.is-hover {
+    background: var(--ui-900);
+}
+
+.p06-suggest span {
+    color: #e9ebed;
+    font: 400 calc(24px * var(--k)) / 1 var(--font);
+}
+
+.p06-suggest b {
+    color: var(--ui-100);
+    font: 400 calc(18px * var(--k)) / 1 var(--font-mono);
+}
+
+.p06-suggest.is-hidden {
+    opacity: 0;
+    translate: 0 -12px;
+}
+
+.p06-agent__click {
+    position: absolute;
+    left: 492px;
+    top: 173.4px;
+    width: 56px;
+    height: 56px;
+    border: 3px solid var(--green);
+    border-radius: 50%;
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+.p06-agent__cursor {
+    position: absolute;
+    left: 517px;
+    top: 198.4px;
+    width: 34px;
+    height: 44px;
+    pointer-events: none;
+}
+
+.p06-agent__click,
+.p06-agent__cursor {
+    translate: var(--cx, 0) var(--cy, 0);
+    transition: translate 900ms var(--ease-in-out);
+}
+
+.p06-agent__click.is-hidden {
+    opacity: 0;
+}
+
+.p06-agent__click.is-ping {
+    animation: p06-click 600ms var(--ease-out);
+}
+
+@keyframes p06-click {
+    from {
+        opacity: 1;
+        scale: 0.3;
+    }
+}
+
+.p06-browser__flash {
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.p06-browser__flash.is-on {
+    animation: p06-flash 520ms var(--ease-out);
+}
+
+@keyframes p06-flash {
+    from {
+        opacity: 0.35;
+    }
+}
+
+/* Каретка в живом поле мигает. */
+.slide[data-id='05-23'] .p06-browser__page .p06-field__caret {
+    animation: p06-blink 1060ms steps(1) infinite;
+}
+
+@keyframes p06-blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+.p06-term {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 15px 28px;
+    border-radius: 24px;
+    color: #d4d2cc;
+    font: 400 21px / 30px var(--font-mono);
+}
+
+.p06-term p {
+    white-space: pre;
+}
+
+.p06-term b {
+    color: var(--green);
+    font-weight: 400;
+}
+
+.p06-term span {
+    color: var(--text-3);
+}
+
+.p06-term p {
+    transition: clip-path 700ms steps(28, end);
+}
+
+.p06-term p.is-hidden {
+    clip-path: inset(0 100% 0 0);
+}
+
+.p06-arts {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px;
+    border-radius: 28px;
+}
+
+.p06-arts__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 12px;
+    color: var(--text-3);
+    font: 400 22px / var(--mono-lh) var(--font-mono);
+}
+
+.p06-art {
+    transition: opacity var(--dur) linear;
+}
+
+.p06-art + .p06-art {
+    margin-top: 8px;
+}
+
+.p06-art.is-dim {
+    opacity: 0.25;
+}
+
+.p06-art.is-lit .p06-art__shot {
+    animation: p06-lit 700ms var(--ease-out);
+}
+
+@keyframes p06-lit {
+    30% {
+        border-color: var(--green-strong);
+        box-shadow: 0 0 0 4px rgb(130 172 64 / 0.25);
+    }
+}
+
+.p06-art__name {
+    color: var(--text-3);
+    font: 400 18px / 26px var(--font-mono);
+    white-space: nowrap;
+}
+
+.p06-art__shot {
+    position: relative;
+    width: 420px;
+    height: 112px;
+    overflow: hidden;
+    border: var(--stroke) solid #3d4a2a;
+    border-radius: 14px;
+    background: var(--bg);
+}
+
+.p06-art__shot .p06-form {
+    left: 11.05px;
+    top: 7.55px;
+}
+
+.p06-art__shot .p06-suggest {
+    left: 112.67px;
+    top: 54.74px;
+}
+
+/* Сброс цикла без переходов. */
+.slide[data-id='05-23'].p06-instant * {
+    transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .slide :is(.p06-once__g, .p06-route__line, .p06-shot__scan, .p06-shot__cal, .p06-pxdiff, .p06-dots i, .p06-unit__checks li, .p06-spec, .p06-spec__tag, .p06-field__caret) {
+        animation: none !important;
+    }
+}

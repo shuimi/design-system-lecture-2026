@@ -1,0 +1,153 @@
+/*
+ * Токены лекции 2026.
+ *
+ * Значения сняты с макета Figma (секция «Presentation»): тёмная сцена,
+ * тёплые нейтральные для текста, холодные — для линий и поверхностей.
+ * Цвета UI-кита (зелёный, нейтральные кнопок) совпадают с @s7/styles
+ * (web-platform/packages/packages/styles/src/theming/colors/palette/tokens.tsx).
+ *
+ * Шрифты лежат локально в assets/fonts: Onest — текст, JetBrains Mono — код и метки (оба OFL),
+ * TT Hoves Pro (шрифт S7, с public.s7cdn.online) — крупные титулы разделов и места,
+ * где он стоит в макете.
+ *
+ * Правило: части (parts/*.css) не объявляют свои :root-переменные. Если цвета
+ * не хватает — берите из шкал ниже; новый общий токен добавляет только основа.
+ */
+
+/* Полные файлы (а не подмножества по unicode-range): иначе теряется кернинг между
+   кириллицей и латинской пунктуацией, а стрелки и псевдографика (→ ├─ └─) уходят в системный шрифт. */
+@font-face {
+    font-family: 'Onest';
+    src: url('../assets/fonts/Onest-wght.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'JetBrains Mono';
+    src: url('../assets/fonts/JetBrainsMono-wght.ttf') format('truetype');
+    font-weight: 100 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'JetBrains Mono';
+    src: url('../assets/fonts/JetBrainsMono-Italic-wght.ttf') format('truetype');
+    font-weight: 100 800;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'TT Hoves Pro';
+    src: url('../assets/fonts/TT_Hoves_Pro_Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'TT Hoves Pro';
+    src: url('../assets/fonts/TT_Hoves_Pro_Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'TT Hoves Pro';
+    src: url('../assets/fonts/TT_Hoves_Pro_DemiBold.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    /* ── сцена и поверхности ──────────────────────────────────────────── */
+    --bg: #020203; /* фон слайда */
+    --surface: #08090b; /* карточка, панель-демонстрация */
+    --surface-raised: #111214; /* вложенная плашка, корешок, окно */
+    --surface-strong: #1a1c20; /* активная плашка, ховер */
+
+    /* ── линии ────────────────────────────────────────────────────────── */
+    --line-soft: #24262b; /* линия внутри карточки */
+    --line: #2a2d33; /* разделитель, рамка карточки */
+    --line-strong: #3a3d44; /* рамка неактивного чипа, «доска» */
+
+    /* ── текст: тёплые нейтральные ────────────────────────────────────── */
+    --text: #ecebe7; /* основной */
+    --text-2: #a9a59c; /* пояснение под заголовком строки */
+    --text-3: #8f8b82; /* бровь, подписи, моно-метки */
+    --text-dim: #6f6b63; /* вторая строка заголовка, номера, черта брови */
+
+    /* ── акценты ──────────────────────────────────────────────────────── */
+    --green: #82ac40; /* @s7/styles green-800: кнопка, активный таб, «хорошо» */
+    --green-strong: #90c241; /* green-600 */
+    --green-soft: #cbe3a6; /* green-200: текст на зелёной подложке */
+    --green-deep: #546b33; /* green-920 */
+    --green-tint: rgb(130 172 64 / 0.22); /* подложка бейджа */
+
+    --pink: #ff5c9d; /* акцент «хаоса», выделение, пунктир */
+    --pink-soft: #feb9c7; /* pink-200 */
+    --pink-tint: rgb(248 92 123 / 0.22);
+
+    --orange: #d97757; /* персонаж-агент */
+    --yellow: #fcd022;
+    --blue: #5686e6;
+    --violet: #7e57c2;
+    --turquoise: #00a4ba;
+    --red: #f04f51;
+
+    /* ── нейтральные UI-кита @s7/ui (тёмная тема) ─────────────────────── */
+    --ui-950: #111214;
+    --ui-920: #232528;
+    --ui-900: #36383d;
+    --ui-700: #46484e;
+    --ui-500: #60646b;
+    --ui-300: #80848c;
+    --ui-100: #8e939c;
+    --ui-40: #e9ebed;
+    --ui-outline: rgb(142 147 156 / 0.4);
+
+    /* ── типографика (px холста 1920×1080) ────────────────────────────── */
+    --font: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    --font-display: 'TT Hoves Pro', 'Onest', -apple-system, sans-serif;
+
+    --title-size: 104px;
+    --title-lh: 0.98;
+    --title-tracking: -0.045em; /* -4.68px при 104px */
+
+    --h2-size: 44px; /* заголовок строки списка */
+    --h3-size: 32px; /* заголовок колонки */
+    --h-tracking: -0.02em;
+    --body-size: 28px;
+    --body-lh: 1.45;
+    --small-size: 24px;
+    --mono-size: 24px;
+    --mono-sm: 20px;
+    --mono-lh: 1.3;
+
+    /* ── сетка слайда ─────────────────────────────────────────────────── */
+    --pad-x: 144px; /* левое/правое поле: контент 144…1776 */
+    --pad-top: 120px; /* верх брови на обычном слайде */
+    --content-w: 1632px;
+
+    /* ── форма ────────────────────────────────────────────────────────── */
+    --radius-sm: 14px;
+    --radius: 24px;
+    --radius-lg: 40px;
+    --radius-round: 999px;
+    --stroke: 2px;
+
+    /* ── движение ─────────────────────────────────────────────────────── */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+    --dur-fast: 200ms;
+    --dur: 520ms;
+    --dur-slow: 900ms;
+    --stagger: 70ms;
+}

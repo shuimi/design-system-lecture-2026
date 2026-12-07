@@ -1,0 +1,743 @@
+/* p10 · 08-01 … 08-09 · Промышленные ИИ-агенты */
+
+/* ── 08-02 · Слопометр ────────────────────────────────────────────────── */
+
+.p10-flask {
+    position: absolute; /* .card ставит relative — возвращаем координаты .at */
+    width: 384px;
+    height: 352px;
+    background: #0a0b0d;
+}
+
+.p10-flask > *,
+.p10-flask__level > * {
+    position: absolute;
+}
+
+.p10-flask__shot {
+    left: -2px;
+    top: -2px;
+    width: 384px;
+    height: 352px;
+    object-fit: cover;
+    /* затемнение скриншота: в макете слой rgb(2 2 3 / .25….45) поверх */
+    filter: brightness(calc(1 - var(--shade, 0.25)));
+}
+
+.p10-flask__level {
+    inset: 0;
+}
+
+.p10-flask__scale {
+    left: 0;
+    top: 32.2px;
+    width: 28px;
+    height: 283.6px;
+}
+
+.p10-flask__agent {
+    width: 44px;
+    height: 32px;
+}
+
+.p10-say {
+    padding: 6px 14px;
+    background: #08090b;
+    color: var(--text);
+    font-size: 20px;
+}
+
+.p10-time {
+    pointer-events: none;
+}
+
+.p10-time path {
+    stroke: var(--pink);
+    stroke-width: 4px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.p10-caps {
+    position: absolute;
+    left: 0;
+    top: 856px;
+}
+
+.p10-cap {
+    position: absolute;
+    top: 0;
+    width: 384px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.p10-cap__num {
+    color: var(--text-dim);
+    font: 400 22px / 1.3 var(--font-mono);
+}
+
+.p10-cap__title {
+    color: var(--text);
+    font: 400 40px / 1.15 var(--font);
+    letter-spacing: -0.6px;
+}
+
+.p10-cap__text {
+    color: var(--text-2);
+    font: 400 24px / 1.4 var(--font);
+}
+
+/* Вход: слоп поднимается в колбе до своего уровня, потом появляются агент и реплика. */
+.slide.is-entered .p10-flask__level {
+    animation: p10-fill 1400ms var(--ease-out) backwards;
+    animation-delay: calc(var(--i, 0) * 260ms + 450ms);
+}
+
+.slide.is-entered .p10-flask__agent {
+    animation:
+        p10-fill 1400ms var(--ease-out) backwards,
+        p10-bob 1.6s steps(1) infinite;
+    animation-delay:
+        calc(var(--i, 0) * 260ms + 450ms),
+        calc(var(--i, 0) * 260ms + 1850ms);
+}
+
+.slide.is-entered .p10-say {
+    animation: in-pop var(--dur) var(--ease-spring) backwards;
+    animation-delay: calc(var(--i, 0) * 260ms + 1500ms);
+}
+
+.slide.is-entered .p10-flask__bubbles {
+    animation: p10-blink 2.4s steps(1) infinite;
+    animation-delay: calc(var(--i, 0) * 400ms + 1900ms);
+}
+
+.slide.is-entered .p10-time__head {
+    animation: in-fade var(--dur) linear backwards;
+    animation-delay: calc(5 * var(--stagger) + 120ms + 700ms);
+}
+
+@keyframes p10-fill {
+    from {
+        translate: 0 calc(352px - var(--top, 0px));
+    }
+}
+
+/* агент покачивается на поверхности слопа по пикселю */
+@keyframes p10-bob {
+    50% {
+        translate: 0 -4px;
+    }
+}
+
+@keyframes p10-blink {
+    33% {
+        opacity: 0.35;
+    }
+    66% {
+        opacity: 1;
+        translate: 0 -12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .slide.is-entered :is(.p10-flask__level, .p10-flask__agent, .p10-say, .p10-flask__bubbles, .p10-time__head) {
+        animation: none;
+    }
+}
+
+/* ── 08-03 · Вайбкодер и инженер ─────────────────────────────────────── */
+
+.p10-lines {
+    pointer-events: none;
+}
+
+.p10-lines path {
+    stroke: var(--pink);
+    stroke-width: 4px;
+}
+
+.p10-lines__chaos {
+    stroke-opacity: 0.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.p10-lines__pipe {
+    stroke-linecap: square;
+}
+
+.p10-lines__dot {
+    fill: var(--pink);
+}
+
+.p10-floor {
+    background: var(--line);
+}
+
+.p10-chip {
+    position: absolute;
+    background: #08090b;
+    color: var(--text);
+}
+
+.p10-chip--bad {
+    color: var(--pink);
+}
+
+.p10-bot,
+.p10-team li {
+    position: absolute;
+}
+
+.p10-bot img,
+.p10-team img {
+    width: 88px;
+    height: 64px;
+}
+
+.p10-bot img {
+    transform: rotate(var(--r, 0deg));
+}
+
+.p10-team span {
+    position: absolute;
+    left: -26px;
+    top: 76px;
+    width: 140px;
+    color: var(--text-2);
+    font: 400 20px / 1.3 var(--font-mono);
+    text-align: center;
+    white-space: nowrap;
+}
+
+.p10-team b,
+.p10-check {
+    /* ✓ нет в подмножестве JetBrains Mono — в макете он из системного шрифта, крупнее */
+    font: 400 1.3em / 0 var(--font);
+    color: var(--pink);
+}
+
+.p10-cap--lg .p10-cap__title {
+    font-size: 44px;
+    letter-spacing: -0.88px;
+}
+
+.p10-cap--lg .p10-cap__text {
+    font-size: 28px;
+    line-height: 1.45;
+    white-space: nowrap;
+}
+
+/* Цикл: слева сигнал петляет по хаотичной линии и попадает в «rm -rf /»,
+   справа задача от инженера по очереди уходит каждому агенту — тот подпрыгивает. */
+.p10-signal {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 14px;
+    height: 14px;
+    background: #fff;
+    box-shadow: 0 0 16px 4px rgb(255 92 157 / 0.8);
+    opacity: 0;
+    offset-path: var(--route);
+    offset-rotate: 0deg;
+    pointer-events: none;
+}
+
+.p10-signal--chaos {
+    border-radius: 50%;
+    offset-path: path(
+        'M300 795C380 800 410 700 350 655C290 610 330 500 430 530C540 560 470 720 580 690C690 660 560 470 650 430C740 390 840 490 770 570C700 650 900 720 890 610C880 500 720 400 780 320C830 250 880 290 860 220C845 170 760 190 700 230'
+    );
+}
+
+.slide.is-entered .p10-signal {
+    animation: p10-route 7.2s linear infinite;
+    animation-delay: calc(var(--n) * 1.2s + 2.2s);
+}
+
+.slide.is-entered .p10-signal--chaos {
+    animation: p10-wander 5s var(--ease-in-out) 1.6s infinite;
+}
+
+.slide.is-entered .p10-team img {
+    animation: p10-hop 7.2s linear infinite;
+    animation-delay: calc(var(--n) * 1.2s + 2.2s);
+}
+
+.slide.is-entered .p10-bot img {
+    animation: p10-wobble var(--d, 1.2s) steps(2) infinite alternate;
+}
+
+@keyframes p10-route {
+    0% {
+        offset-distance: 0%;
+        opacity: 1;
+    }
+    13% {
+        offset-distance: 100%;
+        opacity: 1;
+    }
+    15%,
+    100% {
+        offset-distance: 100%;
+        opacity: 0;
+    }
+}
+
+@keyframes p10-wander {
+    0% {
+        offset-distance: 0%;
+        opacity: 0;
+    }
+    5%,
+    85% {
+        opacity: 1;
+    }
+    90%,
+    100% {
+        offset-distance: 100%;
+        opacity: 0;
+    }
+}
+
+@keyframes p10-hop {
+    0%,
+    12.5%,
+    19%,
+    100% {
+        translate: 0 0;
+    }
+    14.5% {
+        translate: 0 -12px;
+    }
+}
+
+@keyframes p10-wobble {
+    from {
+        rotate: -8deg;
+    }
+    to {
+        rotate: 8deg;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .slide.is-entered :is(.p10-signal, .p10-team img, .p10-bot img) {
+        animation: none;
+    }
+}
+
+/* ── 08-04 · Два диалога ─────────────────────────────────────────────── */
+
+.p10-chat {
+    width: 792px;
+    height: 824px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 30px 36px 32px;
+    overflow: hidden;
+    border: var(--stroke) solid #26282d;
+    border-radius: 32px;
+    background: #0a0b0d;
+}
+
+.p10-chat__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 22px;
+    border-bottom: var(--stroke) solid #26282d;
+    color: var(--text-3);
+    font: 400 22px / 1.3 var(--font-mono);
+    white-space: nowrap;
+}
+
+.p10-chat__status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #9bcb5a;
+}
+
+.p10-chat__status::before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.p10-chat__status--bad {
+    color: var(--pink);
+}
+
+.p10-chat__log {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.p10-chat__log p,
+.p10-chat__me {
+    font: 400 27px / 1.4 var(--font);
+}
+
+.p10-chat__me {
+    align-self: flex-end;
+    padding: 12px 22px;
+    border-radius: 22px 22px 6px 22px;
+    background: var(--text);
+    color: var(--bg);
+    white-space: nowrap;
+}
+
+.p10-chat__bot {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+}
+
+.p10-chat__bot img {
+    flex: none;
+    width: 65px;
+    height: 40px;
+}
+
+.p10-chat__bot > div {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+    width: 636px;
+}
+
+.p10-chat__code {
+    padding: 8px 16px;
+    border: var(--stroke) solid var(--line-strong);
+    border-radius: 12px;
+    background: #08090b;
+    color: var(--text-2);
+    font: 400 23px / 1.3 var(--font-mono);
+    white-space: pre;
+}
+
+.p10-chat__code--bad {
+    color: var(--pink);
+}
+
+.p10-check--dim {
+    color: inherit;
+}
+
+.p10-chat__report {
+    color: var(--text-2);
+    padding-top: 2px;
+    font: 400 23px / 35px var(--font-mono);
+    white-space: nowrap;
+}
+
+.p10-chat__report .p10-check {
+    display: inline-block;
+    width: 1.2ch;
+    line-height: 1;
+}
+
+/* статус «prod · 503» мигает как алерт; «CI · passed» — ровно горит */
+.slide.is-entered .p10-chat__status--bad::before {
+    animation: p10-alarm 1.2s steps(1) infinite;
+}
+
+@keyframes p10-alarm {
+    50% {
+        opacity: 0.2;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .slide.is-entered .p10-chat__status--bad::before {
+        animation: none;
+    }
+}
+
+/* ── 08-05 · Пиксельный вопрос ───────────────────────────────────────── */
+
+.p10-glow {
+    border-radius: 50%;
+    background: rgb(255 92 157 / 0.1);
+    filter: blur(130px);
+}
+
+.p10-ask i {
+    position: absolute;
+    width: 88px;
+    height: 88px;
+    background: var(--pink);
+}
+
+.slide.is-entered .p10-ask__dot {
+    animation:
+        in-pop var(--dur) var(--ease-spring) backwards,
+        p10-cursor 1.1s steps(1) infinite;
+    animation-delay:
+        calc((var(--i, 0) + var(--i0, 0)) * var(--stagger) + 120ms),
+        2s;
+}
+
+.slide.is-entered .p10-glow {
+    animation:
+        in-fade var(--dur-slow) linear backwards,
+        p10-breathe 6s var(--ease-in-out) var(--dur-slow) infinite;
+}
+
+@keyframes p10-cursor {
+    50% {
+        opacity: 0;
+    }
+}
+
+@keyframes p10-breathe {
+    50% {
+        opacity: 0.6;
+        scale: 0.94;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .slide.is-entered :is(.p10-ask__dot, .p10-glow) {
+        animation: none;
+    }
+}
+
+/* ── 08-06 · Граф пакетов ────────────────────────────────────────────── */
+
+.slide.p10-graph {
+    background: #000;
+}
+
+.p10-graph__links {
+    position: absolute;
+    inset: 0;
+    width: 1792px;
+    height: 711px;
+}
+
+.p10-graph [data-layer] {
+    transition: opacity var(--dur-fast) linear;
+}
+
+.p10-graph[data-focus='core'] :is(.p10-graph__links, .p10-graph__nodes):not([data-layer='core']),
+.p10-graph[data-focus='ds'] :is(.p10-graph__links, .p10-graph__nodes):not([data-layer='ds']),
+.p10-graph[data-focus='widgets'] :is(.p10-graph__links, .p10-graph__nodes):not([data-layer='widgets']),
+.p10-graph[data-focus='tools'] :is(.p10-graph__links, .p10-graph__nodes):not([data-layer='tools']) {
+    opacity: 0.12;
+}
+
+.p10-pkg {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 10px;
+    font: 400 19px / normal var(--font-mono);
+    white-space: nowrap;
+}
+
+.p10-pkg--core {
+    background: #262626;
+    color: #fff;
+}
+
+.p10-pkg--ds {
+    background: #577edc;
+    color: #fff;
+}
+
+.p10-pkg--widgets {
+    background: #f47230;
+    color: #000;
+}
+
+.p10-pkg--tools {
+    border: 1.5px solid rgb(255 255 255 / 0.4);
+    background: #000;
+    color: rgb(255 255 255 / 0.85);
+}
+
+.p10-legend {
+    position: absolute;
+    left: 1217px;
+    top: 519px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.p10-legend__item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: rgb(255 255 255 / 0.55);
+    /* в макете Golos Text — берём ближайший из подключённых, Onest */
+    font: 400 24px / 32px var(--font);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color var(--dur-fast) linear;
+}
+
+.p10-legend__item b {
+    color: #fff;
+    font-weight: 500;
+}
+
+.p10-legend__item i {
+    flex: none;
+    width: 28px;
+    height: 18px;
+    border-radius: 5px;
+}
+
+.p10-legend__item:hover,
+.p10-legend__item:focus-visible,
+.p10-legend__item[aria-pressed='true'] {
+    color: rgb(255 255 255 / 0.85);
+}
+
+.p10-legend__item:focus-visible {
+    outline: 2px solid var(--text-3);
+    outline-offset: 6px;
+    border-radius: 6px;
+}
+
+/* ── 08-07 · Backstage ───────────────────────────────────────────────── */
+
+.p10-wall {
+    display: grid;
+    grid-template-columns: repeat(20, 32px);
+    grid-auto-rows: 18px;
+    gap: 6px 8px;
+}
+
+/* слайд, который оставили: заголовок и строка текста */
+.p10-wall i {
+    border-radius: 2px;
+    background:
+        linear-gradient(#a9a59c, #a9a59c) 5px 5px / 14px 3px no-repeat,
+        linear-gradient(#5a5750, #5a5750) 5px 11px / 21px 2px no-repeat,
+        #2e3036;
+}
+
+/* слайд, который сократили */
+.p10-wall i.is-cut {
+    background: url('../assets/08/08-07-cut.svg') 0 0 / 32px 18px no-repeat;
+}
+
+.p10-wall__say,
+.p10-swarm__say {
+    position: absolute;
+}
+
+.p10-swarm li {
+    position: absolute;
+}
+
+.p10-swarm img {
+    width: 55px;
+    height: 40px;
+}
+
+.p10-swarm img.p10-swarm__sad {
+    width: 65px;
+}
+
+/* Вход: стена появляется целой, потом слайды по одному уходят «под нож»; за ними — плашка. */
+.slide.is-entered .p10-wall i.is-cut {
+    animation: p10-cut 240ms steps(1) backwards;
+    animation-delay: calc(var(--k) * 9ms + 1000ms);
+}
+
+.slide.is-entered .p10-wall__say {
+    animation: in-pop var(--dur) var(--ease-spring) backwards;
+    animation-delay: calc(186 * 9ms + 1200ms);
+}
+
+@keyframes p10-cut {
+    from {
+        background:
+            linear-gradient(#a9a59c, #a9a59c) 5px 5px / 14px 3px no-repeat,
+            linear-gradient(#5a5750, #5a5750) 5px 11px / 21px 2px no-repeat,
+            #2e3036;
+    }
+}
+
+/* Цикл: в рое то один, то другой агент подпрыгивает — сессии «работают» (класс ставит p10.js). */
+.p10-swarm img.is-hop {
+    animation: p10-hop-once 520ms steps(2) 1;
+}
+
+@keyframes p10-hop-once {
+    50% {
+        translate: 0 -10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .slide.is-entered :is(.p10-wall i.is-cut, .p10-wall__say) {
+        animation: none;
+    }
+}
+
+/* ── 08-09 · Финал ───────────────────────────────────────────────────── */
+
+.slide.p10-final {
+    background: #000;
+}
+
+.p10-final__img {
+    width: 100%;
+    height: 100%;
+}
+
+/* экспорт узла — белые линии на чёрном; в макете чёрное не перекрывает свечение */
+.p10-final__float {
+    mix-blend-mode: screen;
+}
+
+.slide.is-entered .p10-final__float {
+    animation: p10-float 9s var(--ease-in-out) 1.2s infinite;
+}
+
+.slide.is-entered .p10-final__glow {
+    animation:
+        in-fade var(--dur-slow) linear backwards,
+        p10-breathe 7s var(--ease-in-out) var(--dur-slow) infinite;
+}
+
+@keyframes p10-float {
+    25% {
+        translate: 6px -14px;
+        rotate: -1deg;
+    }
+    50% {
+        translate: 0 -22px;
+        rotate: 0deg;
+    }
+    75% {
+        translate: -6px -10px;
+        rotate: 1deg;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .slide.is-entered :is(.p10-final__float, .p10-final__glow) {
+        animation: none;
+    }
+}
