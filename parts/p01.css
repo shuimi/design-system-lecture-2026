@@ -310,6 +310,83 @@
     font: 400 var(--mono-size) / var(--mono-lh) var(--font-mono);
 }
 
+/* ── 01-00 · QR на онлайн-версию ─────────────────────────────────────── */
+
+.p01-qr__orbits {
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+/* пунктир крутится, как орбиты обложки */
+.p01-qr__dash {
+    animation: p01-orbit 48s linear infinite;
+}
+
+/* светлая плитка: тёмные модули на светлом поле читает любая камера;
+   отступ 56 px = 4 модуля «тихой зоны» */
+.p01-qr__tile {
+    padding: 56px;
+    border-radius: 40px;
+    background: var(--text);
+}
+
+.p01-qr__tile img {
+    display: block;
+}
+
+/* Мягкое зелёное свечение за плиткой — отдельный слой: внутри плитки оно легло бы поверх
+   её фона (data-in даёт плитке transform). animation самого слоя занят входом (data-in),
+   поэтому дышит ::before. На модули не заходит. */
+.p01-qr__glow::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(130 172 64 / 0.3) 62%, transparent);
+    animation: p01-qr-glow 4.8s ease-in-out infinite alternate;
+}
+
+@keyframes p01-qr-glow {
+    from {
+        opacity: 0.35;
+        scale: 0.96;
+    }
+
+    to {
+        opacity: 1;
+        scale: 1.04;
+    }
+}
+
+.p01-qr__foot {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.p01-qr__row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.p01-qr__url {
+    color: var(--text);
+    font: 400 var(--h2-size) / 1.15 var(--font);
+    letter-spacing: var(--h-tracking);
+    text-decoration: none;
+}
+
+.p01-qr__url span {
+    color: var(--text-3);
+}
+
+.p01-qr__hint {
+    color: var(--text-3);
+    font: 400 var(--mono-size) / var(--mono-lh) var(--font-mono);
+}
+
 /* ── 01-02 · Мировоззрения D&D ───────────────────────────────────────── */
 
 .p01-align__title {
@@ -1931,6 +2008,8 @@
 /* ── Меньше движения ─────────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
+    .p01-qr__dash,
+    .p01-qr__glow::before,
     .p01-cover__dash,
     .p01-cover__ring,
     .p01-reuse__pulse,

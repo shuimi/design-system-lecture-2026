@@ -6,8 +6,8 @@
 <title>От chaotic-evil-development к технологической сингулярности frontend</title>
 <meta name="description" content="Web Platform · Design System Lecture 2026">
 <link rel="stylesheet" href="deck/tokens.css?v=97bae17d6d">
-<link rel="stylesheet" href="deck/deck.css?v=7ad58fb908">
-<link rel="stylesheet" href="parts/p01.css?v=3a13dc406d">
+<link rel="stylesheet" href="deck/deck.css?v=8a7cbba8bd">
+<link rel="stylesheet" href="parts/p01.css?v=2eb5166911">
 <link rel="stylesheet" href="parts/p02.css?v=9fe30a9a31">
 <link rel="stylesheet" href="parts/p03.css?v=5347cf817e">
 <link rel="stylesheet" href="parts/p04.css?v=c7dd7c21f6">
@@ -45,6 +45,40 @@ try {
 
 <div class="section" data-section="01" data-title="Введение">
 <h2 class="section-title" id="section-01"><span>01</span>Введение</h2>
+<article class="frame" id="01-00" data-part="p01">
+<div class="frame__screen">
+<section class="slide" data-id="01-00">
+    <svg class="p01-qr__orbits" width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true" data-in="fade">
+        <g transform="rotate(-16 1489 513)" fill="none" stroke-width="2">
+            <ellipse cx="1489" cy="513" rx="600" ry="203" stroke="#1c1e22" />
+            <ellipse class="p01-qr__dash" cx="1489" cy="513" rx="470" ry="159" stroke="#24262b" stroke-dasharray="6 12" />
+        </g>
+    </svg>
+
+    <div class="head" style="--gap: 40px">
+        <p class="eyebrow" data-in>пока собираемся</p>
+        <h1 class="title p01-lines p01-qr__title" data-stagger="rise" style="--i0: 1">
+            <span>Слайды лекции</span>
+            <em>у вас в телефоне</em>
+        </h1>
+    </div>
+
+    <div class="p01-qr__glow at" style="--x: 1089px; --y: 113px; --w: 800px; --h: 800px; --i: 3" aria-hidden="true" data-in="fade"></div>
+    <div class="p01-qr__tile at" style="--x: 1202px; --y: 226px; --i: 3" data-in="scale">
+        <img src="assets/01/01-00-qr.svg" width="462" height="462" alt="QR-код: shuimi.github.io/design-system-lecture-2026" />
+    </div>
+
+    <div class="p01-qr__foot at" style="--x: 144px; --y: 860px; --w: 1632px">
+        <div class="divider" data-in="fade" style="--i: 4"></div>
+        <div class="p01-qr__row" data-stagger="rise" style="--i0: 5">
+            <a class="p01-qr__url" href="https://shuimi.github.io/design-system-lecture-2026" target="_blank" rel="noopener"><span>shuimi.github.io/</span>design-system-lecture-2026</a>
+            <p class="p01-qr__hint">наведите камеру на QR-код · листать — тап или свайп</p>
+        </div>
+    </div>
+</section>
+</div>
+</article>
+
 <article class="frame" id="01-01" data-part="p01">
 <div class="frame__screen">
 <section class="slide" data-id="01-01">
@@ -3261,7 +3295,7 @@ try {
     </div>
 
     <figure class="card card--lg p06-vs at" style="--x: 144px; --y: 410px; --w: 800px; --i: 2" data-in>
-        <div class="p06-btn p06-vs__btn" data-role="div"><img src="assets/05/05-16-search.svg" alt="" /><span>Найти билеты</span></div>
+        <div class="p06-btn p06-vs__btn" data-role="div" data-own-click><img src="assets/05/05-16-search.svg" alt="" /><span>Найти билеты</span></div>
         <p class="p06-vs__code">&lt;<b class="p06-vs__bad">div</b> onClick={search}&gt;</p>
         <ul class="p06-vs__checks">
             <li data-row="tab"><img src="assets/05/05-16-x.svg" alt="" /><span>Tab</span><span>фокус не доходит</span></li>
@@ -6091,7 +6125,7 @@ try {
 </div>
 </main>
 <div class="hud"></div>
-<script src="deck/deck.js?v=54ae91082e"></script>
+<script src="deck/deck.js?v=525511ddd0"></script>
 <script src="deck/underwater.js?v=8df62252b4"></script>
 <script src="parts/p01.js?v=08cc5ecb0f"></script>
 <script src="parts/p02.js?v=eb417f91cc"></script>

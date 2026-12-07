@@ -12,7 +12,8 @@
  * H спрятать/вернуть верхнюю панель; спрятанную можно вызвать, встряхнув курсор.
  * В полном экране курсор прячется, если не двигается 2 с.
  * В показе: → ↓ Space PgDn — вперёд, ← ↑ PgUp — назад, Home / End, N — текст докладчика.
- *   С касанием: свайп влево — вперёд, вправо — назад; первый тап показывает панель.
+ *   Клик (тап) по странице — вперёд, если он не пришёлся на интерактив слайда.
+ *   С касанием: свайп влево — вперёд, вправо — назад; тап заодно показывает панель.
  *   Телефон в портретной ориентации в публичной сборке открывается лентой обзора.
  * В обзоре: стрелки выбирают слайд, Home / End.
  *
@@ -637,8 +638,8 @@
                 ? level === 0
                     ? 'Тап по слайду — открыть'
                     : level === 1
-                      ? 'Тап по панели — уровни'
-                      : `Свайп ← → — листать${matchMedia('(orientation: portrait)').matches ? ' · поверните экран — слайд станет крупнее' : ''}`
+                      ? 'Прокрутка — дальше'
+                      : `Тап — дальше · свайп ← → — листать${matchMedia('(orientation: portrait)').matches ? ' · поверните экран — слайд станет крупнее' : ''}`
                 : [level > 0 && 'Esc — выше', level < 3 && 'Enter — глубже'].filter(Boolean).join(' · ');
             say(`<span class="toast__ladder">${ladder}</span><span class="toast__hint">${hint}</span>`, {
                 html: true,
@@ -937,6 +938,7 @@
             if (mode === 'overview') {
                 markCurrent(index);
                 levelDown(); // провалиться в слайд: обзор → чтение (в публичной сборке — в показ)
+                event.stopPropagation(); // этот же клик не должен ещё и пролистать показ
                 return;
             }
 
@@ -956,6 +958,54 @@
                     }
                 }, 900);
             }
+        });
+
+        /// Клик по странице в показе — вперёд, как →
+
+        // Клик остаётся слайду, если пришёлся на интерактив: ссылку, кнопку, поле, элемент
+        // с ролью или tabindex, либо с «кликабельным» курсором (cursor наследуется — значит,
+        // и всё внутри кликабельного блока). Элемент с обработчиком клика без всего этого
+        // (div-«кнопка» на 05-16) помечается в разметке data-own-click.
+        // Смотрим и цель события, и элемент под курсором: клик по заблокированной кнопке
+        // Chrome отдаёт её родителю, а elementFromPoint всё равно находит кнопку.
+        // Выделяли текст — тоже не листаем.
+        const INTERACTIVE = [
+            'a[href]', 'button', 'input', 'select', 'textarea', 'label', 'summary', '[data-own-click]',
+            '[contenteditable]:not([contenteditable="false"])', '[tabindex]:not([tabindex="-1"])',
+            ...['button', 'link', 'tab', 'slider', 'checkbox', 'switch', 'radio', 'option', 'menuitem']
+                .map(role => `[role="${role}"]`),
+        ].join(', ');
+        const PASSIVE_CURSORS = new Set(['auto', 'default', 'none']);
+
+        const ownsClick = el => {
+            const control = el.closest(INTERACTIVE);
+            if (control && viewport.contains(control)) {
+                return true;
+            }
+            // элемента уже нет в документе — обработчик слайда его перерисовал
+            return !el.isConnected || !PASSIVE_CURSORS.has(getComputedStyle(el).cursor);
+        };
+
+        const clickBelongsToSlide = event =>
+            [event.target, document.elementFromPoint(event.clientX, event.clientY)].some(
+                el => el instanceof Element && ownsClick(el),
+            );
+
+        viewport.addEventListener('click', event => {
+            if (
+                mode !== 'present' ||
+                event.defaultPrevented ||
+                event.button !== 0 ||
+                event.metaKey ||
+                event.ctrlKey ||
+                event.shiftKey ||
+                event.altKey ||
+                clickBelongsToSlide(event) ||
+                String(getSelection?.() ?? '').length > 0
+            ) {
+                return;
+            }
+            next();
         });
 
         /// Касания: в показе свайп влево — вперёд, вправо — назад (с шагами)

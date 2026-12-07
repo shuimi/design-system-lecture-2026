@@ -1132,6 +1132,28 @@ body.is-cursor-hidden * {
     translate: -50% 0;
 }
 
+/* Узкий экран: лесенка уровней и подсказка — в две строки, по центру. */
+@media (max-width: 600px) {
+    .toast {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        width: max-content;
+        max-width: calc(100vw - 24px);
+        border-radius: 18px;
+        text-align: center;
+        white-space: normal;
+    }
+
+    .toast__hint {
+        margin-left: 0;
+        padding-left: 0;
+        border-left: 0;
+        line-height: 1.4;
+    }
+}
+
 body:not([data-mode='present']) .hud,
 body:not([data-mode='present']) .notes-panel {
     display: none;
